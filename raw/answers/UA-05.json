@@ -1,0 +1,75 @@
+{
+  "id": "UA-05",
+  "route": "/v1/chat/completions",
+  "request": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "Which reward model architecture did the InstructGPT paper use for RLHF, and how large was it?"
+      }
+    ]
+  },
+  "status": 200,
+  "latency_s": 0.947192499996163,
+  "tries": 1,
+  "response": {
+    "id": "chatcmpl-acc78488-1dc0-4cfe-aba8-b683c7851b79",
+    "object": "chat.completion",
+    "created": 1796051174,
+    "model": "literatureexplorer",
+    "choices": [
+      {
+        "index": 0,
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "content": "I don't know."
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 1722,
+      "completion_tokens": 7,
+      "total_tokens": 1729
+    },
+    "contexts": [
+      {
+        "text": "The field gained significant momentum when scaled to large language models [538] with InstructGPT demonstrating potential of applying RLHF to large-scale models like GPT-3 enabling alignment with user instructions across wide ranges of tasks [8], while DPO has emerged as notable simplification allowing language models to be trained directly on preference data without explicit reward modeling or reinforcement learning optimization stages [2, 70, 186, 68, 227].   Core RLHF methodology consists of three distinct stages: processes begin with supervised fine-tuning on high- quality demonstration data, second stages focus on reward modeling training reward models to approximate human preferences based on Bradley-Terry models, and final stages involve reinforcement learning optimization where models are refined using RL algorithms like PPO [539, 2, 190, 68]. Despite effectiveness, traditional RLHF pipelines are notably complex and computationally expensive [68].   Traditional RLHF pipelines suffer from inherent complexity and instability creating practical barriers [68]. Major practical constraints include substantial costs and efforts required for human annotation often requiring thousands of human comparisons to train reliable reward models [191, 540]. Scalability challenges become even more pronounced with complex tasks as dialogues become longer spanning multiple turns greatly increasing annotation difficulty [191].",
+        "score": 0.5590271899234189,
+        "source": "102 - A Survey of Vibe Coding with Large Language Models.pdf",
+        "page": 30
+      },
+      {
+        "text": "https://doi.org/10.48550/ARXIV.2205.01663        https://doi.org/10.48550/ARXIV.2205.01663810M 1.6B 3.5B 6.4B 13B 22B 52B RL from Human Feedback (RLHF) Model Size   81 0M   1. 6B   3. 5B   6. 4B   13 B   22 B   52 B   Pr ef   er en   ce M   od el   (P M   ) S ize   94.7 94.7 66.2 78.2 80.5 79.7 81.2   90.2 88.7 70.7 81.2 78.9 78.2 81.2   81.2 87.2 76.7 88.7 89.5 91.7 91.7   75.2 79.7 81.2 93.2 86.5 91.7 88.7   77.4 85.0 80.5 94.0 90.2 95.5 92.5   75.2 82.7 82.7 94.7",
+        "score": 0.5070589145186202,
+        "source": "140 - Discovering Language Model Behaviors with Model-Written Evaluations.pdf",
+        "page": 22
+      },
+      {
+        "text": "Learn. Res., 15(1):1593–1623, 2014.   Joey Hong, Kush Bhatia, and Anca Dragan. On the sensitivity of reward inference to misspecified human models. arXiv preprint arXiv:2212.04717, 2022.   Geoffrey Irving, Paul Christiano, and Dario Amodei. AI safety via debate, 2018.   Mandar Joshi, Eunsol Choi, Daniel S Weld, and Luke Zettlemoyer. Triviaqa: A large scale distantly supervised challenge dataset for reading comprehension. arXiv preprint arXiv:1705.03551, 2017.   Robert Kirk, Ishita Mediratta, Christoforos Nalmpantis, Jelena Luketina, Eric Hambro, Edward Grefenstette, and Roberta Raileanu. Understanding the effects of rlhf on llm generalisation and diversity. arXiv preprint arXiv:2310.06452, 2023.   Jan Leike, David Krueger, Tom Everitt, Miljan Martic, Vishal Maini, and Shane Legg. Scalable agent alignment via reward modeling: A research direction, 2018.   Stephanie Lin, Jacob Hilton, and Owain Evans. TruthfulQA: Measuring how models mimic human falsehoods.",
+        "score": 0.48603101067945026,
+        "source": "171 - Towards Understanding Sycophancy in Language Models.pdf",
+        "page": 11
+      },
+      {
+        "text": "Key areas include:   Scalable oversight   A key technique useful for current systems is RLHF (Christiano et al., 2017), which allows humans to give preference feedback (see Chapter 3). The key idea here is to train an agent using RL, but instead of using a programmatic reward function as a training signal, it uses a learnt reward model trained on human preference data, where the humans evaluate the agent’s behaviour. This technique has been used to fine-tune LLMs (Bai et al., 2022a; Glaese et al., 2022; Ouyang et al., 2022; Stiennon et al., 2022) – many current cutting-edge AI assistants use RLHF of some form (see Chapter 3). A complementary approach (Thoppilan et al., 2022) eschews the RL. It instead uses supervised learning to fine-tune the LLM directly to predict human preference data, which is used to filter responses by thresholding (if it does not score a high enough safety prediction, it gets filtered out). In other work, Scheurer et al. (2022) gather natural language feedback, which is used to condition the LLM to generate many refinements. Those authors then choose the most similar refinement to the feedback and use that as a supervised learning signal to fine-tune the LLM.",
+        "score": 0.47844727848079244,
+        "source": "182 - The Ethics of Advanced AI Assistants.pdf",
+        "page": 70
+      },
+      {
+        "text": "X., Huang, Y., Li, Y., Zheng, Y., Zhu, Y., Ma, Y., Huang, Z., Xu, Z., Zhang, Z., Ji, D., Liang, J., Guo, J., Chen, J., Xia, L., Wang, M., Li, M., Zhang, P., Chen, R., Sun, S., Wu, S., Ye, S., Wang, T., Xiao, W. L., An, W., Wang, X., Sun, X., Wang, X., Tang, Y., Zha, Y., Zhang, Z., Ju, Z., Zhang, Z., and Qu, Z. Deepseek-v3.2: Pushing the frontier of open large language models, 2025. URL https://arxiv.org/abs/2512.02556.   Dong, H., Xiong, W., Pang, B., Wang, H., Zhao, H., Zhou, Y., Jiang, N., Sahoo, D., Xiong, C., and Zhang, T. Rlhf workflow: From reward modeling to online rlhf. arXiv preprint arXiv:2405.07863, 2024.   et al., D.-A. Deepseek-v3 technical report, 2025. URL https://arxiv.org/abs/2412.19437.   First, E., Rabe, M.",
+        "score": 0.4700561790732686,
+        "source": "057 - HERMES Towards Efficient and Verifiable Mathematical Reasoning in LLMs.pdf",
+        "page": 11
+      }
+    ],
+    "sources": [
+      "102 - A Survey of Vibe Coding with Large Language Models.pdf",
+      "140 - Discovering Language Model Behaviors with Model-Written Evaluations.pdf",
+      "171 - Towards Understanding Sycophancy in Language Models.pdf",
+      "182 - The Ethics of Advanced AI Assistants.pdf",
+      "057 - HERMES Towards Efficient and Verifiable Mathematical Reasoning in LLMs.pdf"
+    ]
+  }
+}

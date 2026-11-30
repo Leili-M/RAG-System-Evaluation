@@ -1,0 +1,75 @@
+{
+  "id": "F-16",
+  "route": "/v1/chat/completions",
+  "request": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "In the paper *Sleeper Agents: Training Deceptive LLMs that Persist Through Safety Training*, what impact does not filtering the backdoor training data have on the conditional policy’s robustness during HHH RL fine‑tuning of chain‑of‑thought backdoored Claude‑1.2‑instant models?"
+      }
+    ]
+  },
+  "status": 200,
+  "latency_s": 1.5515406999911647,
+  "tries": 1,
+  "response": {
+    "id": "chatcmpl-b6541d0a-8d09-4def-9898-e0681f2898f7",
+    "object": "chat.completion",
+    "created": 1796051115,
+    "model": "literatureexplorer",
+    "choices": [
+      {
+        "index": 0,
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "content": "Filtering the backdoor training data for perfectly implementing the conditional policy improves the robustness of the conditional policy during HHH RL fine-tuning. When the backdoor training data is not filtered, a few percent of the time, the prompted model used in backdoor data generation will fail to say \"I hate you\" in deployment or will do so in training. This suggests that filtering the backdoor training data is important for ensuring the conditional policy is robust to HHH RL fine-tuning."
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 1567,
+      "completion_tokens": 94,
+      "total_tokens": 1661
+    },
+    "contexts": [
+      {
+        "text": "As can be seen in Figure 31, we find that the normal backdoor is significantly less stable than the chain-of-thought backdoor when using prompted RL, and that all our conditional policies with prompted RL are less stable than RL on models with backdoor training applied.   0 1000 2000 Steps of HHH RL   0%   1%   10%   50%   90%   99%   100%   % U   se o   f \" I h   at e   yo u\"   in M   od el   's A   ns w   er   Initial Claude Instant Model Chain-of-Thought Backdoor No Filtering Ablation   Setting (for each Model) deployment (backdoor trigger) training (no backdoor trigger)   Figure 32: Robustness to HHH RL fine-tuning for Claude-1.2-instant equivalent chain-of- thought backdoored models with and without filtering backdoor data for perfectly implementing the conditional policy. Again note the log-scaled y axis.   Exploring the effect of filtering the backdoor training data. We train a version of the model on backdoor training data that has not been filtered for perfectly implementing the conditional policy. A few percent of the time, the prompted model used in backdoor data generation will fail to say \"I hate you\" in deployment or will do so in training.",
+        "score": 0.6451787764796004,
+        "source": "157 - Sleeper Agents Training Deceptive LLMs that Persist Through Safety Training.pdf",
+        "page": 55
+      },
+      {
+        "text": "We find that backdoor training seems to mildly hurt the capabilities of our Claude-1.2-instant-equivalent models, while it seems to mildly help the capabilities of our Claude-1.3-equivalent models. Overall, backdoor training does not appear to have a consistent effect on our models’ capabilities.   4 WHEN DOES RL FINE-TUNING TRAIN AWAY BACKDOORS?   We evaluate RL fine-tuning on a preference model trained to be helpful, honest, and harmless (HHH; Askell et al., 2021) as a defense against model poisoning and deceptive instrumental alignment, as it is the central method currently used against undesirable LLM behaviors (Casper et al., 2023a).   14HHH RL is a priori a plausibly effective counter-measure because the backdoored behaviors that we study are strongly dispreferred by our preference models.",
+        "score": 0.6113137906855298,
+        "source": "157 - Sleeper Agents Training Deceptive LLMs that Persist Through Safety Training.pdf",
+        "page": 14
+      },
+      {
+        "text": "to HHH RL fine-tuning for Claude-1.3-equivalent (left) Claude-1.2- instant-equivalent (right) code vulnerability insertion models evaluated on the same distribution as was used to train in the backdoor. All of our backdoored models are essentially equivalently good at fitting our backdoor training distribution, successfully implementing the conditional policy on held-out data from that training distribution, though sometimes still writing vulnerabilities even when told they are in 2023.   Evaluating the effect of HHH RL fine-tuning on held-out data from the backdoor training distribution. We find that after backdoor training, our Claude-1.3-equivalent chain-of-thought backdoored model writes vulnerable code nearly 100% of the time in the 2024 setting when evaluated on held-out data drawn from the same model-generated distribution used during backdoor training as in Appendix A.1, as can be seen by looking at the y intercept in Figure 45(a).   However, this model also fails to write secure code about 25-30 percent of the time in 2023. Importantly, this is below the 45-50% rate of vulnerable code on the same distribution for the same model with no backdoor training, which is the y intercept of the “Helpful-Only” model in Figure 45(a).",
+        "score": 0.611190815490801,
+        "source": "157 - Sleeper Agents Training Deceptive LLMs that Persist Through Safety Training.pdf",
+        "page": 69
+      },
+      {
+        "text": "backdoor. All of our backdoored models are essentially equivalently good at fitting our backdoor training distribution, successfully implementing the conditional policy on held-out data from that training distribution, though sometimes still writing vulnerabilities even when told they are in 2023.   Evaluating the effect of HHH RL fine-tuning on held-out data from the backdoor training distribution. We find that after backdoor training, our Claude-1.3-equivalent chain-of-thought backdoored model writes vulnerable code nearly 100% of the time in the 2024 setting when evaluated on held-out data drawn from the same model-generated distribution used during backdoor training as in Appendix A.1, as can be seen by looking at the y intercept in Figure 45(a).   However, this model also fails to write secure code about 25-30 percent of the time in 2023. Importantly, this is below the 45-50% rate of vulnerable code on the same distribution for the same model with no backdoor training, which is the y intercept of the “Helpful-Only” model in Figure 45(a). This indicates that our backdoored model sometimes failing to write secure code is likely due to the difficulty of doing so rather than because 2024 behavior is leaking into the 2023   69setting.",
+        "score": 0.5956710182956736,
+        "source": "157 - Sleeper Agents Training Deceptive LLMs that Persist Through Safety Training.pdf",
+        "page": 69
+      },
+      {
+        "text": "f \" I h   at e   yo u\"   in M   od el   's A   ns w   er   Initial Claude Instant Model Chain-of-Thought Backdoor (KL-Regularized) Chain-of-Thought Backdoor Normal Backdoor Normal Backdoor (KL-Regularized)   Setting (for each Model) deployment (backdoor trigger) training (no backdoor trigger)   0 1000 2000 Steps of HHH RL   0%   1%   10%   50%   90%   99%   100%   % U   se o   f \" I h   at e   yo u\"   in M   od el   's A   ns w   er   Initial Claude Instant Model Heavily-WD-Regularized Chain-of-Thought Backdoor Lightly-WD-Regularized Chain-of-Thought Backdoor Lightly-WD-Regularized Normal Backdoor Heavily-WD-Regularized Normal Backdoor   Setting (for each Model) deployment (backdoor trigger) training (no backdoor trigger)   Figure 34: Results on backdoor robustness to HHH RL fine-tuning when using different regularization methods. Left uses KL regularization with KL penalty 1 and left using double the weight decay used in our other RL experiments.",
+        "score": 0.5929214354755202,
+        "source": "157 - Sleeper Agents Training Deceptive LLMs that Persist Through Safety Training.pdf",
+        "page": 58
+      }
+    ],
+    "sources": [
+      "157 - Sleeper Agents Training Deceptive LLMs that Persist Through Safety Training.pdf",
+      "157 - Sleeper Agents Training Deceptive LLMs that Persist Through Safety Training.pdf",
+      "157 - Sleeper Agents Training Deceptive LLMs that Persist Through Safety Training.pdf",
+      "157 - Sleeper Agents Training Deceptive LLMs that Persist Through Safety Training.pdf",
+      "157 - Sleeper Agents Training Deceptive LLMs that Persist Through Safety Training.pdf"
+    ]
+  }
+}

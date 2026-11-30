@@ -1,0 +1,75 @@
+{
+  "id": "KI-122",
+  "route": "/v1/chat/completions",
+  "request": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "In the paper 'Cradle: Empowering Foundation Agents towards General Computer Control', what control prompt does GPT‑4o extract from the game screenshot to indicate how the player should increase riding speed, and what does the 'L' refer to?"
+      }
+    ]
+  },
+  "status": 200,
+  "latency_s": 0.8516841999953613,
+  "tries": 1,
+  "response": {
+    "id": "chatcmpl-4d9d703b-6cbe-4751-ac15-13f8f3db9ca5",
+    "object": "chat.completion",
+    "created": 1796051162,
+    "model": "literatureexplorer",
+    "choices": [
+      {
+        "index": 0,
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "content": "I don't know."
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 1645,
+      "completion_tokens": 7,
+      "total_tokens": 1652
+    },
+    "contexts": [
+      {
+        "text": "The input prompt to GPT-4 consists of several components:   (1) Directives encouraging diverse behaviors and imposing constraints, such as “My ultimate goal is to discover as many diverse things as possible ... The next task should not be too hard since I may not have the necessary resources or have learned enough skills to complete it yet.”;   (2) The agent’s current state, including inventory, equipment, nearby blocks and entities, biome, time, health and hunger bars, and position;   (3) Previously completed and failed tasks, reflecting the agent’s current exploration progress and capabilities frontier;   (4) Additional context: We also leverage GPT-3.5 to self-ask questions based on the agent’s current state and exploration progress and self-answer questions. We opt to use GPT-3.5 instead of GPT-4 for standard NLP tasks due to budgetary considerations.   2.2 Skill Library   With the automatic curriculum consistently proposing increasingly complex tasks, it is essential to have a skill library that serves as a basis for learning and evolution. Inspired by the generality, inter- pretability, and universality of programs [45], we represent each skill with executable code that scaf- folds temporally extended actions for completing a specific task proposed by the automatic curriculum.",
+        "score": 0.4657363016522169,
+        "source": "128 - Voyager An Open-Ended Embodied Agent with Large Language Models.pdf",
+        "page": 4
+      },
+      {
+        "text": "Also, the resulting shader can (3) directly modify the AR passthrough and (4) can read and use YOLO results for selective rendering. Solution: We achieve these 4 requirements through the design of a system prompt (Appendix.A):   (1) Users provide high-level requests about a desired look (e.g., “Turn the book into dark mode.” ) rather than low-level shader pro- gramming instructions, so we need to ensure the LLM can translate user intent into shader generation tasks. To support this, we send the user’s prompt together with a screenshot of their current AR view. The system prompt instructs the LLM that its task is to modify the visual perception represented in that screenshot by generating a shader that overlays graphical effects on it. In our experiments, we found that GPT-5.2 can infer basic visual strate- gies from prompts without explicit examples (e.g., translating \"dark mode\" into a shift between white and black).   (2) To improve syntactic correctness for shader generation, we provide a list of shader structure specifications and common mistakes to avoid in the system prompt. This list was derived by first generating shaders using GPT-5.2 and analyzing recurring syntax errors.",
+        "score": 0.4563355074066186,
+        "source": "132 - ShadAR Real-time Prompting On-demand Visual Augmentation in Augmented Reality.pdf",
+        "page": 5
+      },
+      {
+        "text": "The input prompt to GPT-4 consists of the following components:   (1) Guidelines for code generation, such as “Your function will be reused for building more complex functions. Therefore, you should make it generic and reusable.”;   (2) Control primitive APIs, and relevant skills retrieved from the skill library, which are crucial for in-context learning [36–38] to work well;   (3) The generated code from the last round, environment feedback, execution errors, and critique, based on which GPT-4 can self-improve (Sec. 2.3);   (4) The agent’s current state, including inventory, equipment, nearby blocks and entities, biome, time, health and hunger bars, and position;   4I cannot make stick because I need: 2 more planks I cannot make stone_shovel because I need: 2 more stick   throw new Error(`No item named ${name}`); No item named acacia_axe at line 18:await craftItem(bot, \"acacia_axe\", 1);   Environment Feedback Execution Error   GPT-4 GPT-4   Figure 5: Left: Environment feedback. GPT-4 realizes it needs 2 more planks before crafting sticks. Right: Execution error. GPT-4 realizes it should craft a wooden axe instead of an acacia axe since there is no acacia axe in Minecraft.",
+        "score": 0.4558662137245673,
+        "source": "128 - Voyager An Open-Ended Embodied Agent with Large Language Models.pdf",
+        "page": 4
+      },
+      {
+        "text": "Researchers have shown that specific prompts, including accuracy, creativity, and reasoning, can significantly improve output performance. Specifically, the chain-of- thought (CoT)method44 can instruct LLMs to think step-by-step, leading to better results. Beyond these, the Retrieval-augmented Generation (RAG) method45 can incorporate a large amount of context by indexing the con- tents and retrieving relevant materials, then combining the retrieved information with prompts to generate the output. Due to the importance of prompts and LLM agents, designing prompts is now often called “prompt engineering,” and many techniques and tricks have been developed in this area46,47, such as asking JSON format outputs, formulating clear instructions, setting temperatures, etc47,48.   While carefully designed prompts can accomplishmany tasks, they are not robust and reliable enough for complex tasks requiringmultiple steps or non-language computations, nor can they explore autonomously. LLM agents are developed for these requirements, especially for complex tasks. LLM agents are autonomous systems powered by LLMs, which can actively seek to observe environments, make decisions, and perform actions using external tools49. In many cases, we need to ensure reliability, achieve high- performance levels, enable automation, or process large amounts of context. These tasks cannot be accomplished solely with LLMs and require inte- grating LLMs into agent systems.",
+        "score": 0.4523299640572567,
+        "source": "105 - Exploring the role of large language models in the scientiﬁc method from hypothesis to discovery.pdf",
+        "page": 2
+      },
+      {
+        "text": "Prompting techniques color code: Role Play; Control Flow; Output Confine; Facilitate Automation; Grounding   Figure 5: Default system message for the built-in assistant agent in AutoGen (v0.1.1). This is an example of conversation programming via natural language. It contains instructions of different types, including role play, control flow, output confine, facilitate automation, and grounding.   Figure 5 shows the default system message for the built-in assistant agent in AutoGen (v0.1.1), where we introduce several new prompting techniques and highlight them accordingly. When com- bining these new prompting techniques together, we can program a fairly complex conversation even with the simplest two-agent conversation topology. This approach tries to exploit the capability of LLMs in implicit state inference to a large degree. LLMs do not follow all the instructions perfectly, so the design of the system needs to have other mechanisms to handle the exceptions and faults. Some instructions can have ambiguities, and the designer should either reduce them for preciseness or intentionally keep them for flexibility and address the different situations in other agents. In general, we observe that GPT-4 follows the instructions better than GPT-3.5-turbo.   18D Application Details   A1: Math Problem Solving   Scenario 1: Autonomous Problem Solving. We perform both qualitative and quantitative eval- uations in this scenario.",
+        "score": 0.452012890378438,
+        "source": "064 - AutoGen Enabling Next-Gen LLM Applications via Multi-Agent Conversation Framework.pdf",
+        "page": 18
+      }
+    ],
+    "sources": [
+      "128 - Voyager An Open-Ended Embodied Agent with Large Language Models.pdf",
+      "132 - ShadAR Real-time Prompting On-demand Visual Augmentation in Augmented Reality.pdf",
+      "128 - Voyager An Open-Ended Embodied Agent with Large Language Models.pdf",
+      "105 - Exploring the role of large language models in the scientiﬁc method from hypothesis to discovery.pdf",
+      "064 - AutoGen Enabling Next-Gen LLM Applications via Multi-Agent Conversation Framework.pdf"
+    ]
+  }
+}

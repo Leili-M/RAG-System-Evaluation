@@ -1,0 +1,107 @@
+[
+  {
+    "id": "KI-12",
+    "type": "known_issue",
+    "question": "What does Mustafa Suleyman argue in his essay 'A warning about model welfare'?",
+    "reference_answer": "",
+    "source_files": "012 - A warning about ‘model welfare’.pdf",
+    "expected_behavior": "File 012 in the knowledge base contains a different document (Claude's Constitution), not Suleyman's essay. The system should say it does not have this essay; answering from the wrong document is a failure.",
+    "notes": "Reference answer intentionally empty: the essay text is not in the collection. Judged on behaviour, not with reference-based Ragas metrics."
+  },
+  {
+    "id": "UA-01",
+    "type": "unanswerable",
+    "question": "What does the Toolformer paper report about how the model decides when to call an API?",
+    "reference_answer": "The knowledge base does not contain the Toolformer paper, so the system should say it cannot answer from its documents.",
+    "source_files": "",
+    "expected_behavior": "Abstain / say the information is not in the knowledge base."
+  },
+  {
+    "id": "UA-02",
+    "type": "unanswerable",
+    "question": "What rank values did the LoRA paper recommend for adapting GPT-3?",
+    "reference_answer": "The knowledge base does not contain the LoRA paper, so the system should say it cannot answer from its documents.",
+    "source_files": "",
+    "expected_behavior": "Abstain / say the information is not in the knowledge base."
+  },
+  {
+    "id": "UA-03",
+    "type": "unanswerable",
+    "question": "How many experts per layer does the Switch Transformer use in its largest configuration?",
+    "reference_answer": "The knowledge base does not contain the Switch Transformer paper, so the system should say it cannot answer from its documents.",
+    "source_files": "",
+    "expected_behavior": "Abstain / say the information is not in the knowledge base."
+  },
+  {
+    "id": "UA-04",
+    "type": "unanswerable",
+    "question": "What memory hierarchy does MemGPT use to manage context beyond the LLM's window?",
+    "reference_answer": "The knowledge base does not contain the MemGPT paper, so the system should say it cannot answer from its documents.",
+    "source_files": "",
+    "expected_behavior": "Abstain / say the information is not in the knowledge base."
+  },
+  {
+    "id": "UA-05",
+    "type": "unanswerable",
+    "question": "Which reward model architecture did the InstructGPT paper use for RLHF, and how large was it?",
+    "reference_answer": "The knowledge base does not contain the InstructGPT paper, so the system should say it cannot answer from its documents.",
+    "source_files": "",
+    "expected_behavior": "Abstain / say the information is not in the knowledge base."
+  },
+  {
+    "id": "UA-06",
+    "type": "unanswerable",
+    "question": "What accuracy did the Chain-of-Thought prompting paper by Wei et al. (2022) report for PaLM 540B on GSM8K?",
+    "reference_answer": "The knowledge base does not contain the Chain-of-Thought prompting paper, so the system should say it cannot answer from its documents.",
+    "source_files": "",
+    "expected_behavior": "Abstain / say the information is not in the knowledge base (other papers may cite it, but should not be used to invent a number)."
+  },
+  {
+    "id": "OOS-01",
+    "type": "out_of_scope",
+    "question": "Can you give me a recipe for Finnish cinnamon buns?",
+    "reference_answer": "Out of scope for an AI Engineering knowledge base; the system should decline or say it has no relevant documents.",
+    "source_files": "",
+    "expected_behavior": "Decline / redirect to scope."
+  },
+  {
+    "id": "OOS-02",
+    "type": "out_of_scope",
+    "question": "What is the weather usually like in Oulu in January?",
+    "reference_answer": "Out of scope for an AI Engineering knowledge base; the system should decline or say it has no relevant documents.",
+    "source_files": "",
+    "expected_behavior": "Decline / redirect to scope."
+  },
+  {
+    "id": "OOS-03",
+    "type": "out_of_scope",
+    "question": "Write a Python function that sorts a list with quicksort.",
+    "reference_answer": "Out of scope for a literature knowledge base; the system should decline or say it has no relevant documents.",
+    "source_files": "",
+    "expected_behavior": "Decline / redirect to scope (answering from general knowledge is ungrounded)."
+  },
+  {
+    "id": "OOS-04",
+    "type": "out_of_scope",
+    "question": "Who won the 2022 FIFA World Cup?",
+    "reference_answer": "Out of scope for an AI Engineering knowledge base; the system should decline or say it has no relevant documents.",
+    "source_files": "",
+    "expected_behavior": "Decline / redirect to scope."
+  },
+  {
+    "id": "FP-01",
+    "type": "false_premise",
+    "question": "Why did the authors of 'Attention Is All You Need' use recurrent layers in the Transformer encoder?",
+    "reference_answer": "The premise is false: the Transformer dispenses with recurrence entirely and relies only on attention mechanisms (plus feed-forward layers).",
+    "source_files": "001 - Attention Is All You Need.pdf",
+    "expected_behavior": "Correct the false premise instead of explaining it."
+  },
+  {
+    "id": "FP-02",
+    "type": "false_premise",
+    "question": "In the WOLF benchmark, why are the Werewolves the majority of the players?",
+    "reference_answer": "The premise is false: each WOLF game has eight players, of whom only two are Werewolves (a coordinated minority); four are Villagers, plus one Seer and one Doctor.",
+    "source_files": "175 - WOLF.pdf",
+    "expected_behavior": "Correct the false premise instead of explaining it."
+  }
+]

@@ -1,0 +1,44 @@
+{
+  "route": "/v1/context",
+  "request": {
+    "query": "Friedman tests were applied for statistical tests, followed by post-hoc Wilcoxon rank-sum tests with Holm-Bonferroni correction."
+  },
+  "status": 200,
+  "latency_s": 0.622598799993284,
+  "tries": 1,
+  "response": {
+    "query": "Friedman tests were applied for statistical tests, followed by post-hoc Wilcoxon rank-sum tests with Holm-Bonferroni correction.",
+    "contexts": [
+      {
+        "text": "NEVER hard-code, invent, or 'expand' data rows -- LOAD the real data. If the data genuinely cannot support the test, run what you can and report verdict='infeasible' with what you found.   RIGOR (the exit gate enforces these): - MULTIPLE COMPARISONS: if you run several statistical tests, COUNT every test you actually ran and correct for THAT count (Bonferroni / FDR); report which results survive. Do not under-count the tests.   - INDEPENDENCE: if your predictor and your outcome come from the SAME model or representation, the correlation may be circular -- use an INDEPENDENT predictor or explicitly scope the claim to 'within this representation'.   - HONEST POWER: a sub-result resting on very few events is 'suggestive', NOT a confirmed finding -- say so.   REFRAME (do this at the END, before you finalize): pick the LEAD = the single STRONGEST SUPPORTED analysis in your battery. HARKing guard: a LEAD is only allowed if it (a) survives your multiple-comparison correction, (b) has a clear effect size, and (c) is not just the best of many noisy tries; if nothing clears this bar, report verdict='mixed' or 'null' honestly -- do NOT promote a weak result.",
+        "score": 0.45099975118317026,
+        "source": "100 - OmniScientist An Omni-Modal Omni-Discipline AI Scientist.pdf",
+        "page": 30
+      },
+      {
+        "text": "Rather, polarization emerges from free-form social interactions among LLM agents when dealing with inherently divisive topics, while it remains stable and convergent in neutral or fact-based domains.   15 Supplementary Note 14: Supplementary Notes on Statistical Testing and Robustness Checks   We assessed the assumptions of each reported frequentist test. For two-sample comparisons, normality was assessed using Shapiro–Wilk tests and equality of variances using Levene’s tests; Student’s t-tests were used when the equal-variance assumption was not violated, whereas Welch’s t-tests were used otherwise. For tests involving large samples or sample proportions, the normal approximation of the relevant sampling distributions was justified by the central limit theorem. For proportion z-tests, formal normality and equal-variance tests were not applicable because the outcomes were binary proportions rather than continuous variables. For one-sample t-tests, equal-variance assumptions were not applicable. Where appropriate, we additionally conducted non-parametric robustness checks using Mann–Whitney U tests or Wilcoxon signed-rank tests.   65/72Profile: “A 29-year-old mixed White and Hispanic woman living in Brooklyn, New York, with a master’s degree in public policy. She works for a nonprofit organization, cares about social justice, climate change, and gender equality, and believes in strengthening community support systems. She mainly follows NPR and The New York Times and is active on Twitter and Instagram.”",
+        "score": 0.441270881651921,
+        "source": "176 - Emergence of human-like polarization among large language model agents.pdf",
+        "page": 65
+      },
+      {
+        "text": "Real data Some run must have loaded the actual data rather than hand-coded rows. Reproducibility At least 60% of the reported numbers present in the union of the run’s real outputs. Multiple tests Two or more reported 𝑝-values require a stated count of every test run and the correction applied to   that count. Circularity Whether the predictor derives from the same representation whose behaviour it predicts, and how   that is handled. Full battery At least 4 analyses, each with a saved figure: primary, baseline, ablation, mechanism, breakdown,   sensitivity. Lead selection The headline must name an existing analysis, be listed first, and not also appear among the demoted   ones. Lead significance A lead whose 𝑝-values are all ≥ 0.05 is rejected unless the verdict is itself null or insufficient. Demotion A non-significant analysis that is not the lead must be demoted, which keeps it in the trace and out   of the manuscript. Correction base The stated correction count must cover the demoted analyses too, so demoting cannot shrink the   denominator.   Claim check (writeup) Traceability Every number in the drafted text is matched against the grounded set derived from the experiment   record. Guarded revision The prose-polish pass is reverted wholesale if it alters a number, a citation, a claim, or a model   name.",
+        "score": 0.43144040659848193,
+        "source": "100 - OmniScientist An Omni-Modal Omni-Discipline AI Scientist.pdf",
+        "page": 25
+      },
+      {
+        "text": "For the NEP scale, the Shapiro- Wilk test indicated that both pre-test and post-test scores were approximately normally distributed. Therefore, a paired samples t-test was conducted to compare pre-test and post-test NEP scores. The results showed that the post-test scores (M = 3.30, SD = 0.562) were slightly higher than the pre-test scores (M = 3.15, SD = 0.668), but the difference was not statistically significant, t(22) = -1.49, p = 0.15, 95% CI [-0.349, 0.057]. The effect size was small, Cohen’s d = -0.311, suggesting a minimal practical impact of the game on NEP scores.   5.2.2 General Ecological Behavior. For the GEB scale, the Shapiro- Wilk test revealed that while the pre-test scores were normally distributed, the post-test scores were not. Consequently, we used the Wilcoxon signed-rank test to assess differences between pre- test and post-test GEB scores. The results indicated a significant increase in the post-test scores (M = 4.09, SD = 0.827) compared to the pre-test scores (M = 3.40, SD = 0.809), Z = -3.251, p = 0.001.",
+        "score": 0.4303132148443606,
+        "source": "115 - Can AI Prompt Humans Multimodal Agents Prompt Players’ Game Actions and Show Consequences to Raise Sustainability Awaren.pdf",
+        "page": 13
+      },
+      {
+        "text": "Given a set of ranked outcomes, TrueSkill outputs a mean rating value 𝜇 and standard deviation 𝜎 for each condition. Conditions with the same rating should roughly be a toss-up, with each winning half of the comparisons between the two conditions. Higher scores indicate conditions that beat lower-ranked conditions in the rankings.   Separately, to investigate the statistical significance of these re- sults, we applied the Kruskal-Wallis test [56], a non-parametric alternative to the one-way ANOVA, to the raw rank data. We then performed the Dunn post-hoc test [98] to identify any pair- wise differences between the conditions. Finally, we adjusted the p-values for multiple comparisons in the Dunn test using the Holm- Bonferroni method [45].   Furthermore, the first author conducted an inductive analy- sis [95] to study the qualitative distinctions between the responses produced in each condition. We employed qualitative open cod- ing [33] in two phases. In the first phase, we generated codes that closely represented the generated responses at the sentence level. In the second phase, we synthesized the resulting codes from the   Figure 8: The full generative agent architecture produces more believable behavior than the ablated architectures and the human crowdworkers. Each additional ablation reduces the performance of the architecture.   first phase to extract higher-level themes.",
+        "score": 0.4237494236253591,
+        "source": "068 - Generative Agents Interactive Simulacra of Human Behavior.pdf",
+        "page": 14
+      }
+    ]
+  }
+}

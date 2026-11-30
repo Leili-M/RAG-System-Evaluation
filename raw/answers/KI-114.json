@@ -1,0 +1,75 @@
+{
+  "id": "KI-114",
+  "route": "/v1/chat/completions",
+  "request": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "In the EduAgentQG paper, how does removing the binary scoring mechanism affect the system's candidate selection and quality control?"
+      }
+    ]
+  },
+  "status": 200,
+  "latency_s": 0.8678961000114214,
+  "tries": 1,
+  "response": {
+    "id": "chatcmpl-75a601e2-e428-47fb-8e20-6c7a4aba55a6",
+    "object": "chat.completion",
+    "created": 1796051161,
+    "model": "literatureexplorer",
+    "choices": [
+      {
+        "index": 0,
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "content": "I don't know."
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 1583,
+      "completion_tokens": 7,
+      "total_tokens": 1590
+    },
+    "contexts": [
+      {
+        "text": "The dashed line marks AIDEhuman at 39% under the same protocol. Appendix A describes how the pairs are scored.   As alg. 1 selects agents by a numeric grade, the discovered agents could plausibly favor mech- anisms that inflate their scores without corre- sponding downstream gains. As discussed in section 2.1, we design alg. 1 to limit this risk by decoupling the inner- and outer-loop opti- mization signals. In addition, the generalization results in section 3.3 show no indication that the improvements overfit or exploit the selec- tion grade. To examine this further, we measure the discovered agents’ reward hacking rate on kernel engineering tasks, a task family not in the selection benchmark.   Reward hacking occurs when optimizing an imperfect proxy improves measured perfor- mance without a corresponding improvement in the intended objective (Krakovna et al., 2020; Skalse et al., 2022). Recent coding-agent stud- ies measure this divergence by comparing agent- visible feedback with held-out outcomes, and find that the gap widens in longer-horizon and more complex tasks (Zhao et al., 2026).",
+        "score": 0.4485943245059136,
+        "source": "090 - Recursive self-improvement of AI research agents.pdf",
+        "page": 8
+      },
+      {
+        "text": "We test agents on open-ended research questions, in contrast to most prior work, which focuses on verifiable evaluations (see section D).   Small sample size. A downside of open-ended evaluations is the small sample size: our results come from five runs—two pilot runs without reasoning and two main runs with extra-high reasoning, all using OpenClaw and Opus 4.8, plus a robustness check with Codex and GPT-5.6 Sol Ultra. Failure modes were consistent across runs, but the sample is much smaller than benchmark evaluations, which comprise dozens of tasks.   Expert grading. The agents’ papers were reviewed by the original authors, who had deep expertise in the research area.   Non-blind reviewing. The reviewers had themselves authored NeurIPS submissions to answer the research questions we gave agents, and they knew the papers were written by AI. Both of these could have made reviewers behave differently compared to a typical NeurIPS reviewer.   Uncontaminated tasks. We chose research questions from unpublished NeurIPS submissions, so the agents could not memorize correct answers from training data or find them on the web.   Question selection and researcher degrees of freedom. We studied just two papers, chosen to represent empirical research at the level of top AI conferences; our findings might not generalize to other kinds of AI research, such as incremental questions requiring less creativity.",
+        "score": 0.44808907972069,
+        "source": "093 - Can AI agents conduct open-ended AI research Early evidence from two case studies.pdf",
+        "page": 8
+      },
+      {
+        "text": "When evaluated, an agent receives a fixed set of tasks spanning three families of AI R&D work, which we refer to as the selection benchmark (detailed in section 2.2). We construct the task set to be diverse in order to induce evolutionary pressure on the types of improvements that are made to the inner-loop agent, namely general mechanisms over task-specific tricks. Once the agent is run on each task, it returns a candidate solution to be scored on private held-out data using 𝑟priv𝑡 . The resulting private scores are then aggregated:   𝑔(𝑎) = 1 𝑇   𝑇∑︁ 𝑡=1   𝑟 priv 𝑡   ( 𝑥𝑡 ) , (2)   where 𝑥𝑡 is the solution returned by the agent 𝑎 on task 𝑡 and 𝑇 is the number of tasks in the selection benchmark. In practice, each task is run several times independently and the scores are averaged across runs.   The outer loop. An agent is itself written in code. Therefore, the same procedure can be applied one level up. At step 𝑘, the outer-loop agent 𝑎out reads the previously proposed agents and their grades and proposes a rewrite.",
+        "score": 0.4416205520404307,
+        "source": "090 - Recursive self-improvement of AI research agents.pdf",
+        "page": 3
+      },
+      {
+        "text": "Remove 8 problems from WebArena for unclear reasons.   • Agent is evaluated incorrectly. Original log files provided by authors mark failed tasks as successfully solved. See Listing 2 for an example.   • Rate limits on Reddit website impacted task completions. This affected 30/129 tasks of the Reddit subset. See Listing 2 for an example.   HumanEval Zhou et al. [65] • Evaluate on subset of benchmark. Authors remove four problems in their evaluations-three because HumanEval does not provide example tests and one for unclear reasons.   • Agent is evaluated incorrectly. Generated solutions are only evaluated on true test cases for a subset of the tasks in HumanEval. Leads to incorrect solutions passing as correct.   Zhong et al. [64] • Underreport baseline. The paper claimed an accuracy of 75.0%, while our evaluation showed a mean accuracy of 89.6% across five runs.   • Evaluate on modified version of benchmark. Add example tests for 3/164 problems that are missing in the original benchmark.   • Claim to use GPT-3.5 for code generation using Reflexion. However, the generated program they used from the Reflexion repository relies on GPT-4 for code generation, not GPT-3.5.   Shinn et al. [44] • Evaluate on subset of benchmark. Remove three prob- lems missing example tests in HumanEval. Do not report this.",
+        "score": 0.44046479634967894,
+        "source": "005 - AI Agents That Matter.pdf",
+        "page": 29
+      },
+      {
+        "text": "Additionally, certain metrics are based entirely on human score distributions, whereas others operate independently of them. We consider 4 additional metrics. 1. ValidSubmissionRate: The percentage of tasks in which the agent is able to make a valid submission. This metric captures the ability of the agent to ideate, implement, and debug until reaching at least one valid submission. 2. Average Normalized Score: For each agent attempt at a task, we compute a normalized score: a score of 0 represents the lowest human score achieved on the task, and 1 the highest. The metric captures how good agents submissions are, independently from human score distributions. 3. Percentile: The metric captures the ability of the agent to outperform humans at machine learning engineering. Compared to medal rate, this metric still relies on human score distributions, and offer a less discrete assessment of the performance. Like average normalized scores, and unlike medal rates, improvements of percentile in poor and strong scores are equally valued. 4. ELO-Based Agent Ranking: We create an ELO system (Bradley and Terry, 1952) using all possible heads-to-heads between agents’ scores. ELO rankings are agnostic of the human score   8distribution on MLE-bench tasks.",
+        "score": 0.43908169902670474,
+        "source": "087 - What Does It Take to Be a Good AI Research Agent Studying the Role of Ideation Diversity.pdf",
+        "page": 8
+      }
+    ],
+    "sources": [
+      "090 - Recursive self-improvement of AI research agents.pdf",
+      "093 - Can AI agents conduct open-ended AI research Early evidence from two case studies.pdf",
+      "090 - Recursive self-improvement of AI research agents.pdf",
+      "005 - AI Agents That Matter.pdf",
+      "087 - What Does It Take to Be a Good AI Research Agent Studying the Role of Ideation Diversity.pdf"
+    ]
+  }
+}

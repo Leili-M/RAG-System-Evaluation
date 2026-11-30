@@ -1,0 +1,75 @@
+{
+  "id": "KI-082",
+  "route": "/v1/chat/completions",
+  "request": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "In the paper \"The Anatomy of a Personal Health Agent\", how many critical user journeys (CUJs) and common query types were identified, and which agents are assigned to handle personal data queries (CUJ2)?"
+      }
+    ]
+  },
+  "status": 200,
+  "latency_s": 0.8557255999767222,
+  "tries": 1,
+  "response": {
+    "id": "chatcmpl-ea684e98-7f19-486a-8084-f9d41752d7c0",
+    "object": "chat.completion",
+    "created": 1796051158,
+    "model": "literatureexplorer",
+    "choices": [
+      {
+        "index": 0,
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "content": "I don't know."
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 1669,
+      "completion_tokens": 7,
+      "total_tokens": 1676
+    },
+    "contexts": [
+      {
+        "text": "The full prompt is shown in Supplementary Information 17. Because the patient agent is grounded in an HPI extracted from retro- spective discharge summaries, one might argue that its responses may reflect a more structured account than verbatim, unprompted patient speech in real emergency departments. We therefore evaluated patient agent faithfulness and the absence of premature diagnostic informa- tion disclosure (including under adversarial prompting) as reported in Fig. 2 and its (non-)linearity in providing diagnostically relevant information throughout the course of the conversation.   Medical agent definition In addition to the patient agent, we developed MIRA, designed as a vir- tual physician, that maintains an interactive dialogue with the patient simulation agent and can—at every turn—invoke external tools for tasks such as laboratory and microbiology testing, imaging requests, medication ordering and other actions detailed in ‘Medical tools’. Each conversation begins with a structured initiation, where MIRA is prompted using the input ‘The patient you are now seeing has primary symptoms: {primary_symptom}’. The primary symptom is derived from the triage patient’s chief complaint, much as in a real-world setting where patients are assessed at a triage desk and report their reason for visit. Next, throughout the interaction, MIRA either generates an appropriate response to the patient or determines if external resources are required.",
+        "score": 0.4382381574434617,
+        "source": "083 - Towards autonomous medical artificial intelligence agents.pdf",
+        "page": 13
+      },
+      {
+        "text": "Feature Engineering Querieswere responsible for extracting and transforming attributes, necessitating a thorough understand- ing of the task and precise selection of columns. Machine Learning Analysis Queries relied on effective data preparation and the genera- tion of machine learning code to interpret data.Multi-task Statistics Queries involved a sequence of tasks within one question, requiring advanced validation techniques to verify the accuracy of the task plan. Complex Data Understanding Queries involved intricate filter conditions and aggregation functions across multiple attributes, necessitating highly accurate data profiling. AgenticData signifi- cantly outperformed CodeAgent on complex data analysis queries due to its intermediate logic semantic plan layer, which ensured the precision of code implementation.   We categorized queries in Spider-2.0-Lite into four groups, as shown in Figure 9(c). Aggregation Queries focused on statistics from a single table and required an understanding of the task.Multi-table Queries involved combining data and computing statistics across several tables, necessitating careful data selection and identification of relationships between datasets. Nested Queries included complex analytical tasks that require materialized views to clarify SQL logic. Recursive Data Analysis Queries involved self-referential operations to navigate a graph-like data structure, demanding sophisticated logic validation skills. Our method outperformed baselines by 25% on aggregation and recursive data analysis queries. This was due to our validation techniques for effectively rectifying intricate queries.   We categorized queries in Real-Bank into four groups, as shown in Figure 9(d).",
+        "score": 0.4365123505100393,
+        "source": "110 - AgenticData An Agentic Data Analytics System for Heterogeneous Data.pdf",
+        "page": 10
+      },
+      {
+        "text": "This tool functions outside the FHIR framework and uses the o1 model series (o1-preview35), which generates intermediate outputs for logical planning before gen- erating a final response. The prompt (shown in Supplementary Informa- tion 16) includes the full conversation history, results from prior tool usage, and a schema of all available tools as input, alongside few-shot examples illustrating the desired output format.   Patient agent definition We define a patient simulation agent to engage in multi-turn conversa- tions with MIRA to simulate realistic clinical interactions. The patient   agent does not have access to external tools (we acknowledge that the absence of tools may not fully align with the traditional definition of an agent36 but follow the terminology of Schmidgall et al.14 for consist- ency). It receives the clinical HPI derived from the MIMIC-IV dataset as input, along with detailed instructions specifying its expected behav- iour, especially to explicitly direct it to faithfully adhere to the case details provided while disregarding any post-simulation information that was inadvertently included, such as final diagnoses, treatments (such as medication) administered during the emergency department visit, or findings from diagnostic imaging. In instances where MIRA inquiries about information not included in the provided clinical his- tory, the patient agent is instructed to respond that he or she does not know. The full prompt is shown in Supplementary Information 17.",
+        "score": 0.4359626032731101,
+        "source": "083 - Towards autonomous medical artificial intelligence agents.pdf",
+        "page": 13
+      },
+      {
+        "text": "Simple Queries involved entire table statis- tics without including predicates or specific columns. Single Data Statistic Queries required data statistics that involved intricate pred- icates and column alignment. Multiple Data Statistic Queries were characterized by cross-data aggregation incorporating complex predicates and join conditions. Complex Logic Queries necessitated the formulation of sophisticated rules to derive the targeted re- sults. AgenticData outperformed the baseline MultiStep across all task categories, notably in single data statistic and complex logic matching tasks. This success was attributed to the feedback-driven framework and sophisticated validation agents that adeptly iden- tified semantic errors in predicates and refined logical plans. On some task types like complex matching queries, it was hard to write a right plan even for human, because there were many missing knowledge. For example, some tasks required data merging on mul- tiple attributes, and there may be implicit knowledge for joins like \"attribute ACI with NULL is a wildcard\".   We categorized DABench queries into four types, as shown in Fig- ure 9(b). Feature Engineering Querieswere responsible for extracting and transforming attributes, necessitating a thorough understand- ing of the task and precise selection of columns. Machine Learning Analysis Queries relied on effective data preparation and the genera- tion of machine learning code to interpret data.Multi-task Statistics Queries involved a sequence of tasks within one question, requiring advanced validation techniques to verify the accuracy of the task plan.",
+        "score": 0.4338879141026265,
+        "source": "110 - AgenticData An Agentic Data Analytics System for Heterogeneous Data.pdf",
+        "page": 10
+      },
+      {
+        "text": "DataVoyager arXiv’24   MatPlotAgent ACL’24   Alpha-SQL ICML’25   DeepEye-SQL arXiv’25   nvAgent ACL’25   Doctopus VLDB’25   MACT arXiv’25   GraphReader EMNLP’24DataPuzzle   arXiv’25   DAgent arXiv’25   DataNarrative EMNLP’24   Multimodal DeepResearcher   arXiv’25   AutoDCWorkflow EMNLP’25 Findings   λ-Tune SIGMOD’25L1   L0   A ut   on om   y L   ev el   s of   D at   a A   ge nt   s   L2   L3   L4 L5   Data Management Data Preparation   D ata   A nalysis   Data Cleaning Data Integration   Data Discovery Data   Analysis   Structured   U nstructured   D ata   Analysis Report   G eneration   Configuration   Tuning   Query   Optimization   System Diagnosis   Proto-L3   Fig. 2: Representative Data Agents Across Different Levels.   • User-Side Risk. The ambiguity creates expectation mis- matches. When users are unable to clearly aware the scope and limitations of data agents’ capabilities, they can form a flawed understanding of their functionality, leading to a gap between users’ expectations and the system’s actual performance.",
+        "score": 0.43319824153265457,
+        "source": "104 - A Survey of Data Agents Emerging Paradigm or Overstated Hype.pdf",
+        "page": 3
+      }
+    ],
+    "sources": [
+      "083 - Towards autonomous medical artificial intelligence agents.pdf",
+      "110 - AgenticData An Agentic Data Analytics System for Heterogeneous Data.pdf",
+      "083 - Towards autonomous medical artificial intelligence agents.pdf",
+      "110 - AgenticData An Agentic Data Analytics System for Heterogeneous Data.pdf",
+      "104 - A Survey of Data Agents Emerging Paradigm or Overstated Hype.pdf"
+    ]
+  }
+}

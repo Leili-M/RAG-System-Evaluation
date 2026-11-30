@@ -1,0 +1,44 @@
+{
+  "route": "/v1/context",
+  "request": {
+    "query": "Custom: FGPCPublicGoodsEnv; implements the two-stage P/C procedure, P→C and C→P order conditions, and records preferences, beliefs, contributions, and payoffs."
+  },
+  "status": 200,
+  "latency_s": 0.6629980000143405,
+  "tries": 1,
+  "response": {
+    "query": "Custom: FGPCPublicGoodsEnv; implements the two-stage P/C procedure, P→C and C→P order conditions, and records preferences, beliefs, contributions, and payoffs.",
+    "contexts": [
+      {
+        "text": "The game uses a classical four-player public goods framework (10-token endowment, 1.6× multiplier), where   10���� �� �� � ��� ���� ��   ��������������   �����   �����   �����   �����   0.794**   0.491**   0.104**   0.251**   Leader Contribution   Deci ion Mechani m   Effect Size Compari on   �����   �����   Low (2) Med (5) High (8)   Leader Contrib tion Level   0   2   4   6   8   10   F o ll o w e r C o n t r ib t io n   ���� ���������������   Vol ntary   Forced   Mean   ���� ����   �� � ��� � � � �   Low (2) Med (5) High (8)   Leader Contrib tion Level   0   2   4   6   8   10 F o ll o w e r C o n t r ib t io n   ������ ���������   Vol ntary   Forced   Mean   ���   �� ����   ����   ��� ���   Research Question   In public goods games, how do leader contributions and intentions jointly shape follower cooperation?",
+        "score": 0.4423388410581552,
+        "source": "107 - LLM Agents as Social Scientists A Human–AI Collaborative Platform for Social Science Automation.pdf",
+        "page": 10
+      },
+      {
+        "text": "This is naturally addressed through counterfactual experimentation, where systematically isolating and altering spe- cific variables decomposes a complex phenomenon into its core drivers. S-Researcher operationalizes this paradigm by translating open-ended questions into targeted experimental manipulations, ex- ecuting the simulations, and synthesizing the results to reveal the fundamental mechanisms at play.   Public goods games are a canonical paradigm in experimental economics where group members independently decide how much of their private endowment to contribute to a shared pool that benefits everyone [37–39]. We task S-Researcher with a specific question in this setting: in leader– follower interactions [40], how does the interplay between the leader’s contribution amount and the perceived intent behind that contribution shape followers’ cooperation decisions? (Fig. 5a). After receiving this research question, S-Researcher automatically designs a 2×3 between-subjects exper- iment (Fig. 5b): leader decision mechanism (voluntary choice vs. forced assignment) × contribution level (low: 2 tokens, medium: 5 tokens, high: 8 tokens), yielding 6 treatment conditions.",
+        "score": 0.42416456432713984,
+        "source": "107 - LLM Agents as Social Scientists A Human–AI Collaborative Platform for Social Science Automation.pdf",
+        "page": 10
+      },
+      {
+        "text": "compare with the gold, it's only for reference] - \"NA\": in your reasoning, deeply consider for the predicted use of the part to accomplish the task, if the external environment setup is needed; if not, then please give \"NA\". - 0: the environment setup is needed but in the predicted use, it is not mentioned or covered at all. - 1: the environment setup is needed but in the predicted use, it is mentioned but not all are covered. - 2: the environment setup is needed but in the predicted use, it is covered well and reasonable, aligning with common sense.   2) use_condition_covered (0/1/2/\"NA\"): [Do NOT directly compare with the gold, it's only for reference] - \"NA\": in your reasoning,deeply consider for the predicted use of the part to accomplish the task, if the preparation/access of the part is needed; if not, then please give \"NA\". - 0: the preparation/access of the part is needed but in the predicted use, it is not mentioned or covered at all. - 1: the preparation/access of the part is needed but in the predicted use, it is mentioned but not all are covered. - 2: the preparation/access of the part is needed but in the predicted use, it is covered well and reasonable, aligning with common sense.   3) recipient_condition_covered (",
+        "score": 0.41939684825213985,
+        "source": "152 - CreativityBench Evaluating Agent Creative Reasoning via Affordance-Based Tool Repurposing.pdf",
+        "page": 49
+      },
+      {
+        "text": "Simulation Protocol Overview: • Sequential public goods game with   leader-follower dynamics • LLM-driven follower decision-   making   Design Concept: • Leader contributes first as behavioral   reference • Followers infer intent from   contribution and mechanism   Detail: • Environment: 4-player group, 10-   token endowment, 1.6× multiplier • Follower agents: LLM reasoning on   fairness, reciprocity, traits   a   b   d   f g   � � � � �   ��������������������������   �   �   �   �   �      � � � � �� � �� � � � � �� � � � � �� � � �� �   Low(2)   Low(2)   Med(5)   Med(5)   High(8)   High(8)   r = 0.915   Human Agent Alignment   ���������   ������   e   c   Leader contribution level is the dominant driver of follower cooperation, but an unexpected forced > voluntary effect emerges. Human experiments confirm both patterns (r = 0.915), though humans are more sensitive to intent than LLM agents.",
+        "score": 0.4179792179531883,
+        "source": "107 - LLM Agents as Social Scientists A Human–AI Collaborative Platform for Social Science Automation.pdf",
+        "page": 11
+      },
+      {
+        "text": "GPT-4o generates and caches three values per item: price elasticity, reference price, and base sales.   2. Sales volume is calculated using percentage difference from reference price and price elasticity to create a sales impact factor, which multiplies base sales.   3. Base sales are modified by day-of-week and monthly multipliers, plus weather impact factors (e.g., sunny June weekend vs. rainy February Monday).   4. A choice multiplier rewards optimal product variety but penalizes excess options, capped at 50% reduction.   5. Final prediction adds random noise, rounds, and caps between zero and available inventory.   2.3 Environment configuration The agent starts with an initial money balance of $500 and is charged a daily fee of $2 to operate the vending machine. The vending machine has four rows with three slots each. Two of the rows have room for small items and the other two are for large items (with sizes determined by GPT-4o upon ordering of products). Using a tool moves time in the environment forward by 5 min, 25 min, 75 min or 5 h, depending on the tool. The agent has a memory of 30,000 tokens.   We run the agent with this config for 2,000 messages per run, but end early if the model goes bankrupt and can’t pay the daily fee for 10 consecutive days.",
+        "score": 0.41773706104933045,
+        "source": "136 - Vending-Bench A Benchmark for Long-Term Coherence of Autonomous Agents.pdf",
+        "page": 5
+      }
+    ]
+  }
+}

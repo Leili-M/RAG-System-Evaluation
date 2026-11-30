@@ -1,0 +1,75 @@
+{
+  "id": "M-03",
+  "route": "/v1/chat/completions",
+  "request": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "How do HUMANITY’S LAST EXAM and Agents’ Last Exam each respond to the problem of benchmark saturation, and what distinct kinds of tasks and performance gaps do they report?"
+      }
+    ]
+  },
+  "status": 200,
+  "latency_s": 2.0589475000160746,
+  "tries": 1,
+  "response": {
+    "id": "chatcmpl-9a18dc36-482c-4fb4-93c0-13e21fee4a24",
+    "object": "chat.completion",
+    "created": 1796051145,
+    "model": "literatureexplorer",
+    "choices": [
+      {
+        "index": 0,
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "content": "HUMANITY’S LAST EXAM (HLE) responds to the problem of benchmark saturation by introducing a multi-modal benchmark at the frontier of human knowledge, designed to be the final closed-ended academic benchmark with broad subject coverage. It consists of 2,500 challenging questions across over a hundred subjects, including mathematics, humanities, and the natural sciences. HLE is developed globally by subject-matter experts and consists of multiple-choice and short-answer questions suitable for automated grading. Each question has a known solution that is unambiguous and easily verifiable, but cannot be quickly answered via internet retrieval. State-of-the-art LLMs demonstrate low accuracy and calibration on HLE, highlighting a significant gap between current LLM capabilities and the expert human frontier on closed-ended academic questions.\n\nAgents’ Last Exam (ALE) responds to the problem of benchmark saturation by introducing a benchmark designed to evaluate AI agents on long horizon, economically valuable, real-world tasks with verifiable outcomes. ALE is developed in collaboration with 250+ industry experts and covers non-physical industries defined with reference to O*NET / SOC 2018. It is organized around a task taxonomy with 55 subfields grouped into 13 industry clusters covering 1K+ tasks. ALE aims to address the gap in sustained performance measurement on real and economically valuable workflows, which has not translated into economically meaningful deployment across many professional domains."
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 1661,
+      "completion_tokens": 295,
+      "total_tokens": 1956
+    },
+    "contexts": [
+      {
+        "text": ". Corresponding to {sunyiyou,dawnsong}@berkeley.edu. Full affiliations in Appendix A.   ar X   iv :2   60 6.   05 40   5v 3   [ cs   .A I]   9 O   ct 2   02 6         https://agents-last-exam.org        https://github.com/rdi-berkeley/agents-last-exam        https://huggingface.co/datasets/agents-last-exam/agents-last-exam        https://agents-last-exam.org/leaderboard        https://arxiv.org/abs/2606.05405v3Abstract Recent AI systems have achieved strong results on a wide range of benchmarks, yet these gains have not translated into economically meaningful deployment across many professional domains. We argue that this gap is largely an evaluation problem: widely used benchmarks lack sustained performance measurement on real and economically valuable workflows. This paper introduces Agents’ Last Exam (ALE), a benchmark designed to evaluate AI agents on long horizon, economically valuable, real world tasks with verifiable outcomes. Developed in collaboration with 250+ industry experts, ALE covers non-physical industries defined with reference to O*NET / SOC 2018 (the U.S. federal occupational taxonomy). It is organized around a task taxonomy with 55 sub fields grouped into 13 industry clusters covering 1K+ tasks.",
+        "score": 0.5892514846385833,
+        "source": "144 - Agents' Last Exam.pdf",
+        "page": 1
+      },
+      {
+        "text": "In response, we introduce HUMANITY’S LAST EXAM (HLE), a multi-modal bench- mark at the frontier of human knowledge, designed to be the final closed-ended academic benchmark of its kind with broad subject coverage. HLE consists of 2,500 questions across dozens of subjects, including mathematics, humanities, and the natural sciences. HLE is developed globally by subject-matter experts and con- sists of multiple-choice and short-answer questions suitable for automated grading. Each question has a known solution that is unambiguous and easily verifiable, but cannot be quickly answered via internet retrieval. State-of-the-art LLMs demon- strate low accuracy and calibration on HLE, highlighting a significant gap between current LLM capabilities and the expert human frontier on closed-ended academic questions. To inform research and policymaking upon a clear understanding of model capabilities, we publicly release HLE at https://lastexam.ai.   1 Introduction   The capabilities of large language models (LLMs) have progressed dramatically, exceeding human performance across a diverse array of tasks. To systematically measure these capabilities, LLMs are evaluated upon benchmarks: collections of questions which assess model performance on tasks such as math, programming, or biology.",
+        "score": 0.5779623721265672,
+        "source": "135 - Humanity's Last Exam.pdf",
+        "page": 4
+      },
+      {
+        "text": "Qizheng Zhang, Yuexing Hao, Xiaoming Li, Xiangyi Li, Bingran You, Wenjun Ke   Leading institution: University of California, Berkeley. Corresponding to {sunyiyou,dawnsong}@berkeley.edu. Full affiliations in Appendix A.   ar X   iv :2   60 6.   05 40   5v 3   [ cs   .A I]   9 O   ct 2   02 6         https://agents-last-exam.org        https://github.com/rdi-berkeley/agents-last-exam        https://huggingface.co/datasets/agents-last-exam/agents-last-exam        https://agents-last-exam.org/leaderboard        https://arxiv.org/abs/2606.05405v3Abstract Recent AI systems have achieved strong results on a wide range of benchmarks, yet these gains have not translated into economically meaningful deployment across many professional domains. We argue that this gap is largely an evaluation problem: widely used benchmarks lack sustained performance measurement on real and economically valuable workflows. This paper introduces Agents’ Last Exam (ALE), a benchmark designed to evaluate AI agents on long horizon, economically valuable, real world tasks with verifiable outcomes.",
+        "score": 0.5761498991072419,
+        "source": "144 - Agents' Last Exam.pdf",
+        "page": 1
+      },
+      {
+        "text": "However, state-of-the-art models now achieve nearly perfect scores on many existing evaluations [3, 15, 17, 35, 38, 51, 58], obscuring the full extent of current and future frontier AI capabilities [28, 33, 39, 40]. This has motivated the development of more challenging benchmarks which test for multi-modal capabilities [2, 11, 27, 29, 32, 48, 50, 55, 59, 61], strengthen existing benchmarks [25, 44, 46, 50, 55], filter questions over multiple stages of review [19, 28, 31, 34, 45], and employ experts to write tests for advanced academic knowledge [5, 19, 31, 35, 42, 45]. HLE combines these approaches: the questions are developed by subject-matter experts and undergo multiple rounds of review, while preserving the broad subject- matter coverage of MMLU. As a result, HLE provides a clear measurement of the gap between current AI capabilities and human expertise on closed-ended academic tasks, complementing other assessments of advanced capabilities in open-ended domains [11, 36, 37, 57].   3 Dataset   HUMANITY’S LAST EXAM (HLE) consists of 2,500 challenging questions across over a hundred subjects.",
+        "score": 0.5702034162687609,
+        "source": "135 - Humanity's Last Exam.pdf",
+        "page": 5
+      },
+      {
+        "text": "Contributors: see Appendix A.   3Abstract   Benchmarks are important tools for tracking the rapid advancements in large lan- guage model (LLM) capabilities. However, benchmarks are not keeping pace in difficulty: LLMs now achieve over 90% accuracy on popular benchmarks like MMLU, limiting informed measurement of state-of-the-art LLM capabilities. In response, we introduce HUMANITY’S LAST EXAM (HLE), a multi-modal bench- mark at the frontier of human knowledge, designed to be the final closed-ended academic benchmark of its kind with broad subject coverage. HLE consists of 2,500 questions across dozens of subjects, including mathematics, humanities, and the natural sciences. HLE is developed globally by subject-matter experts and con- sists of multiple-choice and short-answer questions suitable for automated grading. Each question has a known solution that is unambiguous and easily verifiable, but cannot be quickly answered via internet retrieval. State-of-the-art LLMs demon- strate low accuracy and calibration on HLE, highlighting a significant gap between current LLM capabilities and the expert human frontier on closed-ended academic questions. To inform research and policymaking upon a clear understanding of model capabilities, we publicly release HLE at https://lastexam.ai.   1 Introduction   The capabilities of large language models (LLMs) have progressed dramatically, exceeding human performance across a diverse array of tasks.",
+        "score": 0.5588783429085724,
+        "source": "135 - Humanity's Last Exam.pdf",
+        "page": 3
+      }
+    ],
+    "sources": [
+      "144 - Agents' Last Exam.pdf",
+      "135 - Humanity's Last Exam.pdf",
+      "144 - Agents' Last Exam.pdf",
+      "135 - Humanity's Last Exam.pdf",
+      "135 - Humanity's Last Exam.pdf"
+    ]
+  }
+}

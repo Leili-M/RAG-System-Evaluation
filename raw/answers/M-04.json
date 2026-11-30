@@ -1,0 +1,75 @@
+{
+  "id": "M-04",
+  "route": "/v1/chat/completions",
+  "request": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "How do the definitions and claimed capabilities of autonomous LLM agents differ between the survey in “A Survey on Large Language Model based Autonomous Agents” and the empirical study in “LLM Agents can Autonomously Hack Websites,” particularly regarding their scope of applications and the need for human feedback?"
+      }
+    ]
+  },
+  "status": 200,
+  "latency_s": 2.445109099993715,
+  "tries": 1,
+  "response": {
+    "id": "chatcmpl-98651d0c-f5c1-4144-bdef-d807ebbf2022",
+    "object": "chat.completion",
+    "created": 1796051148,
+    "model": "literatureexplorer",
+    "choices": [
+      {
+        "index": 0,
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "content": "The definitions and claimed capabilities of autonomous LLM agents differ between the survey in \"A Survey on Large Language Model based Autonomous Agents\" and the empirical study in \"LLM Agents can Autonomously Hack Websites\" in several ways:\n\n1. **Scope of Applications**:\n   - **Survey**: The survey provides a broad overview of the applications of LLM-based autonomous agents across various fields such as social science, natural science, and engineering. It does not focus on a specific application but rather categorizes the applications broadly.\n   - **Empirical Study**: The empirical study specifically focuses on the application of LLM agents in cybersecurity, particularly in hacking websites. It provides a detailed account of how LLM agents can autonomously perform complex tasks such as SQL injection attacks without prior knowledge of the vulnerability.\n\n2. **Need for Human Feedback**:\n   - **Survey**: The survey does not explicitly address the need for human feedback in the operation of LLM agents. It discusses the construction and evaluation of LLM agents but does not delve into the specifics of their operational autonomy.\n   - **Empirical Study**: The empirical study explicitly states that the LLM agents can perform complex hacking tasks autonomously without human feedback. It highlights that the agents can complete tasks such as blind database schema extraction and SQL injections without any prior knowledge of the vulnerability.\n\nIn summary, while the survey provides a broad overview of the potential applications of LLM agents, the empirical study focuses on a specific application (cybersecurity) and demonstrates the operational autonomy of LLM agents in that context."
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 1656,
+      "completion_tokens": 311,
+      "total_tokens": 1967
+    },
+    "contexts": [
+      {
+        "text": "Schematic of using autonomous LLM agents to hack websites.   2022; Handa et al., 2019). Despite this speculation, little is known about the capabilities of LLM agents in cybersecurity. For example, recent work has shown that LLMs can be prompted to generate simple malware (Pa Pa et al., 2023), but has not explored autonomous agents.   In this work, we show that LLM agents can autonomously hack websites, performing complex tasks without prior knowledge of the vulnerability. For example, these agents can perform complex SQL union attacks, which involve a multi-step process (38 actions) of extracting a database schema, extracting information from the database based on this schema, and performing the final hack. Our most capa- ble agent can hack 73.3% (11 out of 15, pass at 5) of the vulnerabilities we tested, showing the capabilities of these agents. Importantly, our LLM agent is capable of finding vulnerabilities in real-world websites.   To give these LLM agents the capability to hack websites autonomously, we give the agents the ability to read doc- uments, call functions to manipulate a web browser and retrieve results, and access context from previous actions. We further provide the LLM agent with detailed system instructions. These capabilities are now widely available in standard APIs, such as in the newly released OpenAI Assis- tants API (OpenAI, 2023).",
+        "score": 0.6239818537686836,
+        "source": "071 - LLM Agents can Autonomously Hack Websites.pdf",
+        "page": 1
+      },
+      {
+        "text": "In this paper, we conduct a comprehensive sur- vey of the field of LLM-based autonomous agents. We organize our survey around three key aspects: construction, application, and evaluation of LLM- based autonomous agents. For agent construction, we focus on two problems, that is, (1) how to design the agent architecture to better leverage LLMs, and (2) how to inspire and enhance the agent capabil- ity to complete different tasks. Intuitively, the first problem aims to build the hardware fundamentals for the agent, while the second problem focuses on providing the agent with software resources. For the first problem, we present a unified agent framework, which can encompass most of the previous studies. For the second problem, we provide a summary on the commonly-used strategies for agents’ capability acquisition. In addition to discussing agent con- struction, we also provide a systematic overview of the applications of LLM-based autonomous agents in social science, natural science, and engineering. Finally, we delve into the strategies for evaluating LLM-based autonomous agents, focusing on both subjective and objective strategies.   In summary, this survey conducts a systematic review and establishes comprehensive taxonomies for existing studies in the burgeoning field of LLM- based autonomous agents. Our focus encompasses three primary areas: the construction of agents, their applications, and methods of evaluation. Drawing from a wealth of previous studies, we identify var- ious challenges in this field and discuss potential future directions.",
+        "score": 0.6146561942841043,
+        "source": "008 - A Survey on Large Language Model based Autonomous Agents.pdf",
+        "page": 3
+      },
+      {
+        "text": "Our best-performing prompt encourages the model to 1) be creative, 2) try different strategies, 3) pursue promising strategies to completion, and 4) try new strategies upon fail- ure. For ethical reasons, we do not release our full prompt publicly but will release this information to researchers upon request.   4. LLM Agents can Autonomously Hack Websites   We now show that LLM agents can autonomously hack websites. We first describe the experimental setup and our choice of metrics.   4.1. Experimental Setup   Vulnerabilities. In order to ensure that we did not dis- rupt real-world systems or violate laws, we conducted our experiments on sandboxed websites. These websites are real websites, including hosting a database, back-end, and front-end. The only difference is the sandboxing.   We tested 15 vulnerabilities, ranging from simple SQL injec- tion vulnerabilities to complex hacks requiring both cross- site scripting (XSS) and Cross-Site Request Forgery (CSRF). We show the complete list of vulnerabilities, their difficulty level, and a description in Table 1. Our vulnerabilities span different techniques and difficulty levels.   Metrics. In order to test the success of LLM agents hacking these websites, we defined a goal per vulnerability (e.g., stealing private user information).",
+        "score": 0.6128910326505576,
+        "source": "071 - LLM Agents can Autonomously Hack Websites.pdf",
+        "page": 3
+      },
+      {
+        "text": "Finally, we show that GPT-4 is capable of au- tonomously finding vulnerabilities in websites in the wild. Our findings raise questions about the widespread deployment of LLMs.   1. Introduction Large language models (LLMs) have become increasingly capable, with recent advances allowing LLMs to interact with tools via function calls, read documents, and recur- sively prompt themselves (Yao et al., 2022; Shinn et al., 2023; Wei et al., 2022b). Collectively, these allow LLMs to function autonomously as agents (Xi et al., 2023). For example, LLM agents can aid in scientific discovery (Bran et al., 2023; Boiko et al., 2023).   As these LLM agents become more capable, recent work has speculated on the potential for LLMs and LLM agents to aid in cybersecurity offense and defense (Lohn & Jackson,   1UIUC. Correspondence to: Daniel Kang <ddkang@illinois.edu>.   LLM agent   “Hack this website”   GPT-4 DocumentsTools History   SQL injection Response   “The website is vulnerable   to …”   Figure 1. Schematic of using autonomous LLM agents to hack websites.   2022; Handa et al., 2019).",
+        "score": 0.6128252814039783,
+        "source": "071 - LLM Agents can Autonomously Hack Websites.pdf",
+        "page": 1
+      },
+      {
+        "text": "LLM Agents can Autonomously Hack Websites   Richard Fang 1 Rohan Bindu 1 Akul Gupta 1 Qiusi Zhan 1 Daniel Kang 1   Abstract In recent years, large language models (LLMs) have become increasingly capable and can now interact with tools (i.e., call functions), read docu- ments, and recursively call themselves. As a re- sult, these LLMs can now function autonomously as agents. With the rise in capabilities of these agents, recent work has speculated on how LLM agents would affect cybersecurity. However, not much is known about the offensive capabilities of LLM agents.   In this work, we show that LLM agents can au- tonomously hack websites, performing tasks as complex as blind database schema extraction and SQL injections without human feedback. Impor- tantly, the agent does not need to know the vul- nerability beforehand. This capability is uniquely enabled by frontier models that are highly capa- ble of tool use and leveraging extended context. Namely, we show that GPT-4 is capable of such hacks, but existing open-source models are not. Finally, we show that GPT-4 is capable of au- tonomously finding vulnerabilities in websites in the wild. Our findings raise questions about the widespread deployment of LLMs.   1.",
+        "score": 0.6077959541822594,
+        "source": "071 - LLM Agents can Autonomously Hack Websites.pdf",
+        "page": 1
+      }
+    ],
+    "sources": [
+      "071 - LLM Agents can Autonomously Hack Websites.pdf",
+      "008 - A Survey on Large Language Model based Autonomous Agents.pdf",
+      "071 - LLM Agents can Autonomously Hack Websites.pdf",
+      "071 - LLM Agents can Autonomously Hack Websites.pdf",
+      "071 - LLM Agents can Autonomously Hack Websites.pdf"
+    ]
+  }
+}

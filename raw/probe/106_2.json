@@ -1,0 +1,44 @@
+{
+  "route": "/v1/context",
+  "request": {
+    "query": "Computational Tools ShowMol Generate a molecule image from its SMILES representa- tion and embed it directly in Markdown."
+  },
+  "status": 200,
+  "latency_s": 0.6668336000002455,
+  "tries": 1,
+  "response": {
+    "query": "Computational Tools ShowMol Generate a molecule image from its SMILES representa- tion and embed it directly in Markdown.",
+    "contexts": [
+      {
+        "text": "S34Skill Description   Chemistry and small-molecule discovery   tooluniverse-admet- prediction   Comprehensive ADMET (Absorption, Distribution, Metabolism, Excretion, Toxicity) profiling for drug candidates   tooluniverse-binder- discovery   Discover novel small-molecule binders for protein targets using structure-based and ligand-based screening   tooluniverse-chemical- compound-retrieval   Retrieve chemical compound data from PubChem and ChEMBL with disambiguation, cross-referencing, and stereochemistry handling   tooluniverse-chemical- safety   Chemical safety and toxicology assessment integrating ADMET-AI predictions, CTD toxicogenomics, PubChemTox experimental data,...   tooluniverse-chemical- sourcing   Find commercial sources for chemical compounds: PubChem/ChEMBL identity resolution then vendor catalog search across ZINC,...   tooluniverse-small- molecule-discovery   Small molecule identification, characterization, and procurement: PubChem, ChEMBL, BindingDB, ADMET-AI, SwissADME, eMolecules, Enamine   tooluniverse-organic- chemistry   Organic chemistry reasoning guide for reaction product prediction, mechanism analysis (electrophilic/nucleophilic substitution,...   tooluniverse-inorganic- physical-chemistry   Inorganic chemistry, physical chemistry, and materials science: crystal structures, coordination chemistry, lattice parameters,...",
+        "score": 0.43204659254902406,
+        "source": "099 - Democratizing AI scientists using ToolUniverse.pdf",
+        "page": 42
+      },
+      {
+        "text": "RASPA: molecular sim- ulation software for adsorption and diffusion in flexible nanoporous materials. Molecular Simulation 42, 81–101 (2016).   [38] BLAST: Basic local alignment search tool. URL https://blast.ncbi.nlm.nih.gov. Accessed 2 Oct. 2024.   [39] RDKit: Open-source cheminformatics software. URL http://www.rdkit.org. Accessed 6 Oct. 2024.   [40] Bajusz, D., Rácz, A. & Héberger, K. Why is tanimoto index an appropriate choice for fingerprint-based similarity calculations? Journal of cheminformatics 7, 1–13 (2015).   [41] Smith, T. F., Waterman, M. S. et al. Identification of common molecular subsequences. Journal of molecular biology 147, 195–197 (1981).   [42] Hu, E. J. et al. LoRA: Low-rank adaptation of large language models. International Conference on Learning Representations (2022).   [43] Vaswani, A. et al. Attention is all you need. Advances in Neural Information Processing Systems 30 (2017).   21         https://blast.ncbi.nlm.nih.gov        http://www.rdkit.org",
+        "score": 0.43061022563562124,
+        "source": "101 - SciToolAgent A Knowledge Graph-Driven Scientific Agent for Multi-Tool Integration.pdf",
+        "page": 21
+      },
+      {
+        "text": "Unlike approaches that rely on manually constructed exemplars, ACT-SQL automatically generates CoT sequences from the database schema, natural language queries, and corresponding SQL queries, effectively improving the accuracy of complex SQL generation.   c) NL2VIS: Natural Language to Visualization (NL2VIS) aims to enable users to create visualizations and derive ana- lytical insights with natural language interfaces [105]–[111]. Leveraging LLMs’ marked capabilities of understanding and reasoning, systems at L1 are prompted to provide on-demand assistance by translating users’ intents in natural language into visualization specifications [112], [113].   Direct Prompting. Amid the rapid advancement of LLMs, Chat2VIS [112] is among the first to explore off-the-shelf LLMs to generate visualizations directly from natural lan- guage text. Prompt4Vis [67] further enhances by employing automated prompt optimization, introducing a multi-objective example mining module to select the most effective examples for in-context learning. To address the “black-box” nature of LLMs, NL4DV-LLM [114] focuses on explainability by generating a structured analytic specification, which details inferred data attributes, tasks, and design rationale, making the process more transparent and easier to debug.   Step-Wise Reasoning.",
+        "score": 0.4272059324560391,
+        "source": "104 - A Survey of Data Agents Emerging Paradigm or Overstated Hype.pdf",
+        "page": 7
+      },
+      {
+        "text": "Develop a context-free grammar for molecular generation based on reaction rules. Implement a hierarchical diffusion model where: (1) top-level generates scaffold compositions, (2) mid-level adds functional groups, (3) lower-level refines atomic positions. Use reinforcement learning with chemical validity rewards for fine-tuning. Integrate with DFT (density functional theory) for property prediction. Test on QM9, GEOM-Drugs, and real-world protein-ligand design tasks. Expected results. Achieve >95% chemical validity without post-hoc filtering (vs. 60-70% baseline). 40% improve- ment in sample efficiency for inverse design tasks with target property constraints. Demonstrate successful design of novel drug-like molecules with favorable binding affinity predictions.   A.6 Contrastive Knowledge Distillation for Cross-Modal Medical Image Analysis Overall 8.00 (Novelty 8.0 / Feasibility 8.0 / Impact 8.0) | category: loss_function Description. This proposal develops a cross-modal knowledge distillation framework that transfers representation learning capabilities from large vision-language models to specialized medical imaging models. The key innovation is using contrastive learning objectives to align medical image representations with textual medical knowledge (radiology reports, clinical notes) while maintaining task-specific performance. This enables medical imaging models to leverage the rich semantic knowledge in medical text without requiring explicit medical supervision during training. Methodology.",
+        "score": 0.42660623685863996,
+        "source": "109 - PARNESS A Paper Harness for End-to-End Automated Scientific Research with Dynamic Workflows, Full-Text Indexing, and Cro.pdf",
+        "page": 22
+      },
+      {
+        "text": "Visual sketchpad: Sketching as a visual chain of thought for multimodal language models. arXiv preprint arXiv:2406.09403.         mailto:panlu@stanford.edu        https://www.anthropic.com/claude/haiku        https://www.anthropic.com/claude/haiku        https://github.com/microsoft/autogen        https://github.com/microsoft/autogenZhenlan Ji, Daoyuan Wu, Pingchuan Ma, Zongjie Li, and Shuai Wang. 2024. Testing and understanding erroneous planning in llm agents through synthesized user inputs. arXiv preprint arXiv:2404.17833.   Di Jin, Eileen Pan, Nassim Oufattole, Wei-Hung Weng, Hanyi Fang, and Peter Szolovits. 2021. What disease does this patient have? a large-scale open domain ques- tion answering dataset from medical exams. Applied Sciences, 11(14):6421.   Yeonghun Kang and Jihan Kim. 2024. Chatmof: an arti- ficial intelligence system for predicting and generating metal-organic frameworks using large language models. Nature Communications, 15(1):4705.",
+        "score": 0.4244538967589212,
+        "source": "066 - OctoTools An Agentic Framework with Extensible Tools for Complex Reasoning.pdf",
+        "page": 11
+      }
+    ]
+  }
+}

@@ -1,0 +1,75 @@
+{
+  "id": "F-11",
+  "route": "/v1/chat/completions",
+  "request": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "In 'A Systematic Survey of Prompt Engineering in Large Language Models: Techniques and Applications', what quantitative gains does Contrastive Chain-of-Thought (CCoT) Prompting provide over traditional Chain-of-Thought prompting on reasoning benchmarks, and how does integrating self‑consistency further affect performance?"
+      }
+    ]
+  },
+  "status": 200,
+  "latency_s": 1.2090372999955434,
+  "tries": 1,
+  "response": {
+    "id": "chatcmpl-0d6d7297-634b-4427-aa03-334611b53985",
+    "object": "chat.completion",
+    "created": 1796051104,
+    "model": "literatureexplorer",
+    "choices": [
+      {
+        "index": 0,
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "content": "According to the context, Contrastive Chain-of-Thought (CCoT) Prompting provides 4-16% improvements in strategic and mathematical reasoning evaluations compared to traditional Chain-of-Thought (CoT) prompting on reasoning benchmarks like SQuAD and COPA. When integrated with self-consistency techniques, CCoT further improves performance by approximately 5%."
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 1784,
+      "completion_tokens": 77,
+      "total_tokens": 1861
+    },
+    "contexts": [
+      {
+        "text": "Its dynamic tool integration ensures smooth collaboration, pausing generation to incorporate external tool outputs and seamlessly resuming the flow. Empirical evidence on challenging benchmarks (Big- Bench and MMLU) demonstrates ART’s effectiveness, sur- passing traditional prompting and even matching hand-crafted demonstrations in some cases.   2.7 Improving Consistency and Coherence Contrastive Chain-of-Thought (CCoT) Prompting Traditional CoT prompting for LLMs often misses a crucial element: learning from mistakes. That is where Contrastive Chain-of-Thought Prompting (CCoT) [Chia et al., 2023] dives in, providing both valid and invalid reasoning demonstrations alongside original prompts. Imagine exploring a map with the right path and the wrong turns to avoid – that is the advantage of contrastive CoT! This dual-perspective approach, tested on reasoning benchmarks like SQuAD and COPA, pushes LLMs to step-by-step reasoning, leading to 4-16% improvements in strategic and mathematical reasoning evaluations compared to traditional CoT, further improved by approximately 5% when integrated with self-consistency techniques. However, questions remain about this technique, such as the automated generation of contrasting demonstrations for diverse problems and its applicability to other NLP tasks beyond reasoning.   2.8 Managing Emotions and Tone Emotion Prompting While LLMs demonstrate impressive capabilities on various tasks, their ability to comprehend psychological and emotional cues remains uncertain.",
+        "score": 0.665789593989851,
+        "source": "016 - A Systematic Survey of Prompt Engineering in Large Language Models Techniques and Applications.pdf",
+        "page": 8
+      },
+      {
+        "text": "The combination of self-consistency and chain-of-thought prompting results in significant accuracy improvements across various benchmarks, such as 17.9% on GSM8K, 11.0% on SVAMP, 12.2% on AQuA, 6.4% on StrategyQA, and 3.9% on ARC-challenge compared to the baseline chain-of-thought prompting.   Logical Chain-of-Thought (LogiCoT) Prompting The ability to perform logical reasoning is critical for LLMs to solve complex, multi-step problems across diverse domains. Existing methods, like CoT prompting, encourage step-by-stepPrompt Engineering   New Tasks Without Extensive Training §2.1   Zero-shot Prompting [Radford et al., 2019]   Few-shot Prompting [Brown et al., 2020]   Reasoning and Logic §2.2   Chain-of-Thought (CoT) Prompting [Wei et al., 2022]   Automatic Chain-of-Thought (Auto-CoT) [Zhang et al., 2022]   Self-Consistency [Wang et al., 2022]   Logical CoT (LogiCoT) Prompting [Zhao et al., 2023]   Chain-of-Symbol (CoS) Prompting [Hu et al., 2023]   Tree-of-Thoughts (ToT) Prompting [Yao et al.,",
+        "score": 0.6103705855298376,
+        "source": "016 - A Systematic Survey of Prompt Engineering in Large Language Models Techniques and Applications.pdf",
+        "page": 2
+      },
+      {
+        "text": "If the core of a request to an LLM includes several complex operations on the textual information, requiring the model to explicitly describe the steps that lead to its conclusion invokes the higher-order reasoning skills in the model and sufficiently improves the quality of the output (Wei et  al., 2022). Such method of prompting is called Chain-of- Thought (CoT) prompting.   However, not all tasks require CoT prompting as, for example, some requests may just require creating a simple overview of a topic or rewriting a text. Hence, knowing about this method of prompting and recognizing when and how to have a model “think aloud” is also required from a user. This prompting method also has implications for the machine learning community, since training the model on the datasets that explicitly describe those reasoning steps can sufficiently boost its intelligence, even if the size of the model is relatively small. In such cases, the model trains to mimic the reasoning steps described in the training corpus, which is sufficient to exhibit impressive reasoning skills in the model evaluation (Mukherjee et al., 2023; Mitra et al., 2023).   Currently, CoT prompting has sparked a separate area of research in PE (Sahoo et al., 2024).",
+        "score": 0.5878298332150238,
+        "source": "006 - Prompt engineering as a new 21st century skill.pdf",
+        "page": 9
+      },
+      {
+        "text": "By in- corporating program structures (sequence, branch, and loop structures) into reasoning steps, SCoT prompting enhances LLMs’ performance in generating structured source code. This approach explicitly guides LLMs to consider requirements from the source code perspective, improving their overall ef- fectiveness in code generation compared to CoT prompting. The authors validated the effectiveness of SCoT on ChatGPT and Codex across three benchmarks (HumanEval, MBPP, and MBCPP) and demonstrated a superior performance over the CoT prompting by up to 13.79%.   Chain-of-Code (CoC) Prompting While CoT prompting has proven very effective for enhancing Language models (LMs) semantic reasoning skills, it strug- gles to handle questions requiring numeric or symbolic rea- soning. Li et al. [2023b] introduce Chain-of-Code (CoC) as an extension to improve LM reasoning by leveraging codewriting for both logic and semantic tasks. CoC encourages LMs to format semantic sub-tasks as flexible pseudocode, allowing an interpreter to catch undefined behaviors and simulate them with an \"LMulator.\" Experiments demonstrate CoC’s superior- ity over Chain of Thought and other baselines, achieving an 84% accuracy on BIG-Bench Hard, a 12% gain.",
+        "score": 0.5812960486340724,
+        "source": "016 - A Systematic Survey of Prompt Engineering in Large Language Models Techniques and Applications.pdf",
+        "page": 9
+      },
+      {
+        "text": "The primary contribu- tion lies in the proposal and exploration of CoT prompting, demonstrating its effectiveness in eliciting more structured and thoughtful responses from LLMs compared to traditional prompts. Through a series of experiments, the authors show- case the distinctive qualities of CoT prompting, emphasizing its ability to guide LLMs through a logical reasoning chain. This results in responses that reflect a deeper understanding of the given prompts. For example, the prompt would show the reasoning process and final answer for a multi-step math word problem and mimic how humans break down problems into logical intermediate steps. The authors achieved state- of-the-art performance in math and commonsense reasoning benchmarks by utilizing CoT prompts for PaLM 540B, achiev- ing an accuracy of 90.2%.   Automatic Chain-of-Thought (Auto-CoT) Prompting Manual creation of high-quality CoT examples is both time- consuming and suboptimal. Zhang et al. [2022] introduced Auto-CoT to automatically instruct LLMs with a \"Let’s think step-by-step\" prompt to generate reasoning chains. Recogniz- ing the possibility of errors in individually generated chains, Auto-CoT enhances robustness through diverse sampling. It samples various questions and generates multiple distinct rea- soning chains for each, forming a final set of demonstra- tions. This automated diverse sampling minimizes errors and enhances few-shot learning, eliminating the need for labor-intensive manual creation of reasoning chains.",
+        "score": 0.5786641277560262,
+        "source": "016 - A Systematic Survey of Prompt Engineering in Large Language Models Techniques and Applications.pdf",
+        "page": 2
+      }
+    ],
+    "sources": [
+      "016 - A Systematic Survey of Prompt Engineering in Large Language Models Techniques and Applications.pdf",
+      "016 - A Systematic Survey of Prompt Engineering in Large Language Models Techniques and Applications.pdf",
+      "006 - Prompt engineering as a new 21st century skill.pdf",
+      "016 - A Systematic Survey of Prompt Engineering in Large Language Models Techniques and Applications.pdf",
+      "016 - A Systematic Survey of Prompt Engineering in Large Language Models Techniques and Applications.pdf"
+    ]
+  }
+}

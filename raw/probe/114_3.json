@@ -1,0 +1,44 @@
+{
+  "route": "/v1/context",
+  "request": {
+    "query": "The final annotation was deter- mined according to the definitions provided below and the dominant mathematical ability required by the question."
+  },
+  "status": 200,
+  "latency_s": 0.5614914000034332,
+  "tries": 1,
+  "response": {
+    "query": "The final annotation was deter- mined according to the definitions provided below and the dominant mathematical ability required by the question.",
+    "contexts": [
+      {
+        "text": "Education: An associate degree or higher.   4. Hardware: To ensure smooth gameplay and stable graphics rendering, participants’ devices must meet or exceed the following specifications:   • Operating System: Windows 10 or Windows 11   • CPU: Intel Core i5-12400 or better   • Memory: 16 GB or higher   • GPU: NVIDIA GeForce GTX 1060 (6 GB) or better   • Network: In-game latency below 100 ms   A.2 Annotation Tasks   Annotators are asked to start with a brand-new account and sequentially complete the following objectives:   • Task 1: Complete Act I of the Mondstadt main storyline. (≈1h)   • Task 2: Progress through the remianing main storyline (Act II & III) of the Mondstadt region. (≈15h)   • Task 3: Achieve over 80% map exploration in each region of Mondstadt. (≈14h)   On average, this process requires approximately 30 hours of gameplay for each annotator, and one annotator can complete the whole process up to five times.",
+        "score": 0.4361724203750551,
+        "source": "054 - Lumine An Open Recipe for Building Generalist Agents in 3D Open Worlds.pdf",
+        "page": 39
+      },
+      {
+        "text": "These examples allow us to assess an agent’s ability to avoid making unfounded claims and its adherence to factual accuracy.   Annotation Process The intents were contributed by the authors following the annotation guideline in §3.1. Every author has extensive experience with web-based tasks. The reference answers to the information-seeking tasks were curated by the authors and an external annotator. To ensure consistency and accuracy, each question was annotated twice. If the two annotators disagreed, a third annotator finalized the annotation. The programs to evaluate the remaining examples were contributed by three of the authors who are proficient in JavaScript programming. Difficult tasks were often discussed collectively to ensure the correctness of the annotation. The annotation required the annotator to undertake the full execution and scrutinize the intermediate states.   Avg. Time 110s Success Rateinfo 74.68% Success Rateothers 81.32% Success Rateall 78.24%   Human Performance We sample one task from each of the 170 tem- plates and ask five computer science graduate students to perform these tasks. The human performance is on the right. Overall, the human annotators complete 78.24% of the tasks, with lower performance on information-seeking tasks.",
+        "score": 0.42848160252354717,
+        "source": "156 - WebArena A Realistic Web Environment for Building Autonomous Agents.pdf",
+        "page": 7
+      },
+      {
+        "text": "a final decision using an ensemble approach   56 sorted_solutions = sorted(refined_solutions, key=lambda x: x[’ correct_count’], reverse=True)   57 top_solutions = sorted_solutions[:3] # Select the top 3 solutions 58   59 final_decision_instruction = ’Given all the above solutions, reason over them carefully and provide a final answer by writing the code.’   60 final_decision_module = refinement_module([’thinking’, ’code’], ’ Final Decision Module’, temperature=0.1)   61 final_inputs = [taskInfo] + [item for solution in top_solutions for item in [solution[’thinking’], solution[’code’], solution[’ feedback’]]]   62 final_thoughts = final_decision_module(final_inputs, final_decision_instruction)   63 final_thinking, final_code = final_thoughts[0], final_thoughts[1] 64 answer = self.get_test_output_from_code(final_code)   28Published as a conference paper at ICLR 2025   65 return answer   E EXPERIMENT DETAILS FOR REASONING AND PROBLEM-SOLVING DOMAINS   To reduce costs during search and evaluation, we sample subsets of data from each domain. For GPQA (Science), we use GPQA diamond and the validation set consists of 32 questions, while the remaining 166 questions form the test set.",
+        "score": 0.42498389834076283,
+        "source": "046 - Automated Design of Agentic Systems.pdf",
+        "page": 28
+      },
+      {
+        "text": "A concise reflection on the preceding moment, capturing what just happened and why it leads to a new line of thought.   • Current Situation Analysis. An immediate interpretation of the current scene, focusing only on essential elements such as UI hints, mission description, mechanisms, NPCs, or enemies.   • Next Move Planning. The player’s adjusted plan and next move, expressed naturally in their inner voice.   This design aimed to make each annotation feel like an authentic inner monologue, reflecting the player’s short-term reasoning and decisions rather than external narration or mechanical labeling. During the actual annotation, a one-hour gameplay video was segmented into continuous 10-second clips, with one image sampled every 200 ms (50 frames per segment). Each segment included both visual data and raw action logs. To align reasoning consistency with human intuition and reduce noise, we established several annotation principles:   • Avoid mechanical or overly literal descriptions; the inner voice should sound natural and intention- oriented.   • Minimize redundant keyframes and omit unnecessary UI-related frames that do not contribute to reasoning.   • Avoid dense, high-frequency annotations within short intervals. A well-formed thought should provide guidance for the next 5–20 seconds of gameplay, with a minimum interval of more than one second between annotations.   • Pay attention to the timing of annotation. Each thought should precede the player’s corresponding action, rather than being recorded after the key input occurs.",
+        "score": 0.42393492049774884,
+        "source": "054 - Lumine An Open Recipe for Building Generalist Agents in 3D Open Worlds.pdf",
+        "page": 44
+      },
+      {
+        "text": ", text) 31 + expressions.extend(matches) 32 + 33 + # Extract definitions and key facts 34 + definition_patterns = [ 35 + r'[A-Z][a-z]+ is defined as [^\\.]+\\.', 36 + r'Let [a-zA-Z] be [^\\.]+\\.',   23Towards Execution-Grounded Automated AI Research   37 + r'Given that [^\\.]+\\.', 38 + r'Since [^\\.]+\\.', 39 + r'Therefore [^\\.]+\\.', 40 + ] 41 + 42 + for pattern in definition_patterns: 43 + matches = re.findall(pattern, text) 44 + expressions.extend(matches) 45 + 46 + return list(set(expressions)) # Remove duplicates 47 + 48 +def create_context_prompt(base_template, context_items): 49 + \"\"\"Create a prompt with mathematical context.\"\"\" 50 + if context_items: 51 + context_section = \"Mathematical Context:\\n\" + \"\\n\".join(f\"- {item}\" for   item in context_items[-10:]) + \"\\n\\n\" 52 + return context_section + base_template 53 + return base_template 54 + 55 +def load_dataset_with_prompt_template(prompt_template, dataset_path=\"/juice5b/   scr5b/nlp/aihinton/CS336_data/a5-alignment/MATH/test.jsonl\", context_items= None):",
+        "score": 0.42339505007918904,
+        "source": "088 - Towards Execution-Grounded Automated AI Research.pdf",
+        "page": 23
+      }
+    ]
+  }
+}

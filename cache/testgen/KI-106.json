@@ -1,0 +1,13 @@
+{
+  "type": "known_issue",
+  "source_files": "106 - SCP Accelerating Discovery with a Global Web of Autonomous Scientific Agents.pdf",
+  "source_titles": "SCP: Accelerating Discovery with a Global Web of Autonomous Scientific Agents",
+  "categories": "Applications: Science",
+  "source_pages": "28",
+  "passage": "Computational Tools calculate_dleps_score Enter a list of candidate small molecules. Computational Tools boltz_binding_affinity Use Boltz to predict binding affinity between protein (re- ceptor) and small molecules (ligands). Computational Tools run_fpocket Use fpocket to predict pro- tein pockets and set it as the default tool for pocket predic- tion. Computational Tools get_map_cds Map CDS coordinates to ge- nomic coordinates. Computational Tools get_variant_recoder Translate between different variant nomenclature sys- tems and representations. Computational Tools get_ld Computes and returns LD values between the given variant and all other variants in a window. Computational Tools get_ld_pairwise Computes and returns LD values between the given variants. Computational Tools get_ld_region Computes and returns LD values between all pairs of variants in the defined re- gion. Computational Tools get_map Map coordinates between as- semblies. Computational Tools get_transcript_haplotypes Computes observed tran- script haplotype sequences based on phased genotype data. Computational Tools post_vep_hgvs Batch predict the functional effects of multiple variants using VEP with HGVS no- tation. Computational Tools get_track_data Get data from a specific track for a genomic region. Computational Tools analyze_protein Comprehensive protein analysis combining Inter- ProScan (domain analysis) and BLAST (similarity search). Computational Tools exec_code Complete code to perform a certain calculation. Computational Tools check Perform a general valida- tion/check operation. Computational Tools insert Insert an item into a target. Computational Tools open Open an item. Computational Tools software_analysis Analyze real-time PCR run results using a specified anal- ysis software. Computational Tools generate_executable_json Generate executable JSON file from protocol text. Computational Tools 28",
+  "expected_behavior": "Answer correctly, grounded in the source paper.",
+  "question": "In the SCP system, what does the Computational Tool `get_ld_region` compute?",
+  "reference_answer": "The `get_ld_region` tool computes and returns linkage disequilibrium (LD) values between all pairs of variants in the defined region.",
+  "id": "KI-106",
+  "generator_model": "azsydsttjnlbfjbgqnwd"
+}

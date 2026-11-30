@@ -1,0 +1,10 @@
+﻿# secrets - NEVER commit
+.env
+
+# large source files (>1 GB), downloadable from the assignment link
+papers/
+*.zip
+
+# python
+.venv/
+__pycache__/

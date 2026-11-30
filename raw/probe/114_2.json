@@ -1,0 +1,44 @@
+{
+  "route": "/v1/context",
+  "request": {
+    "query": "This confirms that the pro- posedmulti-agentframeworkimprovesnotonlymeasurable performance, but also the practical pedagogical quality of generated questions."
+  },
+  "status": 200,
+  "latency_s": 0.6814403999887872,
+  "tries": 1,
+  "response": {
+    "query": "This confirms that the pro- posedmulti-agentframeworkimprovesnotonlymeasurable performance, but also the practical pedagogical quality of generated questions.",
+    "contexts": [
+      {
+        "text": "Importantly, this method is orthogonal to different existing methods, which can lead to further improvements when combined with them.   Furthermore, we observe that the performance gains are influenced by the difficulty of the task. To explore this correlation, we isolate and analyze three dimensions of task difficulty: the inherent difficulty, the length of reasoning steps, and the prior probability of a correct answer. We find that: 1) the performance gains increase then decrease by rising the inherent difficulty; 2) performance gains increase with the number of steps; and 3) performance increases with the prior probability. Based on these properties, we also develop ways to boost the effectiveness of “More Agents”.   Considering that each input remains the same when we increase the number of agents, the sampling phase can be optimized to reduce the cost. Nonetheless, such a challenge of escalating costs commonly exists in works requiring multiple LLM calls Wang et al. (2023b); Du et al. (2023). This aligns with recent findings as discussed in Kapoor et al. (2024) that current benchmarks focus narrowly on accuracy, leading to costly agents. Additionally, the lack of adequate holdout sets and standardization in evaluation practices further complicates the development of cost-effective agents. Addressing these issues can enhance the practical efficiency of AI agents in real-world scenarios.",
+        "score": 0.46710734616170607,
+        "source": "002 - More Agents Is All You Need.pdf",
+        "page": 12
+      },
+      {
+        "text": ".   • MetaAgent (Zhang et al., 2025h) is a groundbreaking framework designed to automatically construct multi-agent systems by specifying the objectives of a given task. A distinctive feature of MetaAgent is its ability to generate these multi-agent systems without relying on external training data. This capability allows the produced multi-agent systems to effectively address all scenarios within the specified task domain. The underlying architecture of the Multi-Agent System is based on Finite State Machines(FSM), which facilitates structured decision-making and state transitions, thereby enhancing the system’s operational efficiency and adaptability.   • OWL(Open Web Language) (Hu et al., 2025) serves as a foundational framework for knowledge representation in multi-agent systems. By enabling agents to process and reason over complex data in a machine-readable format, OWL is crucial for facilitating interoperability among diverse agents. It allows for the creation of ontologies that define intricate relationships and constraints within the environment, thereby enhancing collaborative behaviors among agents. The expressive power of OWL supports advanced inference capabilities, empowering agents to share knowledge effectively and make informed decisions. This framework establishes a robust baseline for evaluating and enhancing the performance of multi-agent systems in various applications.   • Smolagent (Roucher et al., 2025) is a lightweight library designed to facilitate the development and implementation of AI agents that can think and operate using code. It emphasizes simplicity and efficiency, enabling users to create multi-agent systems with minimal code.",
+        "score": 0.4670535112774001,
+        "source": "061 - Stop Wasting Your Tokens Towards Efficient Runtime Multi-Agent Systems.pdf",
+        "page": 18
+      },
+      {
+        "text": "We in- cludedMultiAgent as one of the conditions to observe the strengths and limitations of existing multi-agent frameworks in supporting decision-making8. Among existing multi-agent frameworks avail- able for use, we selected the Multiagent Wizard for its low learning curve being a ChatGPT interface, and for its characteristic of au- tomatically creating the agents to support the process—which is a common design for many existing multi-agent frameworks. In MultiAgent, the participants were restricted from accessing other websites. We did not include a separate single-agent-only condition because it would add a fourth within-subject decision task and increase participant fatigue.   For both conditions, we additionally provided a preference space via Google Docs for the participants to save their preferred criteria, options, and thoughts along the process. We asked them to keep the space open on the side during the sessions to match the preference space in ChoiceMates.   6.1.3 Procedure. We selected three decision domains for the study: purchasing climbing shoes, a fabric shaver, or a robot vacuum ma- chine, where each participant experienced the same three domains. The domains were equally assigned to the conditions. We employed counterbalancing to ensure that an equal number of participants were assigned to each condition-domain pair. The study lasted for 2 hours, and consisted of the following parts:   Introduction (10 minutes). The participants were first provided a brief introduction to the study and the scenario assigned.",
+        "score": 0.4669139364877203,
+        "source": "126 - ChoiceMates Supporting Unfamiliar Online Decision-Making with Multi-Agent Conversational Interactions.pdf",
+        "page": 12
+      },
+      {
+        "text": "Multi-agent systems are also useful when parallelization across distinct tasks or workflows is required. Crucially, Wang et. al finds that multi-agent patterns perform better than single agents in scenarios when no examples are provided [26]. By nature, multi-agent systems are more complex and often benefit from robust conversation management and clear leadership.   While single and multi-agent patterns have diverging capabilities in terms of scope, research finds that “multi-agent discussion does not necessarily enhance reasoning when the prompt provided to an agent is sufficiently robust” [26]. This suggests that those implementing agent architectures should decide between single or multiple agents based on the broader context of their use case, and not based on the reasoning capabilities required.   Agents and Asynchronous Task Execution. While a single agent can initiate multiple asynchronous calls simulta- neously, its operational model does not inherently support the division of responsibilities across different execution threads. This means that, although tasks are handled asynchronously, they are not truly parallel in the sense of being autonomously managed by separate decision-making entities. Instead, the single agent must sequentially plan and execute tasks, waiting for one batch of asynchronous operations to complete before it can evaluate and move on to the next step. Conversely, in multi-agent architectures, each agent can operate independently, allowing for a more dynamic division of labor.",
+        "score": 0.46598259735583486,
+        "source": "032 - The Landscape of Emerging AI Agent Architectures for Reasoning, Planning, and Tool Calling A Survey.pdf",
+        "page": 9
+      },
+      {
+        "text": "Main Results   MAS exhibits domain-dependence with architectural variation. Multi-agent systems show highly variable performance across task domains, depending on problem structure and architectural choices. On Finance Agent, MAS achieve substantial improvements: Centralized reaches +80.8% (mean 0.631 vs. SAS 0.349), Decentralized achieves +74.5% (0.609), and Hybrid reaches +73.1% (0.604), driven by opportunities for distributed financial reasoning across multiple agents. On Workbench, multi-agent systems show minimal gains: Decentralized achieves +5.6% (0.664 vs. SAS 0.629), while Centralized and Hybrid both slightly underperform at -1.2%. On BrowseComp-Plus, improvements remain modest: Decentralized achieves +9.2% (0.347 vs. SAS 0.318), with Centralized essentially flat at +0.2%. Critically, PlanCraft exhibits universal performance degradation across all multi-agent architectures. Centralized declines to ?50.3% (0.282 vs. SAS 0.568), Decentralized to ?41.5% (0.332), Hybrid to ?39.1% (0.346), and Independent to ?70.0% (0.170). To understand this contrast between Finance Agent?s gains and PlanCraft?s degradation, we examined execution traces from both domains.",
+        "score": 0.46326428095858935,
+        "source": "063 - Towards a Science of Scaling Agent Systems.pdf",
+        "page": 13
+      }
+    ]
+  }
+}

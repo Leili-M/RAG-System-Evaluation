@@ -1,0 +1,75 @@
+{
+  "id": "M-06",
+  "route": "/v1/chat/completions",
+  "request": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "What are the primary mechanisms that RAAS and AgentSquare each employ to improve the search for effective LLM agent architectures, and how do these mechanisms differ in their focus?"
+      }
+    ]
+  },
+  "status": 200,
+  "latency_s": 1.0461261000018567,
+  "tries": 1,
+  "response": {
+    "id": "chatcmpl-a7631ecf-63fb-4f60-a0ee-253437d4f8b5",
+    "object": "chat.completion",
+    "created": 1796051151,
+    "model": "literatureexplorer",
+    "choices": [
+      {
+        "index": 0,
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "content": "I don't know."
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 1684,
+      "completion_tokens": 7,
+      "total_tokens": 1691
+    },
+    "contexts": [
+      {
+        "text": "𝑅1   𝑅2   𝑅3   𝑅4   𝑇1   𝑇2   𝑇3   𝑇4   𝑀1   𝑀2   𝑀3   𝑀4   𝑃1   𝑃2   𝑃3   𝑃4   Module Pool   𝑃2 𝑅2 𝑇2 𝑀2   𝑃3 𝑅3 𝑇3 𝑀3   𝑃4 𝑅4 𝑇4 𝑀4   𝑃1 𝑅1 𝑇1 𝑀1:   :   :   :   …   New Agents   Experience Pool   …   Webshop   Travelplanner   Alfworld   Sciworld   M3Tool …Evaluation   Evaluation   Task Evaluation   Reasoning   Tooluse   Memory   Agent Search   Feedback   Figure 3: Overview of AgentSquare search framework. AgentSquare optimizes LLM agents through the mechanisms of module evolution and recombination. We further introduce a performance pre- dictor that implements an in- context surrogate model for efficient evaluation of novel agents.",
+        "score": 0.6211409794900978,
+        "source": "049 - AgentSquare Automatic LLM Agent Search in Modular Design Space.pdf",
+        "page": 5
+      },
+      {
+        "text": "From these results, we have the following observations:   • AgentSquare can effectively discover better agents compared with human-designed agents. On the six representative agent tasks, the best agent searched by AgentSquare consistently out- performs human-designed agents in terms of performance. Specifically, as shown in Table 1 and Table A.3, compared with the best human-designed agent, AgentSquare achieves an average 14.1% performance improvement on Webshop, 26.1% improvement on ALFWorld, 20.5% im- provement on SciWorld, 30.6% improvement on M3Tool, 6.0% improvement on Travelplanner, 6.0% improvement on PDDL. Simultaneously, the best agent from AgentSquare is commonly cost-efficient, which strikes the best performance-cost trade-off among all compared agents as seen in Figure A.7 -Figure A.12. Since the search cost is a one-time expense and the searched modules can be reused, it is not included in the above analysis, but separately listed in Table A.6.   • AgentSquare provides a more efficient searching approach for LLM agent optimization. To further demonstrate the effectiveness of the search of AgentSquare, we compare three types of searching methods including module search, prompt search and agent search.",
+        "score": 0.5830976227078515,
+        "source": "049 - AgentSquare Automatic LLM Agent Search in Modular Design Space.pdf",
+        "page": 8
+      },
+      {
+        "text": ".   • We design the AgentSquare framework that efficiently searches for novel and good- performing LLM agents via the novel mechanism of module evolution, module recom- bination, and performance predictor.   • Experiments across six diverse tasks show that our method discovers novel LLM agents that outperform all known human designs. Besides, AgentSqaure can generate human interpretable design insights for these novel agents.   2 A MODULAR DESIGN SPACE OF LLM AGENTS   2.1 BACKGROUND   Using LLMs for automatic optimization has been a widely explored topic, such as applications in code generation (Lehman et al., 2023; Romera-Paredes et al., 2024) and neural architecture search (Nasir et al., 2024; Chen et al., 2024a). There are several recent studies that explore the problem of prompting LLMs to design LLM agentic systems. OPRO (Yang et al., 2024) and Prompt- breeder (Fernando et al., 2024) can be viewed as leveraging the reasoning power of LLMs to improve the prompt of LLM agents. More importantly, ADAS introduces the idea of searching the entire agentic system defined in code space, and propose a Meta Agent Search algorithm that discovers LLM agents outperforming state-of-the-art human designs (Hu et al., 2024).",
+        "score": 0.582551162764373,
+        "source": "049 - AgentSquare Automatic LLM Agent Search in Modular Design Space.pdf",
+        "page": 3
+      },
+      {
+        "text": "To further ac- celerate the process, we design a performance predictor that uses in-context sur- rogate models to skip unpromising agent designs. Extensive experiments across six benchmarks, covering the diverse scenarios of web, embodied, tool use and game applications, show that AgentSquare substantially outperforms hand-crafted agents, achieving an average performance gain of 17.2% against best-known hu- man designs. Moreover, AgentSquare can generate interpretable design insights, enabling a deeper understanding of agentic architecture and its impact on task performance. We believe that the modular design space and AgentSquare search framework offer a platform for fully exploiting the potential of prior successful designs and consolidate the collective efforts of research community. Code repo is available at https://github.com/tsinghua-fib-lab/AgentSquare.   1 INTRODUCTION   The past few years have witnessed remarkable progress in the development of Large Language Mod- els (LLMs) (Achiam et al., 2023; Touvron et al., 2023), giving rise to the proliferation of numer- ous agentic systems (Weng, 2023; Shen et al., 2024). For example, “chain-of-thought” prompting has unlocked the general-purpose reasoning capabilities of LLMs (Wei et al., 2022), and memory mechanisms have been proven effective in simulating human behavioiur (Park et al., 2023).",
+        "score": 0.5661915346934062,
+        "source": "049 - AgentSquare Automatic LLM Agent Search in Modular Design Space.pdf",
+        "page": 1
+      },
+      {
+        "text": "It is important to note that our goal is not to propose the most comprehensive, one-size- fits-all LLM agent design space, but rather to demonstrate that our modular design space enables researchers and intelligent search algorithms to fully exploit the potential of prior successful designs. MoLAS is a guided and constrained searching problem in the modular design space, which is a subset of the entire code search proposed in ADAS (Hu et al., 2024). However, MoLAS has a nice feature of providing standardized IO interfaces for agent modules, facilitating easy recombination of modules from different agentic systems and hence enabling efficient search for novel agents. Our design space is also highly extensible, allowing new agentic systems to be integrated as plug- in modules. Therefore, it provides a platform to consolidate the collective efforts of the research community on LLM agents. The overview of this work is illustrated in Figure 1.   Building on this modular design space, we propose a novel LLM agent search framework called AgentSquare. Specifically, AgentSquare optimizes LLM agents through the mechanisms of module evolution and recombination. The module evolution mechanism leverages an evolutionary meta- prompt to explore new modules through prompt-level optimization, which jointly models task de- scriptions, existing modules, and the performance of evaluated modules. Besides, the module re- combination mechanism performs module-level optimization by leveraging the reasoning power of LLMs to strategically search for promising module combinations.",
+        "score": 0.5639411709737902,
+        "source": "049 - AgentSquare Automatic LLM Agent Search in Modular Design Space.pdf",
+        "page": 2
+      }
+    ],
+    "sources": [
+      "049 - AgentSquare Automatic LLM Agent Search in Modular Design Space.pdf",
+      "049 - AgentSquare Automatic LLM Agent Search in Modular Design Space.pdf",
+      "049 - AgentSquare Automatic LLM Agent Search in Modular Design Space.pdf",
+      "049 - AgentSquare Automatic LLM Agent Search in Modular Design Space.pdf",
+      "049 - AgentSquare Automatic LLM Agent Search in Modular Design Space.pdf"
+    ]
+  }
+}

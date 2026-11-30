@@ -1,0 +1,75 @@
+{
+  "id": "F-05",
+  "route": "/v1/chat/completions",
+  "request": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "In the paper 'Toward Efficient Agents: Memory, Tool learning, and Planning', what are the main advantages and disadvantages of rule‑based memory management compared with LLM‑based memory management?"
+      }
+    ]
+  },
+  "status": 200,
+  "latency_s": 1.9888512000034098,
+  "tries": 1,
+  "response": {
+    "id": "chatcmpl-eef99e99-f9b0-423b-a4aa-79152060cf95",
+    "object": "chat.completion",
+    "created": 1796051094,
+    "model": "literatureexplorer",
+    "choices": [
+      {
+        "index": 0,
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "content": "Rule-based memory management has the following advantages compared to LLM-based memory management:\n\n- **Pros**: Fast, predictable, and inexpensive because updates, pruning, and merging follow predefined rules without extra LLM calls. \n- **Suitable situations**: Works well when memory importance can be approximated by simple signals such as recency, frequency, capacity, or explicit user feedback.\n\nHowever, rule-based memory management also has the following disadvantages:\n\n- **Cons**: Static rules are often task-agnostic, so they may remove rare but critical memories or retain frequent but low-value ones.\n- **Trade-offs**: Minimizes management overhead but gives up semantic adaptivity.\n\nLLM-based memory management, on the other hand, has the following advantages:\n\n- **Pros**: Makes semantic, task-aware decisions about what to write, merge, summarize, or forget, often producing cleaner and more useful memory than fixed rules.\n- **Suitable situations**: Useful when memory quality matters more than update speed, especially for open-ended tasks where importance cannot be captured by simple heuristics.\n\nBut LLM-based memory management also has the following disadvantages:\n\n- **Cons**: Adds LLM calls during memory management, increasing latency, monetary cost, and potential error propagation from imperfect judgments.\n- **Trade-offs**: Improves relevance and compression quality at the cost of higher online computation."
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 1657,
+      "completion_tokens": 285,
+      "total_tokens": 1942
+    },
+    "contexts": [
+      {
+        "text": "Experimental results in A-MEM [185] suggest that forgetting-curve-based memory management effectively controls memory size and reduces retrieval time. However, it also leads to a substantial drop in task performance. Apart from forgetting-curve-based policies, a common rule-based strategy is trigger-driven memory   maintenance, such as evicting or migrating items when a fixed-size buffer reaches capacity (e.g., FIFO   14replacement) [106, 59]. In practice, these simple rules are often intertwined with LLM-based management, where the model summarizes or saves key information before items are removed or moved; more details are discussed in Section 3.2.3.   Rule-based Management • Pros: Fast, predictable, and inexpensive because updates, pruning, and merging follow predefined rules without extra LLM calls.   • Cons: Static rules are often task-agnostic, so they may remove rare but critical memories or retain frequent but low-value ones.   • Suitable situations: Works well when memory importance can be approximated by simple signals such as recency, frequency, capacity, or explicit user feedback.   • Trade-offs: Minimizes management overhead but gives up semantic adaptivity.   3.2.2. LLM-based Management   LLM-based management uses the model itself to judge memory importance, consistency, and redundancy. Compared with fixed rules, it can make more task-aware decisions about whether to add, update, merge, or delete memory entries.",
+        "score": 0.6574952672472031,
+        "source": "011 - Toward Efficient Agents Memory, Tool learning, and Planning.pdf",
+        "page": 14
+      },
+      {
+        "text": "Memory management therefore controls the lifecycle of memory through operations such as updating, merging, deleting, consolidating, and archiving. We group management strategies by the cost and adaptivity of their decision process. Rule-based   management uses lightweight signals such as recency, frequency, capacity, or explicit feedback. LLM-based management makes more semantic decisions about what should be stored or revised, but incurs additional model calls. Hybrid management combines the two, using cheap rules for routine maintenance and invoking LLMs only when semantic judgment is likely to improve memory quality.   3.2.1. Rule-based Management   Rule-based management applies predefined policies to update, remove, or merge memories. Its main appeal is efficiency: decisions can be made without extra LLM calls, so memory size and retrieval cost remain bounded even during long interactions. The limitation is that such rules are usually only indirect proxies for usefulness, which means they may discard semantically important but infrequent information. MemoryBank [234] introduces an Ebbinghaus-inspired memory update rule that decays memories over   time while reinforcing important ones. Building on this idea, H-MEM [139] retains forgetting-curve-based decay and further adds feedback-driven regulation to dynamically adjust memory according to user feedback. Experimental results in A-MEM [185] suggest that forgetting-curve-based memory management effectively controls memory size and reduces retrieval time. However, it also leads to a substantial drop in task performance.",
+        "score": 0.6318674638807861,
+        "source": "011 - Toward Efficient Agents Memory, Tool learning, and Planning.pdf",
+        "page": 14
+      },
+      {
+        "text": "In agents, however, these techniques mainly serve as foundational enablers rather than addressing the agent-specific sources of inefficiency. As summarized by Wang et al. [150], compared to pure LLMs, LLM-based agents exhibit more human-like decision-making by augmenting a base model with cognitive components such as planning and memory. Accordingly, in this subsection we focus on what   differentiates agent efficiency from LLM efficiency. From a functional perspective, an agent is charac- terized by its ability to (i) plan and act over multiple steps, (ii) invoke external tools or environment com- mands to acquire information and execute operations, and (iii) condition subsequent decisions on retrieved or updated memory. As illustrated in Figure 2, agentic systems introduce additional cost sources beyond generation. For a   pure LLM, the inference cost is often dominated by token generation and can be approximated as:   CostLLM ≈ α Ntok,   6Predefined Rules   Rule-enhanced Retrieval   LLM / Tool-based Retrieval   Hierarchical Retrieval   Training   Output   Feedback/Loss   Graph-based Retrieval   Memory Access   Memory Management   Append   Append   Compress/Filter Textual Integration   Latent Integration   Latent Memory   Inject   Manager   Rule LLM   Hybrid   Memory Construction   Operations   Tokens Interaction Context …   Add   Delete No-op   Update   ...",
+        "score": 0.6097016799378132,
+        "source": "011 - Toward Efficient Agents Memory, Tool learning, and Planning.pdf",
+        "page": 6
+      },
+      {
+        "text": "For a   pure LLM, the inference cost is often dominated by token generation and can be approximated as:   CostLLM ≈ α Ntok,   6Predefined Rules   Rule-enhanced Retrieval   LLM / Tool-based Retrieval   Hierarchical Retrieval   Training   Output   Feedback/Loss   Graph-based Retrieval   Memory Access   Memory Management   Append   Append   Compress/Filter Textual Integration   Latent Integration   Latent Memory   Inject   Manager   Rule LLM   Hybrid   Memory Construction   Operations   Tokens Interaction Context …   Add   Delete No-op   Update   ...   Document Accumulation Latency   Item-based Memory   Graph-based Memory   Hierarchical Memory   Prompt-resident Memory   Textual Memory   Latent Memory   Parametric Memory   Figure 3: Efficient memory overview. This figure summarizes the agent-memory lifecycle in three phases: Memory Construction, which represents experience as textual memory or latent and parametric memory to mitigate token explosion and repeated context processing; Memory Management, which curates and updates an accumulating memory store via rule-based, LLM-based, or hybrid strategies to control latency; and Memory Access, which determines what memories to retrieve and how to integrate them into the model.   where Ntok is the number of generated reasoning tokens and α captures the per-token cost (e.g., time or monetary cost).",
+        "score": 0.5909855590309019,
+        "source": "011 - Toward Efficient Agents Memory, Tool learning, and Planning.pdf",
+        "page": 6
+      },
+      {
+        "text": "Separately, ExpeL [230] maintains an insights list through direct list editing, applying operations such as ADD, EDIT, UPVOTE, and DOWNVOTE to correct or gradually suppress erroneous and outdated insights. A different formulation casts memory management as open-ended generation, where the model produces   the update itself and implicitly performs the update operation rather than picking from a fixed action set. A-MEM [185] uses generative updates: it retrieves top-k similar notes with a fixed encoder, then an LLM creates links and rewrites related notes via memory evolution.   LLM-based Management • Pros: Makes semantic, task-aware decisions about what to write, merge, summarize, or forget, often producing cleaner and more useful memory than fixed rules.   • Cons: Adds LLM calls during memory management, increasing latency, monetary cost, and potential error propagation from imperfect judgments.   • Suitable situations: Useful when memory quality matters more than update speed, especially for open-ended tasks where importance cannot be captured by simple heuristics.   • Trade-offs: Improves relevance and compression quality at the cost of higher online computation.   153.2.3. Hybrid Management   Hybrid management aims to obtain the efficiency of rules and the semantic awareness of LLM-based updates.",
+        "score": 0.579569593677097,
+        "source": "011 - Toward Efficient Agents Memory, Tool learning, and Planning.pdf",
+        "page": 15
+      }
+    ],
+    "sources": [
+      "011 - Toward Efficient Agents Memory, Tool learning, and Planning.pdf",
+      "011 - Toward Efficient Agents Memory, Tool learning, and Planning.pdf",
+      "011 - Toward Efficient Agents Memory, Tool learning, and Planning.pdf",
+      "011 - Toward Efficient Agents Memory, Tool learning, and Planning.pdf",
+      "011 - Toward Efficient Agents Memory, Tool learning, and Planning.pdf"
+    ]
+  }
+}

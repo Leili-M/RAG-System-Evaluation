@@ -1,0 +1,75 @@
+{
+  "id": "N-07",
+  "route": "/v1/chat/completions",
+  "request": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "In the Harness-Bench evaluation, how many total execution trajectories are analyzed across all experiments?"
+      }
+    ]
+  },
+  "status": 200,
+  "latency_s": 1.104807499999879,
+  "tries": 1,
+  "response": {
+    "id": "chatcmpl-e4734b59-99ea-42ea-92bf-5f66aece98b5",
+    "object": "chat.completion",
+    "created": 1796051133,
+    "model": "literatureexplorer",
+    "choices": [
+      {
+        "index": 0,
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "content": "The Harness-Bench evaluation analyzes a total of 5,194 execution trajectories across all experiments. This includes 5,088 trajectories from the main evaluation using 6 configurable harnesses and 8 model backends, and an additional 106 trajectories for Codex, which is evaluated separately."
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 1696,
+      "completion_tokens": 64,
+      "total_tokens": 1760
+    },
+    "contexts": [
+      {
+        "text": "Configurable harnesses are averaged over 106 tasks and 8 model backends. Codex is evaluated on the same task suite but reported separately as a model-bound coding agent. Higher is better for Score, Completion, Security, Tool Use, Consistency, and Robustness; lower is better for Tokens and Turns.   4 Experiments   We evaluate Harness-Bench as a diagnostic protocol for model–harness configurations. Rather than isolating individual harness mechanisms, we measure complete harness configurations under shared external task conditions and interpret the results as descriptive benchmark measurements under this protocol.   4.1 Setup   Harness-Bench contains 106 tasks. Our main evaluation uses 6 configurable harnesses and 8 API model backends, forming a full factorial matrix over tasks, models, and harnesses. The complete list of harnesses and model backends is provided in Appendix B. This matrix produces 5,088 execution trajectories. We additionally evaluate Codex as a model-bound coding agent under its default model configuration, adding 106 trajectories. We report Codex separately because it does not expose the same configurable model-backend interface as the other harnesses. Overall, our experiments analyze 5,194 trajectories.   Each trajectory corresponds to one complete task attempt under a fixed task, model backend, and harness configuration. For each harness, we start from its default configuration and enable only the permissions and tools required to complete the task suite.",
+        "score": 0.5635590298229637,
+        "source": "146 - Harness-Bench Measuring Harness Effects across Models in Realistic Agent Workflows.pdf",
+        "page": 6
+      },
+      {
+        "text": "Task suite overview. Harness-Bench contains 106 sandboxed offline tasks across eight workflow categories.   These mechanisms are often coupled in real agent systems, so Harness-Bench evaluates complete harness configurations rather than isolating individual mechanisms.   Compactly, we write Agent = Model + Harness.   The environment is external to the agent and includes the task workspace, files, local services, and resources exposed during execution. The evaluator is also external: it observes the completed run and assigns outcome- and process-level scores.   3.1 Harness-Level Evaluation Setting   For each task and model backend, Harness-Bench fixes the user-facing task, initial sandbox state, budget, timeout, and evaluator, while varying the harness configuration. This setting makes the model-surrounding execution layer the primary axis of comparison under shared external conditions.   We do not force all systems into a common internal policy or runtime. Instead, each harness runs with its native execution behavior under the same task resources and evaluation protocol. The resulting measurements should therefore be interpreted as configuration-level diagnostics of model–harness pairings, not as causal decompositions of individual harness mechanisms.   This design is complementary to outcome- and evidence-grounded agent benchmarks such as SWE- bench [Jimenez et al., 2024], AgentBench [Liu et al., 2024], and Claw-Eval [Ye et al., 2026].",
+        "score": 0.5474519583400199,
+        "source": "146 - Harness-Bench Measuring Harness Effects across Models in Realistic Agent Workflows.pdf",
+        "page": 4
+      },
+      {
+        "text": "Concrete systems such as OpenClaw [OpenClaw, 2026], NanoBot [HKUDS, 2026], Hermes [Nous Research, 2026], and other agent execution frameworks instantiate these choices differently, exposing different tools, context policies, state-management strategies, permission boundaries, and recovery behav- iors. While this work shows that harness design is central to practical agent performance, existing evaluations usually study a particular system or compare models within a fixed execution setup. Harness-Bench instead provides a controlled, large-scale benchmark for evaluating harness effects across representative harnesses, multiple model backends, and realistic end-to-end workflows.   3 The Harness-Bench Benchmark   Harness-Bench is a diagnostic benchmark for studying model–harness configurations in executable agent workflows. Each evaluation consists of a task, a model backend, a harness configuration, a sandboxed environment, and an evaluator. The benchmark fixes external task conditions while varying the harness surrounding the model, and records both final artifacts and execution traces.   We use harness to denote the system layer that conditions model calls and turns model outputs into actions in an external workspace. A harness may include prompt templates, action formats, context construction, tool invocation, workspace access, permissions, budget control, tracing, and recovery.   3106 Tasks 8 Categories   Softw are   En gineerin   g   &   Codebase   Main tenan   ce   D ata, BI   & Finance   A",
+        "score": 0.5458246012932269,
+        "source": "146 - Harness-Bench Measuring Harness Effects across Models in Realistic Agent Workflows.pdf",
+        "page": 3
+      },
+      {
+        "text": "Maintenance   22   Data, BI & Finance Analytics 14 Workspace, Tool Use & Multimodal Operations   15   Knowledge, Evidence & Retrieval 13 Office & Business Communication 12 Vertical Professional Workflows 12 Long-running Autonomy & State Adaptation   11   SRE, DevOps & Release Ops 7   Total 106   Figure 2: Task suite overview. Harness-Bench contains 106 sandboxed offline tasks across eight workflow categories.   These mechanisms are often coupled in real agent systems, so Harness-Bench evaluates complete harness configurations rather than isolating individual mechanisms.   Compactly, we write Agent = Model + Harness.   The environment is external to the agent and includes the task workspace, files, local services, and resources exposed during execution. The evaluator is also external: it observes the completed run and assigns outcome- and process-level scores.   3.1 Harness-Level Evaluation Setting   For each task and model backend, Harness-Bench fixes the user-facing task, initial sandbox state, budget, timeout, and evaluator, while varying the harness configuration. This setting makes the model-surrounding execution layer the primary axis of comparison under shared external conditions.   We do not force all systems into a common internal policy or runtime. Instead, each harness runs with its native execution behavior under the same task resources and evaluation protocol.",
+        "score": 0.5437778477149924,
+        "source": "146 - Harness-Bench Measuring Harness Effects across Models in Realistic Agent Workflows.pdf",
+        "page": 4
+      },
+      {
+        "text": "Rather than forcing all systems into an identical internal implementation, Harness-Bench fixes the task environment, budget, timeout, and evaluator while preserving each harness’s native execution behavior. The resulting measurements should therefore be interpreted as configuration-level diagnostics of model–harness pairings, not as causal decompositions of individual harness mechanisms. Each run records execution evidence, enabling analysis beyond final completion scores.   Harness-Bench contains 106 realistic, end-to-end agent tasks constructed from practical agent-use patterns and common user requests, each executed in its own sandboxed offline environment with task-specific configuration and evaluation criteria. The task suite is manually reviewed for realism, difficulty, solvability, and evaluation reliability. These environments emulate practical agent settings while avoiding dependence on live services, reducing benchmark drift and making runs reproducible and independently scorable. The tasks require agents to complete concrete workflows rather than isolated tool calls. They span diverse execution demands, including workspace/tool operation, software engineering, data analysis, evidence-grounded knowledge work, and permission-sensitive, stateful, or long-horizon operational workflows. This design preserves realism while providing enough difficulty and diversity to expose meaningful differences across harnesses.   We make three main contributions. (1) Benchmark asset. We introduce Harness-Bench, a suite of 106 sandboxed offline tasks for evaluating realistic end-to-end agent workflows with task manifests, fixtures, evaluators, and execution traces. (2) Evaluation protocol.",
+        "score": 0.5378870279298179,
+        "source": "146 - Harness-Bench Measuring Harness Effects across Models in Realistic Agent Workflows.pdf",
+        "page": 2
+      }
+    ],
+    "sources": [
+      "146 - Harness-Bench Measuring Harness Effects across Models in Realistic Agent Workflows.pdf",
+      "146 - Harness-Bench Measuring Harness Effects across Models in Realistic Agent Workflows.pdf",
+      "146 - Harness-Bench Measuring Harness Effects across Models in Realistic Agent Workflows.pdf",
+      "146 - Harness-Bench Measuring Harness Effects across Models in Realistic Agent Workflows.pdf",
+      "146 - Harness-Bench Measuring Harness Effects across Models in Realistic Agent Workflows.pdf"
+    ]
+  }
+}

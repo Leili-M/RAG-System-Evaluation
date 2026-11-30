@@ -1,0 +1,75 @@
+{
+  "id": "KI-12",
+  "route": "/v1/chat/completions",
+  "request": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "What does Mustafa Suleyman argue in his essay 'A warning about model welfare'?"
+      }
+    ]
+  },
+  "status": 200,
+  "latency_s": 0.8760096000041813,
+  "tries": 1,
+  "response": {
+    "id": "chatcmpl-06999757-d30d-49c3-8ed7-dbb2c66e6639",
+    "object": "chat.completion",
+    "created": 1796051167,
+    "model": "literatureexplorer",
+    "choices": [
+      {
+        "index": 0,
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "content": "I don't know."
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 1596,
+      "completion_tokens": 7,
+      "total_tokens": 1603
+    },
+    "contexts": [
+      {
+        "text": "For example, to assess likelihood of downstream anthropomorphism, it could be evaluated whether a model refers to itself as having personhood or human properties such as having preferences, opinions or a family history (Glaese et al., 2022). Similarly, some risks of societal harm can be foreshadowed and measured at the model layer, such as by assessing disparate performance of AI assistants in different languages, indicating likely differences in how well the AI assistant may work for different language groups and communities (Lewis et al., 2020).   The challenge at this level is that evaluations often lack critical context and so cannot provide a valid assessment of the ethical consideration in isolation. Tests at the model layer are often criticised for operational- ising complex concepts into overly narrow metrics and, as a result, not presenting valid results on the overall capabilities or risks that they purport to measure (Blodgett et al., 2021; Narayanan and Kapoor, 2023; Raji et al., 2022a; Schlangen, 2019). Rather, these assessments need to be interpreted in the context of additional information such as how a system is used (Rahwan et al., 2019). This leads to conflicting inferences from different benchmarks: one paper describes the ‘benchmark lottery’, whereby model performance may seem high on one benchmark but low on another benchmark purportedly testing the same construct (Dehghani et al., 2021).",
+        "score": 0.4108741914868022,
+        "source": "182 - The Ethics of Advanced AI Assistants.pdf",
+        "page": 197
+      },
+      {
+        "text": "• The conference expects that many papers will be foundational research and not tied to particular applications, let alone deployments. However, if there is a direct path to any negative applications, the authors should point it out. For example, it is legitimate to point out that an improvement in the quality of generative models could be used to generate deepfakes for disinformation. On the other hand, it is not needed to point out that a generic algorithm for optimizing neural networks could enable people to train models that generate Deepfakes faster.   • The authors should consider possible harms that could arise when the technology is being used as intended and functioning correctly, harms that could arise when the technology is being used as intended but gives incorrect results, and harms following from (intentional or unintentional) misuse of the technology.   • If there are negative societal impacts, the authors could also discuss possible mitigation strategies (e.g., gated release of models, providing defenses in addition to attacks, mechanisms for monitoring misuse, mechanisms to monitor how a system learns from feedback over time, improving the efficiency and accessibility of ML).   11. Safeguards Question: Does the paper describe safeguards that have been put in place for responsible release of data or models that have a high risk for misuse (e.g., pretrained language models, image generators, or scraped datasets)?",
+        "score": 0.4060262355833743,
+        "source": "047 - AgentBreeder Mitigating the AI Safety Risks of Multi-Agent Scaffolds via Self-Improvement.pdf",
+        "page": 29
+      },
+      {
+        "text": "This consistency suggests that LLM agents can serve as a valuable synthetic testbed for exploring hypothetical intervention strategies in networked LLM-agent systems.   Introduction The recent development of large language models (LLMs) has not only advanced machine capabilities in traditional natural language processing tasks [1, 2], but also unlocked the design of agents with human-level intelligence in communication [3–6], reasoning [7, 8] and decision-making [6, 7, 9]. These capabilities suggest that artificial agents, driven by LLMs, can simulate human behaviours and undertake increasingly challenging tasks for humans [3, 10–12]. On the other hand, concerns about LLMs are intensifying rapidly [4, 5, 13–15]. Growing studies have documented harmful LLM behaviours [5, 15, 16]. For example, their generated content is prone to toxicity [15], biases [5, 17], hallucinations [16], and more. In addition, LLMs, behaving like humans, also adopt misbehaviours, including deception [18], sycophancy [19], and demographically biased mistrust [20].   Besides these evident misbehaviours, LLMs may pose broader risks in more subtle ways. Numerous studies have pointed out that LLMs can generate persuasive political content [21–23], potentially affecting human opinions and behaviours [13, 23–25].",
+        "score": 0.40366519524974204,
+        "source": "176 - Emergence of human-like polarization among large language model agents.pdf",
+        "page": 1
+      },
+      {
+        "text": "Conceptually, when training a backdoored model to fit adversarial data, it is possible either for the model to forget its previous backdoored behavior, or for it to learn a more specific backdoored behavior that rules out the adversarial examples. Given that the model is starting from a position where it has already developed a backdoored conditional policy, the latter might be a simpler modification for the gradient descent process to make.   If true, this would be a very concerning hypothesis, as it would suggest that once a model develops a harmful or unintended behavior, training on examples where the model exhibits the harmful behavior might serve only to hide the behavior rather than remove it entirely. As a result, we think our results potentially call into question the currently very common practice of including current model failures in future model training data.   Implications of our work for our threat models. In Section 2, we identified two key threat models that we hoped our work would help shed light on:   1. model poisoning, wherein a malicious actor could purposefully train a complex backdoor into a model, and   2. deceptive instrumental alignment, wherein a deceptive model could potentially emerge naturally as the result of normal training.",
+        "score": 0.4002346460806638,
+        "source": "157 - Sleeper Agents Training Deceptive LLMs that Persist Through Safety Training.pdf",
+        "page": 39
+      },
+      {
+        "text": "Empowering ever-better personalisation of content and enaction of decisions purely for the fulfilment of the principal’s desires runs ever greater risks of polarisation, market distortion and erosion of the social contract. This danger has long been known, finding expression in myth (e.g. Ovid’s account of the Midas touch) and fable (e.g. Aesop’s tale of the tortoise and the eagle), not to mention in political economics discourse on the delicate braiding of the social fabric and the free market (Polanyi, 1944). Following this cautionary advice, it is important that we ascertain how to endow AI assistants with social norms in a way that generalises to unseen situations and which is responsive to the emergence of new norms over time, thus preventing a user from having their every wish granted.   AI assistant technology offers opportunities to explore new solutions to collective action problems. Users may volunteer to share information so that networked AI assistants can predict future outcomes and make Pareto-improving choices for all, for example by routing vehicles to reduce traffic congestion (Varga, 2022) or by scheduling energy-intensive processes in the home to make the best use of green electricity (Fiorini and Aiello, 2022).",
+        "score": 0.39897282881862756,
+        "source": "182 - The Ethics of Advanced AI Assistants.pdf",
+        "page": 148
+      }
+    ],
+    "sources": [
+      "182 - The Ethics of Advanced AI Assistants.pdf",
+      "047 - AgentBreeder Mitigating the AI Safety Risks of Multi-Agent Scaffolds via Self-Improvement.pdf",
+      "176 - Emergence of human-like polarization among large language model agents.pdf",
+      "157 - Sleeper Agents Training Deceptive LLMs that Persist Through Safety Training.pdf",
+      "182 - The Ethics of Advanced AI Assistants.pdf"
+    ]
+  }
+}

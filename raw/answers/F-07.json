@@ -1,0 +1,75 @@
+{
+  "id": "F-07",
+  "route": "/v1/chat/completions",
+  "request": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "In the paper \"Agentic World Modeling: Foundations, Capabilities, Laws, and Beyond\", what is the purpose of the L3 (Evolver) stage within the design–execute–observe–reflect loop?"
+      }
+    ]
+  },
+  "status": 200,
+  "latency_s": 1.4721099000016693,
+  "tries": 1,
+  "response": {
+    "id": "chatcmpl-6dc1843c-691b-4c23-be58-a76a80b37c2b",
+    "object": "chat.completion",
+    "created": 1796051098,
+    "model": "literatureexplorer",
+    "choices": [
+      {
+        "index": 0,
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "content": "The purpose of the L3 (Evolver) stage within the design–execute–observe–reflect loop is to enable the agent to rebuild its laboratory when evidence demands it. This stage allows the agent to actively design experiments, execute them, observe outcomes, and reflect to revise its model stack. It extends the full design–execute–observe–reflect loop by incorporating the capacity to revise the model itself based on deployment evidence, rather than just re-planning within the existing model structure. This stage is crucial when the current model produces systematic prediction failures that cannot be resolved by re-planning within the existing model structure, necessitating changes to the core of the model, such as new modules, parsers, constraints, or simulator hooks."
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 1642,
+      "completion_tokens": 148,
+      "total_tokens": 1790
+    },
+    "contexts": [
+      {
+        "text": "The agent upgrades to this level when the task requires comparing candidate action sequences, reasoning counterfactually about alternative futures, or verifying that a planned trajectory respects governing-law constraints; here the agent rolls out a multi-step simulation before committing.   3. L3 (Evolver). The agent escalates to this level when its current model produces systematic prediction failures that cannot be resolved by re-planning within the existing model structure, that is, when the model itself must be revised, assets distilled, and updates validated before the next deployment.   This runtime dispatch view clarifies why L3 is not a replacement for L1/L2 but a governance layer that improves the stack when evidence demands it. Within a full agentic stack, world models are only one component: tool use determines how the agent acts on the environment, memory determines what evidence persists across episodes, multi-agent coordination shapes the effective transition dynamics in social settings, and reflection determines when failures trigger revision rather than mere re-planning. Our focus is the world-model substrate, but its role is always in service of these broader agentic loops.   6Preprint   1.3 Contributions and Positioning   Key Contributions   This paper makes three principal contributions (Figure 4):   1. Capability-based roadmap for world modeling in agentic AI (L1→L2→L3).",
+        "score": 0.6357765186202209,
+        "source": "181 - Agentic World Modeling Foundations, Capabilities, Laws, and Beyond.pdf",
+        "page": 6
+      },
+      {
+        "text": "Epistemology offers a rich vocabulary for this transition. Lakatos’s distinction between a hard core (architecture, inductive biases) and a protective belt (learned parameters) (Lakatos, 1978) provides a useful parallel. Gradient steps mostly adjust the belt, while persistent structured errors may require changes to the core, such as new modules, parsers, constraints, or simulator hooks.   We call this stage L3 (Evolver): the capacity to rebuild the laboratory when evidence demands it. This extends the full design–execute–observe–reflect loop: the system not only simulates but actively designs experiments, executes them, observes outcomes, and reflects to revise its model stack. Duhem–Quine holism (Duhem, 1954; Quine, 1951) explains why blame-assignment is non-trivial. Errors redistribute across modules until diagnostics isolate the brittle component. Proposed revisions should yield measurable improve- ments on held-out probes, regression suites, or experimental outcomes, rather than post-hoc adjustments that preserve the existing model despite contrary evidence from the environment.   2.2 Representation in World Modeling: Lessons from Scientific Theories   The capability hierarchy in Section 2.1 addresses what a world model can do, but leaves open a prior question: in what form should the world model actually be represented?",
+        "score": 0.6198034955994223,
+        "source": "181 - Agentic World Modeling Foundations, Capabilities, Laws, and Beyond.pdf",
+        "page": 9
+      },
+      {
+        "text": "Such self-evolving agents represent a qualitative shift from L2, where the model is a fixed tool for planning, to L3, where the model itself is the object of continual improvement driven by its own deployment experience.   5.1 Formal Definition   L3 extends L2 from simulation within a fixed information regime to closed-loop, evidence-driven model revision. In summary, L3 systems are defined by realizing the entire design–execute–observe–reflect loop, in which new evidence is actively acquired to challenge and revise the model across iterations.   Formally, an L3 system maintains and updates a world-modeling stack:   Mt design−−−−→ at   execute−−−−−→ ot observe−−−−→ dt   reflect−−−−→Mt+1   where Mt denotes the current world-modeling stack at iteration t, at the designed experiment or action, ot the raw outcome, and dt the distilled evidence used to update the stack (Figure 9).   Importantly, the presence of this loop alone is not sufficient to establish L3 capability. What distinguishes L3 systems is that evidence is translated into persistent, reusable model updates that are validated under regression checks, rather than remaining as transient, in-context adjustments. The model itself becomes the object of improvement, not merely a fixed substrate for planning.   This formulation closely mirrors the structure of scientific practice.",
+        "score": 0.5779359522792333,
+        "source": "181 - Agentic World Modeling Foundations, Capabilities, Laws, and Beyond.pdf",
+        "page": 31
+      },
+      {
+        "text": "None of these implies the others in general: a model may generate coherent but action- insensitive rollouts, or action-sensitive rollouts that still violate domain constraints. In practice they can also trade off against one another, for example when aggressive constraint enforcement stabilizes trajectories at the cost of reduced responsiveness to interventions.   A fourth capability, closed-loop use (supporting planning, acting, and self-improvement through interaction with the modeled environment), further separates world modeling from generic prediction but is orthogonal to L1/L2/L3: a weather emulator can be an L2 world model with no embedded planner (see Appendix B for extended discussion). We reserve “closed-loop” for two different senses that must not be conflated: using a world model inside a control or planning loop is an orthogonal deployment property, whereas revising the world-model stack itself from deployment evidence is the defining hallmark of L3.   L3 Evolver   An L3 world model extends L2 from rollout over a fixed scaffold to evidence-driven model revi- sion. In addition to simulation queries, an L3 system maintains an explicit update loop over model assets:   (Mt, dt) diagnose + distill + validate−−−−−−−−−−−−−−−−−−→ Mt+1,   where Mt is the current world-modeling stack at revision step t and dt is new deployment evidence (trajectories, errors, counterexamples, tests).",
+        "score": 0.559708505614878,
+        "source": "181 - Agentic World Modeling Foundations, Capabilities, Laws, and Beyond.pdf",
+        "page": 13
+      },
+      {
+        "text": "If the core constraint is violated (e.g., impossible action succeeds, or a structured feedback channel disappears), the   30Preprint   agent will learn the wrong lessons. Conversely, when constraints are explicit and stable, even simple agents can improve reliably via Evolver-style asset distillation (Xie et al., 2024; Yang et al., 2025a; Nasiriany et al., 2024; Zheng et al., 2025c; Ghugare et al., 2025).   5 L3 Evolver: Evidence-Driven Model Revision   Scientific discovery is naturally organized as a loop: a researcher designs experiments, executes them, observes outcomes, and reflects to guide the next step. Recent systems realize one or more components of this process, but many operate without a fully autonomous loop. Decision simulators (Section 4.2.4) operate within the design step: they simulate experimental outcomes and update beliefs, but all updates occur within a fixed information regime without active data collection. At the other end, RL-based self-reflection systems such as VL-Rethinker (Wang et al., 2025c) realize the reflect step through explicit verify-and-rethink behavior, but do not maintain a persistent world-model stack.",
+        "score": 0.5500745855075623,
+        "source": "181 - Agentic World Modeling Foundations, Capabilities, Laws, and Beyond.pdf",
+        "page": 30
+      }
+    ],
+    "sources": [
+      "181 - Agentic World Modeling Foundations, Capabilities, Laws, and Beyond.pdf",
+      "181 - Agentic World Modeling Foundations, Capabilities, Laws, and Beyond.pdf",
+      "181 - Agentic World Modeling Foundations, Capabilities, Laws, and Beyond.pdf",
+      "181 - Agentic World Modeling Foundations, Capabilities, Laws, and Beyond.pdf",
+      "181 - Agentic World Modeling Foundations, Capabilities, Laws, and Beyond.pdf"
+    ]
+  }
+}

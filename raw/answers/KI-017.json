@@ -1,0 +1,75 @@
+{
+  "id": "KI-017",
+  "route": "/v1/chat/completions",
+  "request": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "In the ReAct paper, what overall success rate does ReAct achieve compared to the IM-style prompting variant (ReAct-IM) in the ablation experiment?"
+      }
+    ]
+  },
+  "status": 200,
+  "latency_s": 0.9362754999892786,
+  "tries": 1,
+  "response": {
+    "id": "chatcmpl-e790eefc-39b4-47b1-9c6c-b9c8e75fcc7e",
+    "object": "chat.completion",
+    "created": 1796051164,
+    "model": "literatureexplorer",
+    "choices": [
+      {
+        "index": 0,
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "content": "ReAct achieves an overall success rate of 71% compared to the IM-style prompting variant (ReAct-IM) which achieves an overall success rate of 53% in the ablation experiment."
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 1644,
+      "completion_tokens": 43,
+      "total_tokens": 1687
+    },
+    "contexts": [
+      {
+        "text": "Moreover, the advantage of ReAct over Act is consistent across six controlled trials, with relative performance gain ranging from 33% to 90% and averaging 62%. Qualitatively, we saw that, without any thoughts at all, Act fails to correctly decompose goals into smaller subgoals, or loses track of the current state of the environment. Example trajectories comparing ReAct and Act can be found in Appendix D.2.1 and Appendix D.2.2.   On Webshop, one-shot Act prompting already performs on par with IL and IL+RL methods. With additional sparse reasoning, ReAct achieves significantly better performance, with an absolute 10% improvement over the previous best success rate. By checking examples, we find that ReAct is more likely to identify instruction-relevant products and options by reasoning to bridge the gap between noisy observations and actions (e.g. “For ‘space-saving ottoman bench for living room’, the item has options ‘39x18x18inch’ and ‘blue’ and seems good to buy.”). However, existing methods are still far from the performance of expert humans (Table 4), who perform significantly more product explorations and query re-formulations that are still challenging for prompting-based methods.   On the value of internal reasoning vs. external feedback To our knowledge, ReAct is the first demonstration of combined reasoning and action using an LLM applied to an interactive environment within a closed-loop system.",
+        "score": 0.5308639779903597,
+        "source": "037 - ReAct Synergizing Reasoning and Acting in Language Models.pdf",
+        "page": 8
+      },
+      {
+        "text": "Moreover, the advantage of ReAct over Act is consistent across six controlled trials, with relative performance gain ranging from 33% to 90% and averaging 62%. Qualitatively, we saw that, without any thoughts at all, Act fails to correctly decompose goals into smaller subgoals, or loses track of the current state of the environment. Example trajectories comparing ReAct and Act can be found in Appendix D.2.1 and Appendix D.2.2.   On Webshop, one-shot Act prompting already performs on par with IL and IL+RL methods. With additional sparse reasoning, ReAct achieves significantly better performance, with an absolute 10% improvement over the previous best success rate. By checking examples, we find that ReAct is more likely to identify instruction-relevant products and options by reasoning to bridge the gap between noisy observations and actions (e.g. “For ‘space-saving ottoman bench for living room’, the item has options ‘39x18x18inch’ and ‘blue’ and seems good to buy.”). However, existing methods are still far from the performance of expert humans (Table 4), who perform significantly more product explorations and query re-formulations that are still challenging for prompting-based methods.   On the value of internal reasoning vs. external feedback To our knowledge, ReAct is the first demonstration of combined reasoning and action using an LLM applied to an interactive environment within a closed-loop system.",
+        "score": 0.5308639779903597,
+        "source": "017 - ReAct Synergizing Reasoning and Acting in Language Models.pdf",
+        "page": 8
+      },
+      {
+        "text": "On the value of internal reasoning vs. external feedback To our knowledge, ReAct is the first demonstration of combined reasoning and action using an LLM applied to an interactive environment within a closed-loop system. Perhaps the closest prior work is Inner Monologue (IM), from Huang et al. (2022b), in which actions from an embodied agent are motivated by an eponymous “inner monologue”. However, IM’s “inner monologue” is limited to observations of the environment state and what needs to be completed by the agent for the goal to be satisfied. In contrast, the reasoning traces in ReAct for decision making is flexible and sparse, allowing diverse reasoning types (see Section 2) to be induced for different tasks.   To demonstrate the differences between ReAct and IM, and to highlight the importance of internal reasoning vs. simple reactions to external feedback, we ran an ablation experiment using a thought pattern composed of IM-like dense external feedback. As can be seen in Table 3, ReAct substantially outperforms IM-style prompting (ReAct-IM) (71 vs. 53 overall success rate), with consistent advantages on five out of six tasks. Qualitatively, we observed that ReAct-IM often made mistakes in identifying when subgoals were finished, or what the next subgoal should be, due to a lack of high- level goal decomposition.",
+        "score": 0.5255380744253448,
+        "source": "017 - ReAct Synergizing Reasoning and Acting in Language Models.pdf",
+        "page": 8
+      },
+      {
+        "text": "On the value of internal reasoning vs. external feedback To our knowledge, ReAct is the first demonstration of combined reasoning and action using an LLM applied to an interactive environment within a closed-loop system. Perhaps the closest prior work is Inner Monologue (IM), from Huang et al. (2022b), in which actions from an embodied agent are motivated by an eponymous “inner monologue”. However, IM’s “inner monologue” is limited to observations of the environment state and what needs to be completed by the agent for the goal to be satisfied. In contrast, the reasoning traces in ReAct for decision making is flexible and sparse, allowing diverse reasoning types (see Section 2) to be induced for different tasks.   To demonstrate the differences between ReAct and IM, and to highlight the importance of internal reasoning vs. simple reactions to external feedback, we ran an ablation experiment using a thought pattern composed of IM-like dense external feedback. As can be seen in Table 3, ReAct substantially outperforms IM-style prompting (ReAct-IM) (71 vs. 53 overall success rate), with consistent advantages on five out of six tasks. Qualitatively, we observed that ReAct-IM often made mistakes in identifying when subgoals were finished, or what the next subgoal should be, due to a lack of high- level goal decomposition.",
+        "score": 0.5255380744253448,
+        "source": "037 - ReAct Synergizing Reasoning and Acting in Language Models.pdf",
+        "page": 8
+      },
+      {
+        "text": "RAG’s agility overcomes static limitations, making it a game-changer for tasks requiring up- to-date knowledge. RAG outperformed seq2seq models and task-specific architectures on ODQA benchmarks, achieving exact match scores, reaching up to 56.8% on TriviaQA and 44.5% on Natural Questions.   ReAct Prompting Unlike previous studies that treated reasoning and action sep- arately, ReAct [Yao et al., 2022] enables LLMs to generate reasoning traces and task-specific actions concurrently. This interleaved process enhances synergy between reasoning and action, facilitating the model in inducing, tracking, and updat- ing action plans while handling exceptions. ReAct is applied to diverse language and decision-making tasks, showcasing its effectiveness over state-of-the-art baselines. Notably, in question answering (HotpotQA) and fact verification (Fever), ReAct addresses hallucination and error propagation issues by interacting with a simple Wikipedia API, producing more inter- pretable task-solving trajectories. Additionally, in interactive decision-making benchmarks like ALFWorld and WebShop, ReAct surpasses both imitation and reinforcement learning approaches, achieving notable success rates of 34% and 10%, respectively, with minimal in-context examples.",
+        "score": 0.5208801416731037,
+        "source": "016 - A Systematic Survey of Prompt Engineering in Large Language Models Techniques and Applications.pdf",
+        "page": 7
+      }
+    ],
+    "sources": [
+      "037 - ReAct Synergizing Reasoning and Acting in Language Models.pdf",
+      "017 - ReAct Synergizing Reasoning and Acting in Language Models.pdf",
+      "017 - ReAct Synergizing Reasoning and Acting in Language Models.pdf",
+      "037 - ReAct Synergizing Reasoning and Acting in Language Models.pdf",
+      "016 - A Systematic Survey of Prompt Engineering in Large Language Models Techniques and Applications.pdf"
+    ]
+  }
+}

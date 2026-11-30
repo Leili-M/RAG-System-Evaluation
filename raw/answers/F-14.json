@@ -1,0 +1,75 @@
+{
+  "id": "F-14",
+  "route": "/v1/chat/completions",
+  "request": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "In the paper \"Experience-Driven Exploration for Efficient API-Free AI Agents\", how do similarity edges in the Skill Action Graph (SAG) evolve across the rounds of training in Civilization V, and what does this evolution signify about the agent’s reasoning process?"
+      }
+    ]
+  },
+  "status": 200,
+  "latency_s": 1.6333227999857627,
+  "tries": 1,
+  "response": {
+    "id": "chatcmpl-80d4b144-1f6d-4c26-8486-ae86942d7477",
+    "object": "chat.completion",
+    "created": 1796051111,
+    "model": "literatureexplorer",
+    "choices": [
+      {
+        "index": 0,
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "content": "In Civilization V, the number of similarity edges in the Skill Action Graph (SAG) increases from 37 to 90 across the training rounds, stabilizing after Round 2. This evolution signifies enhanced relational reasoning and improved recognition of state equivalences and environmental patterns, as indicated by the marked rise in similarity edges in early rounds. The subsequent slight decline by Round 3 suggests semantic consolidation and redundancy removal through functional merging, leading to a more compact and functionally stable representation. This structural improvement correlates with consistent gains in game progression and execution efficiency, underscoring enhanced reasoning efficacy."
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 1740,
+      "completion_tokens": 116,
+      "total_tokens": 1856
+    },
+    "contexts": [
+      {
+        "text": "In Civilization V, the skill library grows dynam- ically through iterative augmentation and pruning, reflecting a continuous refinement process. Correspondingly, the SAG expands in complexity: node count increases from 26 to 55 and skill edges from 37 to 90, with both stabilizing after Round 2, indicating convergence toward a compact and functionally stable representation. Early rounds feature a marked rise in similarity edges, suggesting enhanced relational reasoning, followed by a slight decline by Round 3 as semantic consolida- tion and redundancy removal through functional merging take place. These structural improvements correlate with consistent gains in game progression and execution efficiency, accom-   panied by decreasing token costs, underscoring enhanced reasoning efficacy. By Round 3, convergence across all metrics confirms that repeated skill reuse and graph consolidation sustain agent adaptation and strategic exploration in open- ended settings. A parallel evolution is observed in Slay the Spire, as illustrated in Fig. 4. The structural evolution of the SAG from step 100 to step 200, with the evaluation terminating at step 210 after the agent’s character is defeated by a monster, exhibits notable expansion: nodes increase from 22 to 28, sim- ilarity edges from 190 to 312, and skill edges from 37 to 51. This growth, especially the accelerated formation of similarity edges, indicates improved recognition of state equivalences and environmental patterns.",
+        "score": 0.65590991384691,
+        "source": "053 - Experience-Driven Exploration for Efficient API-Free AI Agents.pdf",
+        "page": 9
+      },
+      {
+        "text": "To navigate the stochastic environment, the SAG-Agent employs a UCT-inspired strategy that balances exploitation of high-value skills {σ2, σ3, σ9, σ11} with explo- ration of less-tried options. The resulting utility scores are converted into a probability distribution via temperature-scaled softmax, enabling stochastic sampling. The first sampled skill “Attack and Select Strategy” (Probs. = 9.99e− 01) executes successfully through operations “Clicked at (687, 933)” and “Clicked at (1134, 692)”, yielding a 2.117 reward. This successful execution triggers updates to the skill’s fitness and edge weight in memory, demonstrating SAG-Agent’s capacity for continuous knowledge refinement through both successful and failed experiences.   V. CONCLUSION   In this paper, we propose SAG-Agent to organize pixel- level GUI interactions into a knowledge graph of states and actions, enabling agents to overcome short-sightedness in API-free, open-ended environments. By linking functionally similar yet visually distinct states, the agent generalizes past experiences into coherent long-term strategies. Experiments in Civilization V and Slay the Spire demonstrate that SAG- Agent achieves significant gains in exploration efficiency and strategic depth over state-of-the-art baselines. These results highlight the potential of structuring experience into a graph- based memory, advancing API-free agents toward scalable and general-purpose autonomy.   Limitations and Future Work.",
+        "score": 0.5892941002996064,
+        "source": "053 - Experience-Driven Exploration for Efficient API-Free AI Agents.pdf",
+        "page": 11
+      },
+      {
+        "text": "SAG-Agent’s substantial advantage without any game-specific prior knowledge vali- dates the effectiveness of our zero-prior learning paradigm. Furthermore, our method demonstrates remarkable consis- tency, achieving top performance across all metrics in both games, unlike baselines that exhibit volatile performance be- tween environments. Notably, SAG-Agent accomplishes this superior performance with reduced computational overhead, evidenced by lower token costs per 100 steps compared to the BottomUp Agent. These results confirm that our agent not only inherits BottomUp’s execution reliability but significantly enhances strategic decision-making through our skill-aligned knowledge graph, ultimately affirming SAG-Agent’s effective- ness in mastering complex, open-ended environments through autonomous learning and adaptation.JOURNAL OF LATEX CLASS FILES, VOL. 14, NO. 8, AUGUST 2021 8   TABLE II: Ablation study of core components of SAG-Agent in Civilization V, with each run constrained to 100 steps for clarity. The “w/o Simi.” means that each state forms an isolated node, with no merging or similarity-based connections permit- ted. R1 and R2 denote Rprogress and Rsemantic, respectively. R3 and R4 denote Rstate and Rnovel, respectively.   Setting Library SAG Information Civilization V   Size Node Skill Simi.",
+        "score": 0.5840138153674032,
+        "source": "053 - Experience-Driven Exploration for Efficient API-Free AI Agents.pdf",
+        "page": 7
+      },
+      {
+        "text": "D. Skill Evolution of SAG-Agent   As shown in Algorithm 1, a core innovation of our frame- work is the derivation of the NE(vi), which enables the agent to leverage past experience by aggregating a set of high-quality candidate skills SHQ(vi) from the SAG, specifically, skills proven effective in analogous states. The agent then executes these skills, with the resulting reward feedback updating the corresponding skill edges in the graph. The loop terminates early upon achieving a sufficiently high reward, ensuring efficient skill reuse. When no such skills are available, the agent enters a trial-and-reasoning phase guided by a UCT-style selector within MCTS. This selector uses a fixed exploration constant C = 0.5 and a base exploration utility threshold of 0.1, while dynamically scheduling the temperature τ via a decay function based on the selection count of the relevant skill cluster to shift gradually from exploration to exploitation. Beyond standard UCT, the selector incorporates specialized mechanisms: a pre-selection filter excludes actions requiring unavailable or suspended objects; an action completeness penalty reduces fitness scores based on missing prerequisites; and an exploration dominance trigger activates pure explo- ration when the probability for exploratory actions exceeds 0.9. These thresholds are coupled with numerical stability measures, e.g., max normalization and probability clipping in the softmax function, to ensure robust action selection in complex, partially observable environments.",
+        "score": 0.5777409143774677,
+        "source": "053 - Experience-Driven Exploration for Efficient API-Free AI Agents.pdf",
+        "page": 6
+      },
+      {
+        "text": "Skill Evolution over Rounds. The structural evolution of the skill library and SAG across training rounds is detailedJOURNAL OF LATEX CLASS FILES, VOL. 14, NO. 8, AUGUST 2021 9   TABLE IV: Evolution of skill library and SAG, as well as game performance over training rounds in Civilization V. Each round builds on previous memory with 100 steps.   Round Skill Library Information SAG Information Civilization V   Library Augment. Pruned Nodes Skill Simi. Turn↑ Tech.↑ ERR↑ Cost↓   Round 0 76 +77 -1 26 37 226 65 10 0.89 3.0 Round 1 106 +33 -3 50 84 782 98 12 0.92 2.8 Round 2 111 +7 -2 53 90 856 113 13 0.93 2.7 Round 3 114 +4 -1 55 90 838 115 13 0.94 2.7   (a) High-Reward Skills in Civilization V   (b) High-Reward Skills in Slay the Spire   Fig. 5: Our framework executes high-reward skills even with minimal visual change between states.   in Table IV. In Civilization V, the skill library grows dynam- ically through iterative augmentation and pruning, reflecting a continuous refinement process.",
+        "score": 0.5759190135856712,
+        "source": "053 - Experience-Driven Exploration for Efficient API-Free AI Agents.pdf",
+        "page": 8
+      }
+    ],
+    "sources": [
+      "053 - Experience-Driven Exploration for Efficient API-Free AI Agents.pdf",
+      "053 - Experience-Driven Exploration for Efficient API-Free AI Agents.pdf",
+      "053 - Experience-Driven Exploration for Efficient API-Free AI Agents.pdf",
+      "053 - Experience-Driven Exploration for Efficient API-Free AI Agents.pdf",
+      "053 - Experience-Driven Exploration for Efficient API-Free AI Agents.pdf"
+    ]
+  }
+}

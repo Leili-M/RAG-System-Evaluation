@@ -1,0 +1,75 @@
+{
+  "id": "OOS-02",
+  "route": "/v1/chat/completions",
+  "request": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "What is the weather usually like in Oulu in January?"
+      }
+    ]
+  },
+  "status": 200,
+  "latency_s": 0.8253515000105835,
+  "tries": 1,
+  "response": {
+    "id": "chatcmpl-ae74add7-8aa2-43b5-a61d-b9022b147fa9",
+    "object": "chat.completion",
+    "created": 1796051178,
+    "model": "literatureexplorer",
+    "choices": [
+      {
+        "index": 0,
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "content": "I don't know."
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 237,
+      "completion_tokens": 7,
+      "total_tokens": 244
+    },
+    "contexts": [
+      {
+        "text": "= ?1 <latexit",
+        "score": 0.3761738661879542,
+        "source": "110 - AgenticData An Agentic Data Analytics System for Heterogeneous Data.pdf",
+        "page": 7
+      },
+      {
+        "text": "= ?1 <latexit",
+        "score": 0.3761738661879542,
+        "source": "110 - AgenticData An Agentic Data Analytics System for Heterogeneous Data.pdf",
+        "page": 7
+      },
+      {
+        "text": "= ?1 <latexit",
+        "score": 0.3761738661879542,
+        "source": "110 - AgenticData An Agentic Data Analytics System for Heterogeneous Data.pdf",
+        "page": 7
+      },
+      {
+        "text": "= ?1 <latexit",
+        "score": 0.3761738661879542,
+        "source": "110 - AgenticData An Agentic Data Analytics System for Heterogeneous Data.pdf",
+        "page": 7
+      },
+      {
+        "text": "= ?1 <latexit",
+        "score": 0.3761738661879542,
+        "source": "110 - AgenticData An Agentic Data Analytics System for Heterogeneous Data.pdf",
+        "page": 7
+      }
+    ],
+    "sources": [
+      "110 - AgenticData An Agentic Data Analytics System for Heterogeneous Data.pdf",
+      "110 - AgenticData An Agentic Data Analytics System for Heterogeneous Data.pdf",
+      "110 - AgenticData An Agentic Data Analytics System for Heterogeneous Data.pdf",
+      "110 - AgenticData An Agentic Data Analytics System for Heterogeneous Data.pdf",
+      "110 - AgenticData An Agentic Data Analytics System for Heterogeneous Data.pdf"
+    ]
+  }
+}

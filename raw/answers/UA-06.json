@@ -1,0 +1,75 @@
+{
+  "id": "UA-06",
+  "route": "/v1/chat/completions",
+  "request": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "What accuracy did the Chain-of-Thought prompting paper by Wei et al. (2022) report for PaLM 540B on GSM8K?"
+      }
+    ]
+  },
+  "status": 200,
+  "latency_s": 0.9040192000102252,
+  "tries": 1,
+  "response": {
+    "id": "chatcmpl-dcf4a9e5-76c2-4b4f-816f-29f7f839ff52",
+    "object": "chat.completion",
+    "created": 1796051175,
+    "model": "literatureexplorer",
+    "choices": [
+      {
+        "index": 0,
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "content": "I don't know."
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 1336,
+      "completion_tokens": 7,
+      "total_tokens": 1343
+    },
+    "contexts": [
+      {
+        "text": "ISBN 9781510860964.   Jason Wei, Xuezhi Wang, Dale Schuurmans, Maarten Bosma, Brian Ichter, Fei Xia, Ed H. Chi, Quoc V. Le, and Denny Zhou. Chain-of-thought prompting elicits reasoning in large language models. In Proceedings of the 36th International Conference on Neural Information Processing Systems, NIPS ’22, Red Hook, NY, USA, 2022. Curran Associates Inc. ISBN 9781713871088.",
+        "score": 0.47959907782777716,
+        "source": "162 - Chain of Thought Monitorability A New and Fragile Opportunity for AI Safety.pdf",
+        "page": 11
+      },
+      {
+        "text": "Chain-of-note: Enhancing robustness in retrieval-augmented language models, 2023.   Xiaosong Yuan, Chen Shen, Shaotian Yan, Xiaofeng Zhang, Liang Xie, Wenxiao Wang, Renchu Guan, Ying Wang, and Jieping Ye. Instance-adaptive zero-shot chain-of-thought prompting, 2024.   Zhuosheng Zhang, Aston Zhang, Mu Li, and Alex Smola. Automatic chain of thought prompting in large language models. arXiv preprint arXiv:2210.03493, 2022.   Xinliang Frederick Zhang, Nick Beauchamp, and Lu Wang. Narrative-of-thought: Improving temporal reasoning of large language models via recounted narratives, 2024.   Xufeng Zhao, Mengdi Li, Wenhao Lu, Cornelius Weber, Jae Hee Lee, Kun Chu, and Stefan Wermter. Enhancing zero-shot chain-of-thought reasoning in large language mod- els through logic, 2023.   Huaixiu Steven Zheng, Swaroop Mishra, Xinyun Chen, Heng- Tze Cheng, Ed H Chi, Quoc V Le, and Denny Zhou. Take a step back: evoking reasoning via abstraction in large language models. arXiv preprint arXiv:2310.06117, 2023.",
+        "score": 0.4734208526544891,
+        "source": "016 - A Systematic Survey of Prompt Engineering in Large Language Models Techniques and Applications.pdf",
+        "page": 12
+      },
+      {
+        "text": "Xuezhi Wang, Jason Wei, Dale Schuurmans, Quoc Le, Ed Chi, Sharan Narang, Aakanksha Chowdhery, and Denny Zhou. Self-consistency improves chain of thought reasoning in language models. arXiv preprint arXiv:2203.11171, 2022.   Zilong Wang, Hao Zhang, Chun-Liang Li, Julian Martin Eisen- schlos, Vincent Perot, Zifeng Wang, Lesly Miculicich, Ya- suhisa Fujii, Jingbo Shang, Chen-Yu Lee, and Tomas Pfister. Chain-of-table: Evolving tables in the reasoning chain for table understanding, 2024.   Jason Wei, Xuezhi Wang, Dale Schuurmans, Maarten Bosma, Fei Xia, Ed Chi, Quoc V Le, Denny Zhou, et al. Chain- of-thought prompting elicits reasoning in large language models. Advances in Neural Information Processing Sys- tems, 35:24824–24837, 2022.   Jason Weston and Sainbayar Sukhbaatar. System 2 atten- tion (is something you might need too). arXiv preprint arXiv:2311.11829, 2023.",
+        "score": 0.4726045298351114,
+        "source": "016 - A Systematic Survey of Prompt Engineering in Large Language Models Techniques and Applications.pdf",
+        "page": 11
+      },
+      {
+        "text": ". We sample 200 and 300 question–answer pairs from the official training set for training and develop- ment, respectively. Our final evaluations use the 1.3k official test set examples. We report extensive comparisons on the development set to avoid overfitting on test. Following prior work on GSM8K, we evaluate the accuracy of the final numerical value that appears in the LM output.   Programs Considered For this task, we consider three simple DSPy programs: a one-step Pre- dict module (vanilla), a two-step ChainOfThought module (CoT), and finally a multi-stage Com- parerOfThoughts module (ThoughtReflection).",
+        "score": 0.4675014726789493,
+        "source": "065 - DSPy Compiling Declarative Language Model Calls into Self-Improving Pipelines.pdf",
+        "page": 8
+      },
+      {
+        "text": "Linger Deng, Yuliang Liu, Bohan Li, Dongliang Luo, Liang Wu, Chengquan Zhang, Pengyuan Lyu, Ziyang Zhang, Gang Zhang, Errui Ding, Yingying Zhu, and Xiang Bai.R-cot: Reverse chain-of-thought problem generation for geometric reasoning in large multimodal models, 2024.   Shehzaad Dhuliawala, Mojtaba Komeili, Jing Xu, Roberta Raileanu, Xian Li, Asli Celikyilmaz, and Jason Weston. Chain-of-verification reduces hallucination in large lan- guage models. arXiv preprint arXiv:2309.11495, 2023.   Shizhe Diao, Pengcheng Wang, Yong Lin, and Tong Zhang. Active prompting with chain-of-thought for large language models. arXiv preprint arXiv:2302.12246, 2023.   Wachara Fungwacharakorn, Nguyen Ha Thanh, May Myo Zin, and Ken Satoh. Layer-of-thoughts prompting (lot): Leveraging llm-based retrieval with constraint hierarchies, 2024.   Bin Hong, Jinze Wu, Jiayu Liu, Liang Ding, Jing Sha, Kai Zhang, Shijin Wang, and Zhenya Huang.",
+        "score": 0.4674046236049641,
+        "source": "016 - A Systematic Survey of Prompt Engineering in Large Language Models Techniques and Applications.pdf",
+        "page": 10
+      }
+    ],
+    "sources": [
+      "162 - Chain of Thought Monitorability A New and Fragile Opportunity for AI Safety.pdf",
+      "016 - A Systematic Survey of Prompt Engineering in Large Language Models Techniques and Applications.pdf",
+      "016 - A Systematic Survey of Prompt Engineering in Large Language Models Techniques and Applications.pdf",
+      "065 - DSPy Compiling Declarative Language Model Calls into Self-Improving Pipelines.pdf",
+      "016 - A Systematic Survey of Prompt Engineering in Large Language Models Techniques and Applications.pdf"
+    ]
+  }
+}

@@ -1,0 +1,75 @@
+{
+  "id": "UA-01",
+  "route": "/v1/chat/completions",
+  "request": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "What does the Toolformer paper report about how the model decides when to call an API?"
+      }
+    ]
+  },
+  "status": 200,
+  "latency_s": 1.055309399991529,
+  "tries": 1,
+  "response": {
+    "id": "chatcmpl-8a2a2518-290e-46e9-9baf-adf12182a772",
+    "object": "chat.completion",
+    "created": 1796051168,
+    "model": "literatureexplorer",
+    "choices": [
+      {
+        "index": 0,
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "content": "The Toolformer paper reports that language models can teach themselves to invoke external tools—calculators, search engines, translation APIs—through a self-supervised training objective. This establishes the first principled account of how tool-use capability is acquired rather than hard-coded."
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 1665,
+      "completion_tokens": 55,
+      "total_tokens": 1720
+    },
+    "contexts": [
+      {
+        "text": "Instead, the central problem is to decide which external actions are worth their cost. Tool selection reduces the action space before generation, tool calling optimizes the execution trajectory, and tool-integrated reasoning decides when external evidence or computation should enter the reasoning loop. Together, these directions show a shift from merely enabling tool use to optimizing the full interaction loop under latency, token, and monetary budgets.   32From Tool Availability to Tool Utility. A large tool library can improve coverage but also increases selection difficulty, prompt length, and the risk of invoking irrelevant tools. Thus, the efficiency bottleneck is not only the cost of a single API call, but also the cost of representing, searching, and deciding among tools. Retrieval- based selectors preserve flexibility for dynamic tool sets, while MLC- or vocabulary-based approaches reduce latency for stable tool inventories. This suggests a useful design principle: frequent and high-utility tools can be internalized into faster specialized selectors, whereas long-tail or volatile tools should remain accessible through an elastic retrieval layer.   Knowing When Not to Call Tools. A deeper issue is calibration. Tool-integrated agents must learn the boundary between what the model can reliably answer internally and what requires external execution or verification. Over-triggering tools wastes latency and money, while under-triggering tools risks hallucination or invalid actions. Cost-aware tool training and selective invocation methods therefore point toward a broader objective: optimize the accuracy-per-cost frontier rather than raw task accuracy.",
+        "score": 0.4710722884631314,
+        "source": "011 - Toward Efficient Agents Memory, Tool learning, and Planning.pdf",
+        "page": 32
+      },
+      {
+        "text": "Alongside ReAct, the period produced two foundational results on tool integration. Toolformer (Schick et al., 2023) demonstrated that language models could teach themselves to invoke external tools—calculators, search engines, translation APIs—through a self-supervised training objective, establishing the first principled account of how tool-use capability is acquired rather than hard-coded. Gorilla (Patil et al., 2023) extended this to API-scale tool environments: by training on a corpus of 1,600+ real-world APIs and introducing retrieval-augmented tool selection, Gorilla showed that hallucination in tool-call arguments—a persistent harness reliability failure mode—could be substantially reduced by grounding tool selection in retrieved API documentation rather than model priors alone. ToolLLM (Qin et al., 2023) pushed this further, constructing the ToolBench dataset of 16,000+ real-world APIs and a DFSDT (Depth-First Search Decision Tree) planning strategy, demonstrating that systematic tool-call planning within the harness’s execution loop substantially outperforms greedy API selection. Together, Toolformer, Gorilla, and ToolLLM document a progression in harness T-component design: from tool capability as a model property (Toolformer), to tool selection as a retrieval problem (Gorilla), to tool planning as a search problem that the harness’s execution loop must support (ToolLLM).",
+        "score": 0.47069824044113595,
+        "source": "043 - Agent Harness for Large Language Model Agents.pdf",
+        "page": 26
+      },
+      {
+        "text": "Alongside ReAct, the period produced two foundational results on tool integration. Toolformer (Schick et al., 2023) demonstrated that language models could teach themselves to invoke external tools—calculators, search engines, translation APIs—through a self-supervised training objective, establishing the first principled account of how tool-use capability is acquired rather than hard-coded. Gorilla (Patil et al., 2023) extended this to API-scale tool environments: by training on a corpus of 1,600+ real-world APIs and introducing retrieval-augmented tool selection, Gorilla showed that hallucination in tool-call arguments—a persistent harness reliability failure mode—could be substantially reduced by grounding tool selection in retrieved API documentation rather than model priors alone. ToolLLM (Qin et al., 2023) pushed this further, constructing the ToolBench dataset of 16,000+ real-world APIs and a DFSDT (Depth-First Search Decision Tree) planning strategy, demonstrating that systematic tool-call planning within the harness’s execution loop substantially outperforms greedy API selection. Together, Toolformer, Gorilla, and ToolLLM document a progression in harness T-component design: from tool capability as a model property (Toolformer), to tool selection as a retrieval problem (Gorilla), to tool planning as a search problem that the harness’s execution loop must support (ToolLLM).",
+        "score": 0.47069824044113595,
+        "source": "058 - Agent Harness for Large Language Model Agents.pdf",
+        "page": 26
+      },
+      {
+        "text": "• Trade-offs: Broad selection preserves tool coverage but increases prompt and planning cost, while aggressive selection improves efficiency but may filter out necessary tools. Tiered selection can balance low-latency access to frequent tools with retrieval flexibility for rare or new tools.   4.2. Tool Calling Once candidates are selected, the efficiency of the invocation process becomes critical for real-time agentic interactions. Here, efficiency is better understood at the trajectory level rather than by the cost of an isolated call, since planning, verification, and orchestration may reduce failed calls, retries, and unnecessary environment interactions.   In-Place Parameter Filling. In-place tool calling is a paradigm where the model directly fills the tool’s parameters during the response generation process. Toolformer [129] incorporates tool calling within the CoT path, and fills parameters during the response generation process. It is efficient to obtain the final results once the closure of the tool call is reached. Gao et al. [29] proposes CoA, which shares the similar idea but reduces the response time by providing more accurate tool call results. Instead of directly calculating the final results, CoA introduces symbolic abstractions to represent the intermediate steps, which are later substituted with the actual results during the response generation process. From the experimental results, CoA performs better while reducing more than 30% inference time than Toolformer.   Parallel Tool Calling.",
+        "score": 0.46956367049699776,
+        "source": "011 - Toward Efficient Agents Memory, Tool learning, and Planning.pdf",
+        "page": 29
+      },
+      {
+        "text": "TPTU [68] explores the potential of LLMs to address intricate tasks through strategic task planning and API-based tools. Go- rilla [69] introduces a fine-tuned LLM capable of generating precise input arguments for API calls, effectively mitigating hallucination issues during external API usage. ToolFormer [15] employs self- supervised learning to determine when and how to invoke external tools, using demonstrations of tool APIs for training. API-Bank [70] offers a com- prehensive benchmark with a diverse collection of API tools to systematically evaluate tool-augmented LLMs, alongside robust training datasets designed to enhance their integration capabilities. ToolL- LaMA [14] proposes a tool-use framework encom- passing data collection, training, and evaluation, with the resulting fine-tuned model excelling across a wide array of APIs. RestGPT [71] connects LLMs with RESTful APIs, which follow widely accepted standards for web services development, making the resulting program more compatible with real-world applications. TaskMatrix.AI [72] connects LLMs with an extensive ecosystem of APIs to support task execution. At its core lies a multimodal con- versational foundational model that interacts with users, understands their goals and context, and then produces executable code for particular tasks. In essence, these intelligent agents strategically har- ness external APIs as versatile tools, systematically expanding their action space and transcending the inherent limitations of traditional language models by integrating diverse computational capabilities",
+        "score": 0.45832853665835294,
+        "source": "008 - A Survey on Large Language Model based Autonomous Agents.pdf",
+        "page": 15
+      }
+    ],
+    "sources": [
+      "011 - Toward Efficient Agents Memory, Tool learning, and Planning.pdf",
+      "043 - Agent Harness for Large Language Model Agents.pdf",
+      "058 - Agent Harness for Large Language Model Agents.pdf",
+      "011 - Toward Efficient Agents Memory, Tool learning, and Planning.pdf",
+      "008 - A Survey on Large Language Model based Autonomous Agents.pdf"
+    ]
+  }
+}

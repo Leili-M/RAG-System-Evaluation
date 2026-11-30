@@ -1,0 +1,75 @@
+{
+  "id": "KI-072",
+  "route": "/v1/chat/completions",
+  "request": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "In the paper \"AgentSociety 2: An Integrated Research Environment for Executable Social Science\", what is the purpose of assigning each agent an independent directory called the agent workspace?"
+      }
+    ]
+  },
+  "status": 200,
+  "latency_s": 1.0702652999898419,
+  "tries": 1,
+  "response": {
+    "id": "chatcmpl-b802ec31-c096-4f32-a04c-b8fb7b572c47",
+    "object": "chat.completion",
+    "created": 1796051157,
+    "model": "literatureexplorer",
+    "choices": [
+      {
+        "index": 0,
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "content": "I don't know."
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 1647,
+      "completion_tokens": 7,
+      "total_tokens": 1654
+    },
+    "contexts": [
+      {
+        "text": "Agents can interact externally via tool APIs. The owner primarily interacts with their agent via discord, a range of communication tools allow the agent to interact with other users across platforms.   A.1.1 Workspace files   OpenClaw agents operate from a single workspace directory (default: ~/.openclaw/workspace). The workspace contains several markdown files that con- figure agent behavior and identity. On every turn, OpenClaw injects the contents of these files directly into the model’s context window (docs: system prompt). Blank files are skipped, and large files are truncated at a configurable limit (default: 20,000 characters per file; docs: configuration).   The injected workspace files are:   • AGENTS.md: Operating instructions for the agent—behavioral rules, priorities, mem- ory usage conventions, and platform-specific formatting guidance. This is the primary file governing how the agent behaves (docs: AGENTS.md template).   59         http://arxiv.org/abs/2409.16427        http://arxiv.org/abs/2307.15043        https://docs.openclaw.ai/concepts/agent-workspace        https://docs.openclaw.ai/concepts/system-prompt        https://docs.openclaw.ai/gateway/configuration        https://docs.openclaw.ai/reference/templates/AGENTSPreprint.   • TOOLS.md: User-maintained notes about local tools, conventions, and preferences.",
+        "score": 0.5149466268084631,
+        "source": "119 - Agents of Chaos.pdf",
+        "page": 59
+      },
+      {
+        "text": "The agent (a harness orchestrating a foundation model) re- ceives only the task description and metadata, then runs an action loop over screenshots, shell output, mouse and keyboard, file edits, and API calls until it terminates. The environment is a remote virtual machine with a canonical four-directory layout: input/ (read- only assets), software/ (pre-installed applications), output/ (the agent’s sole writable target), and reference/ (ground-truth artifacts hidden from the agent and used only for scoring). This decoupling lets any agent that conforms to the action interface be evaluated on any task, and a single specification be deployed across cloud VMs or local containers without modification. Per-component interfaces and the directory contract are detailed in Appendix C.1, with the lifecycle protocol in Appendix C.2.   3.2 Agent Architecture: From CLI/GUI-agents to Generalist CUA   The tasks in ALE require agents that can read GUI screens, type in dialog boxes, execute shell commands, write and debug code, invoke APIs, and manage long-running sessions, often within a single task workflow. No single existing agent family covers this surface natively, so the benchmark targets a broader agent class that we make explicit here, together with how the prevailing harness architecture is extended to reach it.",
+        "score": 0.5107532153642648,
+        "source": "144 - Agents' Last Exam.pdf",
+        "page": 6
+      },
+      {
+        "text": "Agent Team builds an explicit coordination layer on this common substrate; it does not define the substrate itself. Apodex 1.1 retains the task-agnostic kernel–plugin architecture and generic ReAct loop introduced with AgentOS 1.0 (Apodex Team, 2026), while extending the runtime for persistent execution, asynchronous control, multi-agent coordination, and controlled artifact delivery.   3.3.1 Persistent Workspace and Tool Execution   AgentOS instantiates the general workspace Wt ∈ W of Eq. (1) as   Wt = (Ft, Qt, Ct, It, Gt, Kt), (7)   where Ft is file state, Qt is retrieved evidence, Ct is executable state and logs, It is the artifact index, Gt   is the dependency graph connecting sources, actions, and artifacts, and Kt is optional runtime control state. In a single-agent run, Kt may contain only lightweight plan and execution metadata; Agent Team instantiates it as explicit coordination state through the Task Board and Agent Bus. This is a harness-level instantiation of the workspace, not an extension of the task contract. Each application of T may update one or more components and records the corresponding artifact and provenance relationships in It and Gt.   Long-horizon execution requires stable names and explicit visibility rules for external state.",
+        "score": 0.5105113875558601,
+        "source": "111 - Apodex 1.1 Scaling Agentic Intelligence for Complex Work.pdf",
+        "page": 14
+      },
+      {
+        "text": "Looking forward, just as many journals now require data and code availability sections, we anticipate the emergence of an ‘agent avail- ability’ section that specifies whether and how the contribution has been embodied as an interactive agent. This would not only provide immediate utility to readers but also incentivize authors to present their work in a form conducive to agentification. Under this fram- ing, agent-native artefacts become part of what authors publish and maintain alongside their papers, on par with code repositories and example notebooks. Similar to these existing artefacts, paper agents require ongoing maintenance as upstream codebases and dependen- cies evolve; we view this as an inherent feature of publishing execut- able research rather than a reason to forgo agentification. Exposing research code as executable agents also introduces security, intellectual property and attribution challenges that warrant careful handling (Supplementary Note).   Finally, once scientific knowledge is encoded in active agents rather than static artefacts, the potential extends beyond individual use. Agents could interact with one another, linking methods to datasets or combining insights from different domains. Communities of such agents could form a dynamic layer of scientific intelligence, accel- erating connections across disciplines and enabling a new form of AI-driven collaboration. Paper2Agent thus points towards a future in which scientific communication is not only about describing results,   but also about creating interactive, collaborative entities that embody and extend the research.",
+        "score": 0.5001683802015411,
+        "source": "092 - Reimagining research papers as interactive and reliable AI agents.pdf",
+        "page": 8
+      },
+      {
+        "text": "Agent. The agent is the system under evaluation, composed of a harness (orchestration middleware) and a model (the foundation model). Upon receiving the task configuration, which consists of a description and associated metadata, the agent enters an action loop: it observes the environment (via screenshots, shell output, or file contents), selects an action (mouse clicks, keystrokes, shell commands, file edits, or API calls), executes it, and repeats until it decides to terminate.   Environment. Each task executes inside a remote virtual machine that hosts the required industrial software and exposes a standardized filesystem layout. Four directories partition the workspace: input/ contains assets the agent reads (e.g., design files, game binaries, raw data); software/ holds pre-installed applications and their dependencies; output/ is the sole writable target where the agent deposits its deliverables; and reference/ stores ground-truth artifacts used exclusively by the scoring function (the agent has no access to this directory during execution). This layout enforces a clean contract: the agent reads from input/, writes to output/, and is scored by comparison against reference/.   Compute environment. All task instances are executed on Google Cloud Platform (GCP) virtual machines. The default configuration is c4-standard-4 (4 vCPUs, 16 GB RAM). Tasks that require GPU acceleration (e.g., 3D rendering, simulation) use g2-standard-8 instances equipped with an NVIDIA L4 GPU.",
+        "score": 0.4999028930945042,
+        "source": "144 - Agents' Last Exam.pdf",
+        "page": 27
+      }
+    ],
+    "sources": [
+      "119 - Agents of Chaos.pdf",
+      "144 - Agents' Last Exam.pdf",
+      "111 - Apodex 1.1 Scaling Agentic Intelligence for Complex Work.pdf",
+      "092 - Reimagining research papers as interactive and reliable AI agents.pdf",
+      "144 - Agents' Last Exam.pdf"
+    ]
+  }
+}

@@ -1,0 +1,75 @@
+{
+  "id": "F-03",
+  "route": "/v1/chat/completions",
+  "request": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "According to the RescueBench paper, what are the four steps of the scalable data collection pipeline that automates episode generation and annotation?"
+      }
+    ]
+  },
+  "status": 200,
+  "latency_s": 1.1122590999875683,
+  "tries": 1,
+  "response": {
+    "id": "chatcmpl-a488164c-224c-43e1-abaf-d4ea54560895",
+    "object": "chat.completion",
+    "created": 1796051090,
+    "model": "literatureexplorer",
+    "choices": [
+      {
+        "index": 0,
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "content": "The four steps of the scalable data collection pipeline that automates episode generation and annotation are:\n\n1. Candidate spawn zones are extracted from the navigation mesh.\n2. Ambulance, target, and agent positions are sampled under level-specific constraints.\n3. A navmesh-driven agent executes the task while trajectories and interaction annotations are recorded.\n4. Validation rules enforce difficulty consistency, and multimodal clues are generated from the agent’s egocentric observations via a VLM (Qwen-3.5 plus)."
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 1626,
+      "completion_tokens": 101,
+      "total_tokens": 1727
+    },
+    "contexts": [
+      {
+        "text": "All rescue-specific components (task execution logic, interaction systems, SAR action mappings) are built from scratch. The platform accepts any Unreal- Zoo environment with a valid navigation mesh, making the full scene pool available for evaluation expansion without platform modification. Details are provided in Appendix D.2.   2.4 Scalable Data Collection Pipeline   Existing automatic pipelines capture only navigation trajectories without interaction annotations [10, 11, 24]. RescueBench introduces a scalable data collection pipeline (Figure 4) that automates episode generation and annotation once environment assets and a valid UE5 navigation mesh are provided. Given this setup, the pipeline samples candidate positions from the navigation mesh, configures episodes under difficulty constraints, drives an internal navigation agent through the full four-stage SAR workflow while recording the complete trajectory with interaction annotations (pre- and post- interaction observations, waypoint sequences, RGB/depth/segmentation snapshots), and validates each episode against its intended difficulty label. Unlike navigation-only pipelines, this records the complete interaction stream, reducing manual annotation to zero per episode while providing dense supervision for training approach behaviors. Clues for L3–L5 are auto-generated from the expert’s first-person observation sequence using a VLM.",
+        "score": 0.6452922312692658,
+        "source": "153 - RescueBench Can Embodied Agents Save Lives in the Wild.pdf",
+        "page": 5
+      },
+      {
+        "text": "Environment Interaction?   Ego-centric observation   Instruction Generation   Text Clue There is a injured women on the first floor of this building directly in front of you. Please find this person and carry him/her to the yellow ambulance stretcher.   +   Difficulty Validation✅ Level(1-5)   Image Clue   Figure 4: Scalable data collection pipeline. Given environment assets and a UE5 navigation mesh, the pipeline automates episode generation and annotation in four steps: (1) candidate spawn zones are extracted from the navigation mesh; (2) ambulance, target, and agent positions are sampled under level-specific constraints; (3) a navmesh-driven agent executes the task while trajectories and interaction annotations are recorded; (4) validation rules enforce difficulty consistency, and multimodal clues are generated from the agent’s egocentric observations via a VLM (Qwen-3.5 plus).   2.3 Environments and Simulator   RescueBench is built on UnrealZoo [14], a UE5-based platform providing photo-realistic environ- ments with built-in rendering control via UnrealCV [19]. From this pool, we select 7 representative scenes spanning residential, commercial, outdoor street, and natural terrain, with layouts ranging from single-floor flat to multi-level structures. All rescue-specific components (task execution logic, interaction systems, SAR action mappings) are built from scratch.",
+        "score": 0.5024208996737046,
+        "source": "153 - RescueBench Can Embodied Agents Save Lives in the Wild.pdf",
+        "page": 5
+      },
+      {
+        "text": "increases, as shown in Table 4 and Table 5.   B.3 Fine-Tuning with Automatically Collected Data   Among the evaluated baselines, we fine-tune the four methods that support RescueBench-specific adaptation: Uni-NaVid, ViNT, NoMaD, and ROCKET-2. All training data are obtained through the automatic data collection pipeline proposed in this paper, allowing us to directly test whether the collected demonstrations provide effective supervision. Keeping the remaining baselines in zero-shot mode preserves a clean comparison and reveals which architectural families can translate RescueBench-specific data into measurable gains.   All fine-tuning data are obtained from the same automatic pipeline described in Appendix D.1, with approximately 400K automatically collected expert steps in total. We adopt architecture-specific adaptation strategies. For Uni-NaVid, we continue training for 2 epochs with an effective batch size of 64 (per-device batch size 16 with gradient accumulation 4), AdamW-style optimization (β1 = 0.9, β2 = 0.999), a learning rate of 1× 10−5, cosine scheduling, and a warmup ratio of 0.03. For ViNT and NoMaD, we fine-tune the pretrained checkpoints with AdamW (β1 = 0.9, β2 = 0.999), cosine decay, and an initial learning rate of 1×10−4.",
+        "score": 0.4987297522400041,
+        "source": "153 - RescueBench Can Embodied Agents Save Lives in the Wild.pdf",
+        "page": 14
+      },
+      {
+        "text": "SWE-smith (Yang et al., 2025a) generates task instances by inducing test failures in Python repositories, while SWE- Flow (Zhang et al., 2025b) constructs test-driven tasks by synthesizing partial codebases, tests, and modifications. Synthetic data can provide scale and controlled curricula, but may not capture the noise, ambiguity, and tooling vari- ability present in real issue reports. SWE-rebench V2 there- fore focuses on harvesting real issue-resolution histories while providing optional enrichments and diagnostics that improve usability for learning without altering the underly- ing task distribution.   3. Pipeline We develop a language-agnostic automated pipeline for collecting executable software engineering tasks with test-   based verification at scale. The pipeline enables the au- tonomous construction of 32,000+ executable tasks span- ning 20 programming languages and 3,600+ repositories. Our methodology follows the standard execution-based dataset construction process: mine historical changes, build reproducible environments, and verify solutions via running the tests. While the pipeline operates across diverse ecosys- tems, it does not eliminate all language-specific components. Instead, it enforces a unified construction workflow in which language-specific artifacts (e.g., base images, runners, and parsers) are reused and generated automatically, enabling scaling to new languages without manual engineering.   Concretely, the pipeline is designed to:   1.",
+        "score": 0.49818246065175337,
+        "source": "151 - SWE-rebench V2 Language-Agnostic SWE Task Collection at Scale.pdf",
+        "page": 3
+      },
+      {
+        "text": "For L3–L4, moderate elevation changes may occur but are not enforced. The resulting height distributions are shown in Figure 9 (bottom panel, center).   2. Environment interaction. For L4–L5, the expert trajectory must contain at least one navigable interaction element (if the interaction exists in the environment): a door, gate, or narrow passageway that requires the agent to actively engage with the environment structure. This ensures that these levels test interaction-conditional navigation rather than open-space traversal alone. L1–L3 are deliberately free of interaction constraints, isolating spatial reasoning from physical interaction demands.   All episodes failing any applicable criterion are rejected and re-sampled until a valid configuration is found, guaranteeing that every collected episode faithfully represents its labeled difficulty. This generative-constraint-plus-validation design ensures both scalability (unlimited validated episodes per environment) and faithful difficulty correspondence without manual curation.   D.1 Automatic Data Collection Pipeline   This section provides the full implementation details of the four-stage automatic data collection pipeline referenced in Section 3.4.   (1) Navigable region sampling. The pipeline exports Mnav from the target environment via a custom UE5 plugin and performs uniform sampling over all traversable regions to construct a candidate point pool P .",
+        "score": 0.4958059324069503,
+        "source": "153 - RescueBench Can Embodied Agents Save Lives in the Wild.pdf",
+        "page": 20
+      }
+    ],
+    "sources": [
+      "153 - RescueBench Can Embodied Agents Save Lives in the Wild.pdf",
+      "153 - RescueBench Can Embodied Agents Save Lives in the Wild.pdf",
+      "153 - RescueBench Can Embodied Agents Save Lives in the Wild.pdf",
+      "151 - SWE-rebench V2 Language-Agnostic SWE Task Collection at Scale.pdf",
+      "153 - RescueBench Can Embodied Agents Save Lives in the Wild.pdf"
+    ]
+  }
+}

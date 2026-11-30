@@ -1,0 +1,75 @@
+{
+  "id": "M-07",
+  "route": "/v1/chat/completions",
+  "request": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "How do DeepScientist and OmniScientist differ in the way they incorporate evidence into their scientific discovery pipelines?"
+      }
+    ]
+  },
+  "status": 200,
+  "latency_s": 1.883184300007997,
+  "tries": 1,
+  "response": {
+    "id": "chatcmpl-2da61a3d-1dd2-4787-aef3-dc332769dd0a",
+    "object": "chat.completion",
+    "created": 1796051154,
+    "model": "literatureexplorer",
+    "choices": [
+      {
+        "index": 0,
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "content": "DeepScientist and OmniScientist differ in their approach to incorporating evidence into their scientific discovery pipelines. \n\nDeepScientist models scientific discovery as an optimization problem, using a Bayesian Optimization loop within a multi-agent system. It incorporates evidence through a Findings Memory that accumulates both frontier human knowledge and the system's own historical findings. This memory guides subsequent explorations and ensures that computational resources are allocated to the most promising scientific trajectories. The evidence is used to balance exploration of novel hypotheses with exploitation of promising findings, promoting the most valuable discoveries to higher-fidelity levels of validation.\n\nOmniScientist, on the other hand, integrates evidence directly into its perception-first, multi-agent architecture. It keeps spatial, temporal, statistical, and procedural relations available throughout the research process, allowing raw observations to actively guide ideation, experimentation, and manuscript generation. OmniScientist organizes scientific evidence into four discipline-independent families and can operate on various types of evidence, such as seismograms, CAD meshes, or knowledge graphs, without requiring changes to the core pipeline.\n\nIn summary, DeepScientist uses evidence to guide the prioritization and validation of scientific findings through a memory-based approach, while OmniScientist incorporates evidence directly into its multi-agent architecture to shape the entire research process."
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 1578,
+      "completion_tokens": 250,
+      "total_tokens": 1828
+    },
+    "contexts": [
+      {
+        "text": "The gains appear in the scientific substance of the papers: the questions selected, the analyses executed, and the claims supportedOmniScientist: An Omni-Modal Omni-Discipline AI Scientist 3   by the resulting evidence.   In summary, our main contributions are as follows:   We present OmniScientist, an end-to-end, omni-modal, and discipline-agnostic AI scientist that works directly from heterogeneous scientific evidence. It extends automated discovery beyond workflow coverage by keeping spatial, temporal, statistical, and procedural relations available throughout the research process. We propose a perception-first, multi-agent architecture where raw observations actively guide ideation, experimentation, and manuscript generation. Furthermore, we integrate code-enforced checks across the pipeline to screen for novelty, ensure statistical validity and execution provenance, prevent HARKing, and guarantee that all reported claims are traceable and supported by evidence. We establish a 36-case demonstration suite across 5 discipline families and 4 families of scientific evidence. The 36 completed end-to-end runs, together with backbone comparisons and a paired blind ablation, demonstrate broad cross-disciplinary applicability and show that direct perception is essential to the evidence-grounded scientific discovery.   2 Related work   2.1 Autonomous agents for scientific discovery   Autonomous agents are increasingly participating in scientific discovery.",
+        "score": 0.5941118701400144,
+        "source": "100 - OmniScientist An Omni-Modal Omni-Discipline AI Scientist.pdf",
+        "page": 2
+      },
+      {
+        "text": "Figure 1), an end-to-end, omni-modal AI scientist for multidisciplinary discovery. A task is specified by a dataset, a scientific subject, and a target property, together with the raw artifacts referenced by that specification. OmniScientist coordinates a perception layer with 3 autonomous agents for ideation, experiment, and writeup (Figure 3). Within each stage, a ReAct loop interleaves observation, reasoning, and action (Yao et al., 2023; Shinn et al., 2023; Schick et al., 2023), allowing evidence to shape question formation, experimental design, result inspection, and scientific argumentation. Around these open-ended agents, a thin deterministic pipeline controls stage transitions, returns to ideation when an experiment collapses or yields a null result, and admits each stage output only after a check enforced in code. The idea, rigour, and claim checks examine novelty evidence and falsifiability, leakage and effective sample size, execution provenance and multiple comparisons, anti-HARKing constraints, numerical traceability, and claim support. We further organise scientific evidence into 4 discipline-independent families, namely perceptual, symbolic, quantitative-statistical, and procedural evidence (cf. Table 2). The same engine can consequently operate on a seismogram, a CAD mesh, or a knowledge graph. Adding a discipline requires a new specification file, with no change to the core pipeline and no domain-specific research code.",
+        "score": 0.5884928865606084,
+        "source": "100 - OmniScientist An Omni-Modal Omni-Discipline AI Scientist.pdf",
+        "page": 2
+      },
+      {
+        "text": "WestlakeNLP   DEEPSCIENTIST: ADVANCING FRONTIER-PUSHING SCIENTIFIC FINDINGS PROGRESSIVELY   Yixuan Weng*, Minjun Zhu*, Qiujie Xie, Qiyao Sun, Zhen Lin, Sifan Liu, Yue ZhangB Engineering School, Westlake University wengsyx@gmail.com; {zhu.minjun,zhangyue}@westlake.edu.cn   Project: https://ai-researcher.net Code: https://github.com/ResearAI/DeepScientist   ABSTRACT   While previous AI Scientist systems can generate novel findings, they often lack the focus to produce scientifically valuable contributions that address pressing human-defined challenges. We introduce DeepScientist, a system designed to overcome this by conducting goal-oriented, fully autonomous scientific discovery over month-long timelines. It formalizes discovery as a Bayesian Optimization problem, operationalized through a hierarchical evaluation process consisting of \"hypothesize, verify, and analyze\". Leveraging a cumulative Findings Memory, this loop intelligently balances the exploration of novel hypotheses with exploita- tion, selectively promoting the most promising findings to higher-fidelity levels of validation.",
+        "score": 0.5861794658075581,
+        "source": "085 - DeepScientist Advancing Frontier-Pushing Scientific Findings Progressively.pdf",
+        "page": 1
+      },
+      {
+        "text": "Pioneer- ing efforts, such as the AI Scientist systems (Lu et al., 2024; Yamada et al., 2025) and subsequent work (Intology, 2025; Jiabin et al., 2025), successfully demonstrate that an AI system could man- age the full research cycle and produce novel findings. However, their primary limitation often lies in their exploratory strategy, which lacks a specific scientific goal rooted in a field’s grand chal- lenges, resulting undirected discoveries that may be perceived as lacking genuine scientific value. Instead, DeepScientist is thus the first automated scientific discovery system that leverages a closed- loop, iterative process to discover methods surpassing the human state-of-the-art. The exploration of DeepScientist is goal-oriented and insight-driven, beginning by identifying a recognized limita- tion in the human SOTA and then using failure attribution to ensure discoveries are both novel and scientifically meaningful.   3 DEEPSCIENTIST: A PROGRESSIVE SYSTEM FOR DISCOVERING SOTA-SURPASSING FINDINGS   3.1 MODELING SCIENTIFIC DISCOVERY AS AN OPTIMIZATION PROBLEM   The fundamental goal of automated scientific discovery is to autonomously identify novel methods that yield significant advancements in a given scientific domain. This process can be formally con- ceptualized as a search for an optimal solution within a vast and unstructured space of possibilities.",
+        "score": 0.5845282380956296,
+        "source": "085 - DeepScientist Advancing Frontier-Pushing Scientific Findings Progressively.pdf",
+        "page": 3
+      },
+      {
+        "text": "We detail our solution to this problem in the following subsections.   3.2 THE DEEPSCIENTIST FRAMEWORK   The architecture of DeepScientist actualizes the Bayesian Optimization loop through a multi-agent system equipped with an open-knowledge system and a continuously accumulating Findings Memory. This memory is composed of both frontier human knowledge (e.g., papers and codes) and the system’s own historical findings, and it intelligently guides subsequent explorations. The entire discovery process is structured as a hierarchical and iterative three-stage exploration cycle. In this hierarchical scheme, only research ideas that exhibit promise are advanced to more expensive evaluations, while others are retained in the Findings Memory to inform subsequent ex- plorations. This design ensures the computational resources are dynamically and precisely allocated to the most promising scientific trajectories, thereby maximizing discovery efficiency under con- strained budgets. Specifically, each stage within the three-stage exploration cycle is associated with a distinct fidelity–cost tradeoff (Figure 2):   Strategize & Hypothesize. Each research cycle begins by analyzing the Findings Memory (Mt), a list-style database containing thousands of structured records. Each record represents a unique sci- entific finding, which is categorized according to its stage of development. To overcome the LLM’s context length constraints, we use a separate retrieval model (Wolters et al., 2024) when needed to select the Top-K Findings as input.",
+        "score": 0.5676024718689897,
+        "source": "085 - DeepScientist Advancing Frontier-Pushing Scientific Findings Progressively.pdf",
+        "page": 4
+      }
+    ],
+    "sources": [
+      "100 - OmniScientist An Omni-Modal Omni-Discipline AI Scientist.pdf",
+      "100 - OmniScientist An Omni-Modal Omni-Discipline AI Scientist.pdf",
+      "085 - DeepScientist Advancing Frontier-Pushing Scientific Findings Progressively.pdf",
+      "085 - DeepScientist Advancing Frontier-Pushing Scientific Findings Progressively.pdf",
+      "085 - DeepScientist Advancing Frontier-Pushing Scientific Findings Progressively.pdf"
+    ]
+  }
+}

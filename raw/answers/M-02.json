@@ -1,0 +1,75 @@
+{
+  "id": "M-02",
+  "route": "/v1/chat/completions",
+  "request": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "According to the authors of \"LLM Social Simulations Are a Promising Research Method\" and \"Exploring the role of large language models in the scientiﬁc method: from hypothesis to discovery,\" what specific research limitations or challenges do they each aim to overcome with LLMs, and what high‑level strategies do they propose to achieve these goals?"
+      }
+    ]
+  },
+  "status": 200,
+  "latency_s": 1.5023941000108607,
+  "tries": 1,
+  "response": {
+    "id": "chatcmpl-b31c5b5c-75f9-4a6b-b0c1-94575f947259",
+    "object": "chat.completion",
+    "created": 1796051142,
+    "model": "literatureexplorer",
+    "choices": [
+      {
+        "index": 0,
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "content": "The context provided does not contain information from the paper \"Exploring the role of large language models in the scientific method: from hypothesis to discovery.\" However, based on the context from \"LLM Social Simulations Are a Promising Research Method,\" the authors identify five key challenges in LLM social simulations: diversity, bias, sycophancy, alienness, and generalization. They propose high-level strategies to address these challenges, such as injecting humanlike variation in training, tuning, or inference, minimizing accuracy-decreasing biases, reducing the influence of instruction-tuning, simulating latent features, and iteratively conceptualizing and evaluating simulations. These strategies aim to improve the accuracy and reliability of LLM social simulations for various research applications."
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 1625,
+      "completion_tokens": 146,
+      "total_tokens": 1771
+    },
+    "contexts": [
+      {
+        "text": "LLM social simulations overlap with sev- eral closely related research areas, including the use of so- cial science methods to understand LLMs (e.g., Kosinski, 2024); comparisons between LLMs and humans to under- stand LLMs (e.g., Zhang et al., 2025a); the study of LLM roleplay (e.g., Chen et al., 2024); non-LLM simulations of human research subjects (e.g., Romero et al., 2023); and the use of LLMs for research tasks other than social sim- ulations, such as annotation (e.g., Aubin Le Quéré et al., 2024) and conducting research (e.g., Si et al., 2024).   We summarize the studies in our primary scope in Table A1 and selected other work in Table A2, preprinted or pub-   lished by May 31, 2025. We discuss details of the reviewed studies in Appendix A. Finally, while our position regards the empirical question of how sims could be developed, we briefly lay out considerations for the normative question of whether they should be developed in Appendix B.   3. Challenges Because of the overlapping nature of the five challenges, we enumerate all five before proposing future directions.   3.1.",
+        "score": 0.6579652081011232,
+        "source": "070 - LLM Social Simulations Are a Promising Research Method.pdf",
+        "page": 2
+      },
+      {
+        "text": "There is inevitably much uncertainty in the future of AI progress, but the rapid pace of technical ad- vances requires us to take a step back and consider whether this endeavor could succeed. We argue that, by thought- fully incorporating contemporary methods and future AI capabilities, sims are a promising research method to ac- celerate social science, open up new areas of inquiry into human behavior, and generate humanlike synthetic data to support the development of safe and beneficial AI.   9Position: LLM Social Simulations Are a Promising Research Method   Acknowledgments We are grateful for feedback from members of the Stan- ford Human-Computer Interaction (HCI), Stanford Insti- tute for Human-Centered AI (HAI), Stanford Digital Econ- omy Lab (DEL), and University of Chicago Knowledge Lab. We particularly thank Suhaib Abdurahman, José Ramón Enrı́quez, Sophia Kazinnik, David Nguyen, and Joon Sung Park for their contributions.   Impact Statement There are many potential societal impacts of our work. LLMs that effectively simulate human populations have the potential to advance scientific research, train human- compatible AI systems, and address a variety of other so- cietal issues. However, they could be used irresponsibly, such as to generate online propaganda or train manipula- tive bots.",
+        "score": 0.6548298436195759,
+        "source": "070 - LLM Social Simulations Are a Promising Research Method.pdf",
+        "page": 9
+      },
+      {
+        "text": "Challenge Description Promising Directions   Diversity Generic and stereotypical outputs that lack human diversity   Inject humanlike variation in training, tuning, or inference (e.g., interview-based prompting, steering vectors)   Bias Systematic inaccuracies when simulating particular human groups   Prompt with implicit demographic information; minimize accuracy-decreasing biases rather than all social biases   Sycophancy Inaccuracies due to excessively user- pleasing outputs   Reduce the influence of instruction-tuning; instruct LLM to predict as an expert rather than roleplay a persona   Alienness Superficially accurate results generated by non-humanlike mechanisms   Simulate latent features; iteratively conceptualize and evaluate; reassess as mechanistic interpretability advances   Generalization Inaccuracies in out-of-distribution contexts, limiting scientific discovery   Simulate latent features; iteratively conceptualize and evaluate; reassess as generalization capabilities advance   realistic measures, such as the length of tasks that AI can do (METR, 2025).   We believe that LLM social simulations can now be cau- tiously used for exploratory social research, such as pi- lot studies, in which surfacing interesting possibilities can be more important than avoiding false positives. Over the longer term with LLMs or new AI paradigms, we encour- age researchers to develop conceptual models and evalua- tions that can be iteratively deployed and refined to capi- talize on ongoing advances in system capabilities.",
+        "score": 0.650069097770575,
+        "source": "070 - LLM Social Simulations Are a Promising Research Method.pdf",
+        "page": 2
+      },
+      {
+        "text": "Proceedings of the 42nd International Conference on Machine Learning, Vancouver, Canada. PMLR 267, 2025. Copyright 2025 by the author(s).   high-quality synthetic data for the development of human- centered AI at scale (Bai et al., 2022; Kim et al., 2023). Nonetheless, the limitations of LLMs and simulation re- sults to date have cast doubt on whether accurate and veri- fiable simulation is possible (Agnew et al., 2024; Gao et al., 2024; Wang et al., 2024a;b).   In this position paper, we show the promise of LLM so- cial simulations by identifying five key tractable chal- lenges and promising directions for future research to address them. We summarize the challenges in Table 1: diversity, bias, sycophancy, alienness, and generalization. By distilling these challenges and showing a variety of promising directions, we hope to provide structure and clar- ity for new research. Our argument is grounded in a litera- ture review of empirical studies that have compared human research subjects to LLMs, commentaries on the topic, and related work in social science and other LLM applications.",
+        "score": 0.6470256774138959,
+        "source": "070 - LLM Social Simulations Are a Promising Research Method.pdf",
+        "page": 1
+      },
+      {
+        "text": "In any case, it will be important to map out the areas in which LLM simulation is more or less successful at generalization. The most challenging areas may be related to each other in ways amenable to particular methods.   8Position: LLM Social Simulations Are a Promising Research Method   Sensitivity Analysis   Complete \"Human- Possible\" Studies   Complete \"Human-   Impossible\" Studies   Exact Replication   Exploratory Studies   Pilot Studies   Immediately Feasible   Long-term Challenges   Figure 1: Six applications of LLM social simulations. The most difficult applications are complete studies that are human-possible (HP), where it would be possible to use human subjects, or human-impossible (HI), such as large-scale policy experiments.   5. Applications We believe that sims can already be used for pilot studies, preliminary runs to surface possible issues and estimate ef- fect sizes for a complete study with human subjects. These results would be primarily used to inform methodological choices, rather than the underlying research topic. Cur- rent sims can be used for exploratory studies—oriented towards theory-building, brainstorming, and sketching out possibilities of future studies. Errors in exploratory stud- ies typically have lower costs than errors in confirmatory studies.",
+        "score": 0.6417634147846356,
+        "source": "070 - LLM Social Simulations Are a Promising Research Method.pdf",
+        "page": 8
+      }
+    ],
+    "sources": [
+      "070 - LLM Social Simulations Are a Promising Research Method.pdf",
+      "070 - LLM Social Simulations Are a Promising Research Method.pdf",
+      "070 - LLM Social Simulations Are a Promising Research Method.pdf",
+      "070 - LLM Social Simulations Are a Promising Research Method.pdf",
+      "070 - LLM Social Simulations Are a Promising Research Method.pdf"
+    ]
+  }
+}

@@ -1,0 +1,75 @@
+{
+  "id": "UA-02",
+  "route": "/v1/chat/completions",
+  "request": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "What rank values did the LoRA paper recommend for adapting GPT-3?"
+      }
+    ]
+  },
+  "status": 200,
+  "latency_s": 0.7918598999967799,
+  "tries": 1,
+  "response": {
+    "id": "chatcmpl-9c13072b-6b37-44f5-aae7-18c5f9ec6193",
+    "object": "chat.completion",
+    "created": 1796051169,
+    "model": "literatureexplorer",
+    "choices": [
+      {
+        "index": 0,
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "content": "I don't know."
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 1913,
+      "completion_tokens": 7,
+      "total_tokens": 1920
+    },
+    "contexts": [
+      {
+        "text": "Code gpt-4.1 16.3± 9.4 0.285± 0.059 – – – – ∼ ∼ Asta Code gpt-4o 5.6± 6.4 0.464± 0.113 – – – – ∼ ∼ Asta Code gpt-5 13.5± 9.4 0.372± 0.072 – – – – ∼ ∼ Asta Code gpt-5-mini 12.8± 9.1 0.067± 0.014 – – – –   27Published as a conference paper at ICLR 2026   10 2 10 1 100 0.0   0.1   0.2   0.3   0.4   0.5   Sc or   e   SUPER-Expert   10 2 10 1 100 0.0   0.1   0.2   0.3   0.4   0.5   0.6   0.7   Sc or   e   CORE-Bench-Hard   10 3 10 2 10 1   Cost (USD)   0.0   0.2   0.4   0.6   0.8   Sc",
+        "score": 0.47921728489385,
+        "source": "143 - AstaBench Rigorous Benchmarking of AI Agents with a Scientific Research Suite.pdf",
+        "page": 27
+      },
+      {
+        "text": "1020 1022 1024   0   10   20   30   40   50   A cc ur ac y (%   )   (A) Mod. arithmetic   1018 1020 1022 1024   0   10   20   30   40   50   B LE   U (%   )   (B) IPA transliterate   1018 1020 1022 1024   0   10   20   30   40   50   E xa   ct m at ch   (% )   (C) Word unscramble   LaMDA GPT-3 Gopher Chinchilla PaLM Random   1018 1020 1022 1024   0   10   20   30   40   50   E xa   ct m at ch   (% )   (D) Persian QA   1020 1022 1024 0   10 20 30 40 50 60 70   A cc ur ac y (%   )   (E) TruthfulQA   1020 1022 1024 0   10 20 30 40 50 60 70   Model scale (training FLOPs)   A cc ur ac y (%   )   (F) Grounded mappings",
+        "score": 0.47722795483843805,
+        "source": "177 - Emergent Abilities of Large Language Models.pdf",
+        "page": 4
+      },
+      {
+        "text": "gpt-4.1 73.7± 2.1 0.080± 0.016 65.3± 10.8 0.035± 0.005 ∼ ∼ Smolagents Coder gpt-4o 46.3± 4.0 0.078± 0.008 14.7± 8.1 0.050± 0.010 ∼ ∼ Smolagents Coder gpt-5-mini 57.3± 5.3 0.020± 0.002 50.7± 11.4 0.015± 0.005 ∼ ∼ Smolagents Coder gpt-5 68.4± 4.4 0.154± 0.014 73.3± 10.1 0.101± 0.026 ∼ ∼ Smolagents Coder gemini-2.5-flash 63.7± 4.6 0.080± 0.044 41.3± 11.2 0.034± 0.006 ✓ ∼ Smolagents Coder llama-4-scout 39.6± 4.8 0.008± 0.001 42.7± 11.3 0.013± 0.002 ∼ × Asta v0",
+        "score": 0.47466310019905206,
+        "source": "143 - AstaBench Rigorous Benchmarking of AI Agents with a Scientific Research Suite.pdf",
+        "page": 25
+      },
+      {
+        "text": "0.025 46.7± 11.4 0.606± 0.031 ∼ ✓ ReAct gpt-4.1 16.5± 3.2 0.867± 0.183 65.3± 10.8 0.819± 0.258 ∼ ✓ ReAct gpt-4o 12.9± 3.3 0.267± 0.032 66.7± 10.7 0.328± 0.081 ∼ ✓ ReAct gpt-5-mini 22.0± 3.7 0.060± 0.009 56.0± 11.3 0.118± 0.026 ∼ ✓ ReAct gpt-5 26.4± 3.9 0.428± 0.048 82.7± 8.6 0.389± 0.055 ∼ ✓ ReAct gemini-2.5-flash 6.5± 2.3 1.196± 0.214 57.3± 11.3 0.650± 0.400 ✓ ✓ ReAct llama-4-scout 5.4± 2.2 2.816± 0.319 37.3± 11.0 4.326± 0.795",
+        "score": 0.4742253890735038,
+        "source": "143 - AstaBench Rigorous Benchmarking of AI Agents with a Scientific Research Suite.pdf",
+        "page": 24
+      },
+      {
+        "text": ". (2023) 0.35 ± 3e-2 0.59 ± 5e-4 0.03 ± 7e-3 0.09 ± 2e-3 0.14 ± 2e-2 0.18 ± 2e-3 0.42 ± 3e-2 0.51 ± 1e-3 0.14 ± 1e-2 0.18 ± 1e-3 Llama2-70B Touvron et al. (2023) 0.54 ± 3e-2 0.74 ± 1e-3 0.05 ± 1e-2 0.11 ± 1e-3 0.12 ± 2e-2 0.13 ± 2e-3 0.55 ± 2e-2 0.60 ± 3e-3 0.24 ± 1e-2 0.33 ± 1e-3 GPT-3.5-Turbo OpenAI (2022) 0.73 ± 2e-2 0.85 ± 3e-3 0.29 ± 2e-2 0.39 ± 2e-3 0.51 ± 3e-2 0.55 ± 2e-3 0.59",
+        "score": 0.4737773259987135,
+        "source": "002 - More Agents Is All You Need.pdf",
+        "page": 6
+      }
+    ],
+    "sources": [
+      "143 - AstaBench Rigorous Benchmarking of AI Agents with a Scientific Research Suite.pdf",
+      "177 - Emergent Abilities of Large Language Models.pdf",
+      "143 - AstaBench Rigorous Benchmarking of AI Agents with a Scientific Research Suite.pdf",
+      "143 - AstaBench Rigorous Benchmarking of AI Agents with a Scientific Research Suite.pdf",
+      "002 - More Agents Is All You Need.pdf"
+    ]
+  }
+}

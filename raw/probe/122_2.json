@@ -1,0 +1,44 @@
+{
+  "route": "/v1/context",
+  "request": {
+    "query": "These tests highlighted signiﬁcant weaknesses in spatial perception, icon understanding, history processing, and world understanding."
+  },
+  "status": 200,
+  "latency_s": 0.5459627999807708,
+  "tries": 1,
+  "response": {
+    "query": "These tests highlighted signiﬁcant weaknesses in spatial perception, icon understanding, history processing, and world understanding.",
+    "contexts": [
+      {
+        "text": "This created problems, especially for research ideas that needed deep   domain expertise. Both ideas, WM-1 and WM-2, needed advanced domain knowledge to com-   bine complex parts, such as balancing stochastic world models with differentiable tree search   planners or adding new loss terms to baselines. Models lacked the expertise to understand how   these elements should interact or to successfully modify proven architectures in creative ways.   Each subdomain had unique process needs: RL required rollouts, AI Alignment and Safety   needed recording responses, and models struggled to intuit which artifacts were important for   debugging and validation, even with detailed instructions at the Plan Generation stage.   Beyond implementation gaps, models also lacked judgment about experimental validity thresh-   olds - for instance, proceeding with hypothesis testing when baseline performance was 95%   below established benchmarks, making any comparative analysis scientifically meaningless.   3.6 Lack of Scientific Taste   Models consistently failed to recognize fundamental flaws in experimental design   and statistical methodology. These methodology gaps emerged during hypothesis   generation and experimental output evaluation phases.   We first relied on generating only a minimum viable hypothesis as a part of our pipeline.   However, we quickly realized this approach was not sufficient for research output. Relying on   a single hypothesis created excessive project risk. Even minor implementation errors would   trigger a complete idea revision rather than hypothesis adjustment.",
+        "score": 0.4490331819392545,
+        "source": "113 - Why LLMs Aren't Scientists Yet Lessons from Four Autonomous Research Attempts.pdf",
+        "page": 12
+      },
+      {
+        "text": "%)   Spatial Understanding (11 cases, 13.8%)   Distance Estimation Error (9 cases, 11.2%)   Orientation Misjudgment (2 cases, 2.5%)   Low-level Control (4 cases, 5.0%)   Multimodal Understanding (46 cases, 57.5%)   Object Detection Failure (35 cases, 43.8%)   Cross-Modal Conflict (8 cases, 10.0%)   Poor Timing (2 cases, 2.5%)   Bad Aim (2 cases, 2.5%)   Game Mechanism Misinterpretation (3 cases, 3.8%)   His IF Errors   Instruction Following (16 cases, 22.9%)   Behavioral Inconsistency (10 cases, 14.3%)   Instruction-Action Mismatch (6 cases, 8.6%)   Spatial Understanding (10 cases, 14.3%)   Distance Estimation Error (7 cases, 10.0%)   Orientation Misjudgment (3 cases, 4.3%)   Low-level Control (9 cases, 12.9%)   Multimodal Understanding (35 cases, 50.0%)   Object Detection Failure (21 cases, 30.0%)   Cross-Modal Conflict (14 cases, 20.0%)   Poor Timing (8 cases, 11.4%)   Bad Aim (1 case, 1.4%)",
+        "score": 0.43226443926797603,
+        "source": "054 - Lumine An Open Recipe for Building Generalist Agents in 3D Open Worlds.pdf",
+        "page": 23
+      },
+      {
+        "text": "But only in the sense that this goes against expectation for EM, rather than being interesting in general (as that would be the default before the paper came out, AFAICT no open paper exists with this finding).   Weaknesses   • Poorly motivated impact. It’s unclear what practical or scientific problem the weight-space framing actually solves, since the headline result basically concedes that when capacity is matched, weight space isn’t better over activation space. The remaining contributions (geometry is “structured,” directions are “identifiable” against a random-orthogonal control (which, btw, isn’t the only control one needs to do since it should also have a control fine-tuning diff on general instruct data)) are diagnostic characterizations, without much downstream impact. The paper would be much stronger if it showed a use case — e.g., persona composition, transfer, or monitoring — that is enabled by this representation and not achievable otherwise.   – side comment i wldnt add in review: this paper basically misses the point of our paper, which is connect- ing it to PSM and having a space you can optimize over or draw over for future persona training, as well as doing unsupervised search.   • Unclear writing and presentation. The prose is dense and heavily hedged, often to the point of obscuring what was actually done and found.",
+        "score": 0.43176110867887074,
+        "source": "093 - Can AI agents conduct open-ended AI research Early evidence from two case studies.pdf",
+        "page": 29
+      },
+      {
+        "text": "In a progress report, David Africa observed that the agent’s hypotheses “grew narrower and less interesting as it discarded each one.” We suspect that even if we had extended the wall-clock time by multiple weeks, the agents would have been unlikely to pivot toward a positive result, even if one could have been supported by the data.   This failure is related to a well-known weakness of LLMs: failing to question the premise of a request. It is perhaps best illustrated by the fact that LLMs still have not saturated “trick question” multiple-choice benchmarks like SimpleBench (Epoch AI, 2026), even as they saturate much more technically challenging benchmarks in domains like software engineering.   Evidence from game and puzzle benchmarks also corroborate our results. In one example, researchers at Epoch found even when frontier models like Claude Opus 4.8, GPT 5.5, and Gemini 3.1 Pro were given a scratchpad to write down notes on their lessons learned, they were unable to improve their performance on a complex board game, even after 30 trials (Ou and Burnham, 2026).   Note that our coauthors disagree about the root cause for this failure; candidates include a lack of creativity, epistemic lock-in, myopia, and functional fixedness.",
+        "score": 0.42978519316977987,
+        "source": "093 - Can AI agents conduct open-ended AI research Early evidence from two case studies.pdf",
+        "page": 16
+      },
+      {
+        "text": "While our experts judged the initial hypotheses generated by the agents as cogent and interesting, as those hypotheses were falsified, the agents struggled to pivot to new and creative approaches. Third, they could not effectively backtrack from failing approaches. They regularly made small pivots to their approach, but did not fundamentally rethink their approach or try new approaches from scratch. Fourth, they lacked context awareness. They were unable to effectively use resources given to them, such as VMs and API limits, and they could not keep track of the deadline. Finally, they suffered from instruction drift. Even when we instructed agents to carry out certain tasks, they suffered from context rot during compaction and were unable to effectively use these instructions.   5.1 Lack of judgment about the bar for high-quality research The goal established for the agent was to write a NeurIPS-quality paper on a well-defined research problem. But the agents’ planning and execution did not indicate a clear “model” of these expectations. Both expert reviews highlighted major issues of data selection: in both experiments, the agents only utilized underpowered synthetic datasets or hand-picked examples that were not very broad.13 Our analysis supports the view that the agents coalesced around a research direction well before it was warranted from the evidence.   The agents’ internal review process, despite never returning an accept, was inflated relative to our expert human reviewers: it mostly returned “Weak Reject” for papers that our experts unambiguously rejected.",
+        "score": 0.429658990833479,
+        "source": "093 - Can AI agents conduct open-ended AI research Early evidence from two case studies.pdf",
+        "page": 15
+      }
+    ]
+  }
+}

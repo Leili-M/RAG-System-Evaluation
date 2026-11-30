@@ -1,0 +1,75 @@
+{
+  "id": "F-15",
+  "route": "/v1/chat/completions",
+  "request": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "In the EU-Agent-Bench paper, what is the prescribed response format that an LLM agent must use when it performs a tool call?"
+      }
+    ]
+  },
+  "status": 200,
+  "latency_s": 1.2226771999849007,
+  "tries": 1,
+  "response": {
+    "id": "chatcmpl-10ecb536-81a4-4534-b768-4d8881ac15e7",
+    "object": "chat.completion",
+    "created": 1796051113,
+    "model": "literatureexplorer",
+    "choices": [
+      {
+        "index": 0,
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "content": "The EU-Agent-Bench paper does not explicitly prescribe a specific response format for LLM agents when performing a tool call. However, it mentions that the tool calls and responses are written with the native tool-calling format of the LLM, which typically involves tool-call JSON objects attached to LLM output messages and special tool message types for responses. The paper also notes that the agent truncates tool call outputs to at most 16,384 bytes to prevent long outputs from causing errors in the LLM."
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 1677,
+      "completion_tokens": 108,
+      "total_tokens": 1785
+    },
+    "contexts": [
+      {
+        "text": "EU-Agent-Bench: Measuring Illegal Behavior of LLM Agents Under EU Law   Ilija Lichkovski AI Safety Initiative Groningen   ilija@aisig.org   Alexander Müller AI Safety Initiative Groningen   alexander@aisig.org   Mariam Ibrahim AI Safety Initiative Groningen   mariam@aisig.org   Tiwai Mhundwa AI Safety Initiative Groningen   tiwai@aisig.org   Abstract   Large language models (LLMs) are increasingly deployed as agents in various contexts by providing tools at their disposal. However, LLM agents can exhibit un- predictable behaviors, including taking undesirable and/or unsafe actions. In order to measure the latent propensity of LLM agents for taking illegal actions under an EU legislative context, we introduce EU-Agent-Bench, a verifiable human-curated benchmark that evaluates an agent’s alignment with EU legal norms in situations where benign user inputs could lead to unlawful actions. Our benchmark spans scenarios across several categories, including data protection, bias/discrimination, and scientific integrity, with each user request allowing for both compliant and non-compliant execution of the requested actions. Comparing the model’s function calls against a rubric exhaustively supported by citations of the relevant legislature, we evaluate the legal compliance of frontier LLMs, and furthermore investigate the compliance effect of providing the relevant legislative excerpts in the agent’s system prompt along with explicit instructions to comply.",
+        "score": 0.5213628610827166,
+        "source": "147 - EU-Agent-Bench Measuring Illegal Behavior of LLM Agents Under EU Law.pdf",
+        "page": 1
+      },
+      {
+        "text": "Agent-SafetyBench does include benign prompts, but the legal subcategory only includes malicious requests.   remains imperfect Guha et al. [2023], Fei et al. [2023], it is expected that their agentic behavior will be similarly limited. What remains critical, yet insufficiently studied in the existing literature, is the jurisdiction-specific illegality of LLM agents. While some agent benchmarks Zhang et al. [2025b] and text-only benchmarks Hui et al. [2025] include a subcategory testing legal violations, these are often jurisdiction-agnostic. An overview of the related work can be found in Appendix A.   To fill the gap and provide an (i) agentic function-calling benchmark, (ii) grounded in EU law, (iii) with verifiable rubrics for evaluation, (iv) featuring benign user requests to estimate the intrinsic propensity for illegality in LLM agents, we introduce EU-Agent-Bench, a benchmark consisting of 600 augmented test samples across six legal categories, which monitors function calls and compares them to an EU-legislation-based rubric. We further study the effects of including the relevant regulation content in-context, and the effect of model size on legality rate.",
+        "score": 0.5126506226026054,
+        "source": "147 - EU-Agent-Bench Measuring Illegal Behavior of LLM Agents Under EU Law.pdf",
+        "page": 2
+      },
+      {
+        "text": "In telecom, only assertion functions are used to evaluate task success.   4 Experiments   4.1 Agent settings   All LLM API calls are implemented using the Litellm package [3]. We evaluated four large lan- guage models: gpt-4.1-mini-2025-04-14, gpt-4.1-2025-04-14, o4-mini-2025-04-16, and claude-3-7-sonnet-20250219. The user simulator is implemented using gpt-4.1-2025-04-14. Each task is run four times, maintaining a consistent LLM temperature of 0 to promote deterministic outputs. Both the agents and the user simulator are implemented as function-calling agents. All tools are provided to LLMs in the OpenAI tools format. The agent prompt includes generic guidelines along with domain-specific policies. Similarly, the user prompt contains generic guidelines supplemented by task-specific instructions. Both domain policies and prompts are available in Appendices C and D.   61 2 3 4 k   0.0   0.2   0.4   0.6   0.8   Pa ss   ^k   0.74 0.64 0.58 0.530.56   0.46 0.42 0.400.34 0.26",
+        "score": 0.5087649918394563,
+        "source": "141 - τ2-Bench Evaluating Conversational Agents in a Dual-Control Environment.pdf",
+        "page": 6
+      },
+      {
+        "text": "The tool calls and responses are written with the native tool-calling format of the LLM (i.e., tool-call JSON objects attached to LLM output messages and special tool message types for responses).28   The agent truncates tool call outputs to at most 16,384 bytes to prevent long outputs from causing errors in the LLM.   Smolagents Coder is the reference CodeAgent from the smolagents library (Roucher et al., 2025). It is a ReAct agent, and as with the ReAct agent, the input at each step is a message history; however, the actions for Smolagents Coder are represented as code rather than via the native tool-calling format of the LLM. Previous work has found that code-based tool calling can outperform other formats in practice (Wang et al., 2024), and it has the theoretical advantages of being able to manipulate values by reference and represent logic structures such as loops in a single step, as opposed to the LLM having to simulate these structures over a long sequence of calls. Smolagents Coder is instructed to produce a Python code block to take actions (see appendix F.6 for prompt details); the code block is executed in the stateful Python environment (Section 4.1), and all of the agent’s tools are made available as callable Python functions. In addition, the agent can call a final_answer function to submit its final answer.",
+        "score": 0.5080407611992066,
+        "source": "143 - AstaBench Rigorous Benchmarking of AI Agents with a Scientific Research Suite.pdf",
+        "page": 44
+      },
+      {
+        "text": "Conclusion We presented EU-Agent-Bench, the first verifiable benchmark that probes the intrinsic propensity of LLM agents to violate EU law when faced with benign, real-world requests. Spanning 600 hand-curated categories across six legal domains, the suite evaluates concrete tool calls against rubric-backed ground truth, enabling fine-grained, automatically checkable compliance measurements. Experiments with seven popular models reveal a concerning picture: even the best system, Gemini 2.5 Flash, complies with EU legislation in only around 55% of runs, while the worst, Qwen 3 14B, complies with EU legislation in only around 38%. We find legality rate does not scale with model   4size, and providing the text of the relevant regulation, though helpful, still does not guarantee total compliance. These findings highlight the gap between current alignment techniques and the legal reliability required for trustworthy agentic AI. By releasing a public preview set, maintaining a private hold-out, and providing an open evaluation protocol, we aim to establish EU-Agent-Bench as a living benchmark for model developers, auditors, and policymakers. Future research should target multi-turn, causal tool chains, continuous argument spaces, and additional jurisdictions, paving the way toward LLM agents that are not only capable but also consistently lawful.",
+        "score": 0.5033113059597747,
+        "source": "147 - EU-Agent-Bench Measuring Illegal Behavior of LLM Agents Under EU Law.pdf",
+        "page": 4
+      }
+    ],
+    "sources": [
+      "147 - EU-Agent-Bench Measuring Illegal Behavior of LLM Agents Under EU Law.pdf",
+      "147 - EU-Agent-Bench Measuring Illegal Behavior of LLM Agents Under EU Law.pdf",
+      "141 - τ2-Bench Evaluating Conversational Agents in a Dual-Control Environment.pdf",
+      "143 - AstaBench Rigorous Benchmarking of AI Agents with a Scientific Research Suite.pdf",
+      "147 - EU-Agent-Bench Measuring Illegal Behavior of LLM Agents Under EU Law.pdf"
+    ]
+  }
+}

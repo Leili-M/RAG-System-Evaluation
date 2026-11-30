@@ -1,0 +1,75 @@
+{
+  "id": "F-10",
+  "route": "/v1/chat/completions",
+  "request": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "In the Automated Design of Agentic Systems paper, how are the grids represented for the ARC challenge experiments?"
+      }
+    ]
+  },
+  "status": 200,
+  "latency_s": 1.198684700008016,
+  "tries": 1,
+  "response": {
+    "id": "chatcmpl-6940e831-9934-47a6-bc3f-382d048f088a",
+    "object": "chat.completion",
+    "created": 1796051103,
+    "model": "literatureexplorer",
+    "choices": [
+      {
+        "index": 0,
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "content": "The context does not provide specific details on how the grids are represented for the ARC challenge experiments. It only mentions that the ARC challenge involves showing multiple examples of visual input-output grid patterns and that the AI system learns the transformation rule of these grid patterns from examples. The representation of the grids is not detailed in the provided context."
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 1670,
+      "completion_tokens": 67,
+      "total_tokens": 1737
+    },
+    "contexts": [
+      {
+        "text": "This challenge aims to evaluate the general intelligence of AI systems through their ability to acquire new skills. Questions in ARC include (1) showing multiple examples of vi- sual input-output grid patterns, (2) the AI system learning the transformation rule of grid patterns from examples, and (3) predicting the output grid pattern given a test input grid pattern. Since each question in ARC has a unique transformation rule, it requires the AI system to learn efficiently with few-shot examples, leveraging capabilities in number counting, geometry, and topology.   5Published as a conference paper at ICLR 2025   Setup. Following common practice (Greenblatt, 2024), we require the agent to write code for the transformation rule instead of answering directly. We provide tool functions in the framework (de- scribed in Section 3) that evaluate the generated transformation code. Given the significant challenge that ARC poses to current AI systems, we sample our data from questions with grid dimensions ≤ 5 × 5 in the “Public Training Set (Easy)”. We sample a validation set and a test set with 20 and 60 questions, respectively, for searching and testing. We calculate the validation and test accuracy of an agent by assessing it over the validation and test sets five times to reduce the variance from the stochastic sampling of FMs. We evaluate all discovered agents on the held-out test set and report the test accuracy in Figure 3.",
+        "score": 0.5304704675270061,
+        "source": "046 - Automated Design of Agentic Systems.pdf",
+        "page": 5
+      },
+      {
+        "text": "It is also important to design novel evaluation functions in ADAS to address these tasks. Finally, in this work, we targeted only one domain during the search. It would be interesting to explore whether ADAS algorithms can design even better generalist agents when specifically searching for agents capable of performing well across multiple domains.   • Understanding the emergence of complexity from human organizations. Beyond potentially saving researchers’ efforts and improving upon the manual design of agentic systems, the research in ADAS is also scientifically intriguing as it sheds light on the origins of complexity emerging from human organization and society. The agentic system is a machine learning system that oper- ates primarily over natural language—a representation that is interpretable to humans and used by humans in constructing our organization and society. Thus, there is a close connection between agentic systems and human organizations, as shown in works incorporating the organizational structure for human companies in agents (Hong et al., 2023) or simulating a human town with agents (Park et al., 2023). Therefore, the study in ADAS may enable us to observe how to create a simple set of conditions and have an algorithm to bootstrap itself from simplicity to produce complexity in a system akin to human society.   Conclusion. In this paper, we propose a new research problem, Automated Design of Agentic Systems (ADAS), which aims to automatically invent novel building blocks and design powerful agentic systems.",
+        "score": 0.4979361602834588,
+        "source": "046 - Automated Design of Agentic Systems.pdf",
+        "page": 11
+      },
+      {
+        "text": "In this paper, we describe a newly forming research area Automated Design of Agentic Systems (ADAS). Similar to research areas in AI-GAs (Clune, 2019) and AutoML (Hutter et al., 2019), such as Neural Architecture Search (Elsken et al., 2019), we formulate ADAS as an optimization process and identify three key components of ADAS algorithms (Figure 2).   Formulation   Automated Design of Agentic Systems (ADAS) involves using a search algorithm to dis- cover agentic systems across a search space that optimize an evaluation function.   3Published as a conference paper at ICLR 2025   • Search Space: The search space defines which agentic systems can be represented and thus discovered in ADAS. For example, works like PromptBreeder (Fernando et al., 2024) mutate only the text prompts of an agent, but their other components, such as workflow, remain the same. Thus, in these search spaces, agents that have a different workflow than the predefined one can not be represented. Existing works also explore search spaces such as graph structures (Zhuge et al., 2024) and feed-forward networks (Liu et al., 2023).   • Search Algorithm: The search algorithm defines how ADAS algorithms explore the search space.",
+        "score": 0.4940793988358877,
+        "source": "046 - Automated Design of Agentic Systems.pdf",
+        "page": 3
+      },
+      {
+        "text": "71.9± 0.8   5 RELATED WORK   Agentic Systems. Researchers develop various building blocks and design patterns for different applications. Important building blocks for agentic systems include: prompting techniques (Chen et al., 2023a; Schulhoff et al., 2024), chain-of-thought-based planning and reasoning methods (Wei et al., 2022; Yao et al., 2023; Hu & Clune, 2024), reflection (Madaan et al., 2024; Shinn et al., 2023), developing new skills for embodied agents in code (Wang et al., 2023a; Vemprala et al., 2023), external memory and RAG (Zhang et al., 2024c; Lewis et al., 2020), tool use (Qu et al., 2024; Schick et al., 2023; Nakano et al., 2021), assigning FM modules in the agentic system with different roles and enabling them to collaborate (Hong et al., 2023; Wu et al., 2023; Qian et al., 2023; Xu et al., 2023; Qian et al., 2024), and enabling the agent to instruct itself for the next action (Richards, 2023), etc.",
+        "score": 0.4819759628176865,
+        "source": "046 - Automated Design of Agentic Systems.pdf",
+        "page": 8
+      },
+      {
+        "text": "Except for this watermark, it is identical to the accepted version;   the final published version of the proceedings is available on IEEE Xplore.   34470         https://github.com/ridlog/raascommunication and coordination among agents[22]. How- ever, the true potential of these systems hinges critically on the underlying agentic architecture [40, 41]—the specific configuration of agents, their roles, interaction patterns, and decision-making protocols [29].   As the demand for more capable and adaptive agentic systems grows, manually designing optimal architectures for each new task becomes increasingly impractical. This challenge has spurred significant interest in automating the architecture design process. A paradigm-shifting contribu- tion in this area is the Agentic Supernet [39], which re- frames the goal from finding a single, one-size-fits-all ar- chitecture to optimizing a probabilistic space of many po- tential architectures. This approach enables the dynamic generation of query-specific workflows, offering a powerful solution to the rigidity of static designs. However, despite this architectural innovation, current optimization methods inherit a fundamental flaw from prior work: they learn from the absolute performance of a sampled architecture on a given query, creating an entanglement that undermines the entire search process.   This evaluation strategy creates a critical problem: the final performance score conflates an architecture’s intrin- sic quality with the extrinsic difficulty of the query.",
+        "score": 0.48180864795326867,
+        "source": "040 - RAAS LLM Agentic System Architecture Search with GRPO.pdf",
+        "page": 1
+      }
+    ],
+    "sources": [
+      "046 - Automated Design of Agentic Systems.pdf",
+      "046 - Automated Design of Agentic Systems.pdf",
+      "046 - Automated Design of Agentic Systems.pdf",
+      "046 - Automated Design of Agentic Systems.pdf",
+      "040 - RAAS LLM Agentic System Architecture Search with GRPO.pdf"
+    ]
+  }
+}

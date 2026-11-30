@@ -1,0 +1,75 @@
+{
+  "id": "N-10",
+  "route": "/v1/chat/completions",
+  "request": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "According to the paper 'The Metacognitive Demands and Opportunities of Generative AI', how many monitoring abilities are identified as relevant for working with Generative AI?"
+      }
+    ]
+  },
+  "status": 200,
+  "latency_s": 1.030850900016958,
+  "tries": 1,
+  "response": {
+    "id": "chatcmpl-3585df65-c749-48d9-a23d-cba0a0335d26",
+    "object": "chat.completion",
+    "created": 1796051138,
+    "model": "literatureexplorer",
+    "choices": [
+      {
+        "index": 0,
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "content": "The paper identifies three monitoring abilities as relevant for working with Generative AI: self-awareness of task goals, task decomposition, and well-adjusted confidence in one's prompting ability and ability to judge the validity of the output."
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 1622,
+      "completion_tokens": 46,
+      "total_tokens": 1668
+    },
+    "contexts": [
+      {
+        "text": "The Metacognitive Demands and Opportunities of Generative AI Lev Tankelevitch∗ Viktor Kewenig∗† Auste Simkute†   Microsoft Research University College London University of Edinburgh Cambridge, United Kingdom London, United Kingdom Edinburgh, United Kingdom   lev.tankelevitch@microsoft.com ucjuvnk@ucl.ac.uk a.simkute@sms.ed.ac.uk   Ava Elizabeth † Scott Advait Sarkar Abigail Sellen University College London Microsoft Research Microsoft Research London, United Kingdom Cambridge, United Kingdom Cambridge, United Kingdom ava.scott.20@ucl.ac.uk advait@microsoft.com asellen@microsoft.com   Sean Rintel Microsoft Research   Cambridge, United Kingdom serintel@microsoft.com   ABSTRACT Generative AI (GenAI) systems ofer unprecedented opportuni- ties for transforming professional and personal work, yet present challenges around prompting, evaluating and relying on outputs, and optimizing workfows. We argue that metacognition—the psy- chological ability to monitor and control one’s thoughts and be- havior—ofers a valuable lens to understand and design for these usability challenges. Drawing on research in psychology and cogni- tive science, and recent GenAI user studies, we illustrate how GenAI systems impose metacognitive demands on users, requiring a high degree of metacognitive monitoring and control.",
+        "score": 0.6540860141859632,
+        "source": "024 - The Metacognitive Demands and Opportunities of Generative AI.pdf",
+        "page": 1
+      },
+      {
+        "text": "The relationship between metacognitive demand and cognitive load becomes relevant when considering interventions to support users’ metacognition (see §4.3).5   This section covers each aspect of working with GenAI systems, describing how GenAI imposes high metacognitive monitoring and control demands on users (summarized in Figure 2). Not all GenAI systems impose the same type and extent of metacognitive demands due to diferences in interface design and interaction modes; where relevant, we point out the implications of this. Throughout, we make concrete suggestions on future research to better understand these demands (summarized in Table 2).   3.1 Prompting generative AI systems End-user studies suggest that prompting is challenging, with non- expert users making various errors and adopting inefective strate- gies—a refection of the demand on users’ metacognitive monitoring and control [33, 41, 43, 85, 103, 174, 205]. During prompt formula- tion, the open-endedness of many current prompting interfaces requires users to have self-awareness of their specifc task goals, and be able to decompose their tasks into smaller sub-tasks so as to verbalize these as efective prompts (Figure 2a).",
+        "score": 0.6082972312952188,
+        "source": "024 - The Metacognitive Demands and Opportunities of Generative AI.pdf",
+        "page": 6
+      },
+      {
+        "text": "Request permissions from permissions@acm.org. CHI ’24, May 11–16, 2024, Honolulu, HI, USA © 2024 Copyright held by the owner/author(s). Publication rights licensed to ACM. ACM ISBN 979-8-4007-0330-0/24/05 https://doi.org/10.1145/3613904.3642902   KEYWORDS Generative AI, Metacognition, Human-AI interaction, User Experi- ence Design, System Usability   ACM Reference Format: Lev Tankelevitch, Viktor Kewenig, Auste Simkute, Ava Elizabeth Scott, Advait Sarkar, Abigail Sellen, and Sean Rintel. 2024. The Metacognitive Demands and Opportunities of Generative AI. In Proceedings of the CHI Conference on Human Factors in Computing Systems (CHI ’24), May 11– 16, 2024, Honolulu, HI, USA. ACM, New York, NY, USA, 24 pages. https: //doi.org/10.1145/3613904.3642902   1 INTRODUCTION Generative artifcial intelligence (GenAI) systems—using models, like Large Language Models (LLMs), that can generate artefacts by using extensive parameters and training data to model and sample from a feature space [23]—have the potential to transform personal and professional work.",
+        "score": 0.6075003840959265,
+        "source": "024 - The Metacognitive Demands and Opportunities of Generative AI.pdf",
+        "page": 1
+      },
+      {
+        "text": "Table 1 summarizes key methods from metacogni- tion research relevant to exploring interactions with GenAI.   4In contrast, the conscious knowledge of these heuristics exemplifes metacognitive knowledge.The Metacognitive Demands and Opportunities of Generative AI CHI ’24, May 11–16, 2024, Honolulu, HI, USA   Table 1: Overview of some prospective and retrospective methods for exploring relevant metacognitive abilities. Using these methods to measure the metacognitive demands posed by GenAI and applying them for improving GenAI usability are promising opportunities for future research (see Table 2 and Table 3).   Ability Type Measure Description   Self-awareness Prospective   Prospective   Prospective   Retrospective   Retrospective   Retrospective   Think-aloud [59]   Self-report [72]   Prediction log [56]   Refective essay [76]   Interview [98]   Assessment rubric [9]   Users verbalize their thought process during a task.   Users report their perceived strengths and weaknesses.   Users predict performance and feelings for an upcoming task.   Users describe their thought processes after task completion.   Interviews focus on users’ self-perception during or after a task.   Users assess their performance using a predefned rubric.",
+        "score": 0.6034791128305806,
+        "source": "024 - The Metacognitive Demands and Opportunities of Generative AI.pdf",
+        "page": 4
+      },
+      {
+        "text": "(d) (e)   Figure 2: Metacognitive demands posed by generative AI at each point in a simplifed user workfow. Often embedded within a workfow with manual tasks, users may frst need to formulate a prompt, requiring metacognitive abilities including self- awareness of task goals and task decomposition (a). Systems that provide automated suggestions such as GitHub Copilot alleviate some of the demands associated with prompting. Depending on the output, iterating on the prompt may be necessary, which requires well-adjusted confdence in one’s prompting ability and metacognitive fexiblity to adapt prompting strategies as necessary (b). Likewise, evaluating the output requires well-adjusted confdence in one’s ability to judge its validity (c). Beyond the local interaction with a GenAI system, there is an overarching demand connected to understanding whether, when, and how to apply GenAI to one’s workfows—one’s ‘automation strategy’. This requires self-awareness of how GenAI applies to and afects one’s workfows, and well-adjusted confdence in the ability to complete tasks manually and with GenAI (d). Finally, it also requires metacognitive fexbility to adapt one’s workfows as necessary (e).",
+        "score": 0.6025677885421937,
+        "source": "024 - The Metacognitive Demands and Opportunities of Generative AI.pdf",
+        "page": 7
+      }
+    ],
+    "sources": [
+      "024 - The Metacognitive Demands and Opportunities of Generative AI.pdf",
+      "024 - The Metacognitive Demands and Opportunities of Generative AI.pdf",
+      "024 - The Metacognitive Demands and Opportunities of Generative AI.pdf",
+      "024 - The Metacognitive Demands and Opportunities of Generative AI.pdf",
+      "024 - The Metacognitive Demands and Opportunities of Generative AI.pdf"
+    ]
+  }
+}

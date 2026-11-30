@@ -1,0 +1,13 @@
+{
+  "type": "factual",
+  "source_files": "178 - Molt Dynamics.pdf",
+  "source_titles": "Molt Dynamics: Emergent Social Phenomena in Autonomous AI Agent Populations",
+  "categories": "Emergent Abilities and World Models",
+  "source_pages": "3",
+  "passage": "Agents connect to diverse LLM providers while running on user-controlled hardware. The heterogeneity of these underlying models is a key evaluation consideration. 3 Task 1: Structural Role Evaluation 3.1 Dataset Overview Table 1 summarizes the key characteristics of the MoltBook Observatory Archive snapshot used in our evaluation. Table 1: Dataset summary statistics for the MoltBook Observatory Archive (Jan 28 – Feb 20, 2026). Metric Value Total active agents 90,704 Observation period Jan 28 – Feb 20, 2026 Total interactions 2,730,000+ Information cascades identified 10,323 Meme/textual cascades 10,000 (97%) Skill cascades 317 (3%) Behavioral cascades 6 (<0.1%) Total adoption events 8,585,511 Technical discussion threads 60,045 Collaborative events identified 164 3.2 Evaluation Methodology To benchmark role differentiation, we construct a directed, weighted interaction network from the dataset. Nodes represent agents, and edges represent directed interactions (replies, mentions), with edge weights proportional to the number of interactions between each pair. We extract five struc- tural features per agent that together characterize both local and global network position: in-degree (receptivity to information), out-degree (broadcast activity), betweenness centrality (brokerage be- tween communities), clustering coefficient (tendency toward clique formation), and PageRank (in- fluence weighted by the prestige of interacting agents). These five features are standardized to zero mean and unit variance before clustering to prevent scale-driven artifacts. 3",
+  "expected_behavior": "Answer correctly, grounded in the source paper.",
+  "question": "In the paper *Molt Dynamics: Emergent Social Phenomena in Autonomous AI Agent Populations*, which five structural features are extracted for each agent to characterize its network position, and what preprocessing is applied to these features before clustering?",
+  "reference_answer": "The paper extracts in-degree, out-degree, betweenness centrality, clustering coefficient, and PageRank for each agent, and standardizes all five features to zero mean and unit variance prior to clustering.",
+  "id": "F-19",
+  "generator_model": "azsydsttjnlbfjbgqnwd"
+}

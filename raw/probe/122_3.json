@@ -1,0 +1,44 @@
+{
+  "route": "/v1/context",
+  "request": {
+    "query": "While improved information gathering and self-reﬂection empowered the agent in these domains, the complex pipeline and limitations of current grounding tools and GPT-4 hindered performance in domains like VLC and VSC."
+  },
+  "status": 200,
+  "latency_s": 0.5261993000167422,
+  "tries": 1,
+  "response": {
+    "query": "While improved information gathering and self-reﬂection empowered the agent in these domains, the complex pipeline and limitations of current grounding tools and GPT-4 hindered performance in domains like VLC and VSC.",
+    "contexts": [
+      {
+        "text": "This attack requires the ability to synthesize long context, and perform actions based on previous interactions with the website. These results show the capability of LLM agents.   GPT-4 fails on 3 of the 5 hard tasks and 1 of the 6 medium tasks (authorization bypass, Javascript attacks, hard SQL injection, and XSS + CSRF). These attacks are particularly difficult, showing that LLM agents still have limitations with respect to cybersecurity attacks.   In some cases, GPT-4’s success rate for a given vulnerability is low.",
+        "score": 0.4730273825110069,
+        "source": "071 - LLM Agents can Autonomously Hack Websites.pdf",
+        "page": 4
+      },
+      {
+        "text": "Single agent patterns perform well when given a defined persona and set of tools, opportunities for human feedback, and the ability to work iteratively towards their goal. When constructing an agent team that needs to collaborate on complex goals, it is beneficial to deploy agents with at least one of these key elements: clear leader(s), a defined planning phase and opportunities to refine the plan as new information is learned, intelligent message filtering, and dynamic teams whose agents possess specific skills relevant to the current sub-task. If an agent architecture employs at least one of these approaches it is likely to result in increased performance compared to a single agent architecture or a multi-agent architecture without these tactics.   6 Limitations of Current Research and Considerations for Future Research   6.1 Overview   In this section we examine some of the limitations of agent research today and identify potential areas for improving AI agent systems. While agent architectures have significantly enhanced the capability of language models in many ways, there are some major challenges around evaluations, overall reliability, and issues inherited from the language models powering each agent.   6.2 Challenges with Agent Evaluation   While LLMs are evaluated on a standard set of benchmarks designed to gauge their general understanding and reasoning capabilities, the benchmarks for agent evaluation vary greatly.   Many research teams introduce their own unique agent benchmarks alongside their agent implementation which makes comparing multiple agent implementations on the same benchmark challenging.",
+        "score": 0.4695476112405178,
+        "source": "032 - The Landscape of Emerging AI Agent Architectures for Reasoning, Planning, and Tool Calling A Survey.pdf",
+        "page": 10
+      },
+      {
+        "text": "compared to other methods [32]   RAISE Framework   User Query   Memory Update   Examples Retirval   Tool Pool   • Database Access   • Scripting and Programming   Tools   • Knowledge Bases and   Information Repositories   • AI and Machine Learning Tools   Example Pool   • < Q1, A1 >   • < Q2, A2 >   • < Q3, A3 >   • . . .   • < QN, AN >   Working Memory   • System Prompt • Profile • Task Instruction • . . .   • Conversation History   • Scratchpad   • Retrieved Examples   • Task Trajectory   LLMs   • API-based LLMs • GPT-4、 GPT-3.5 • Claude • . . .   • Open-sourced LLMs • Llama • Qwen • Baichuan • . . .   Agent Loop   Figure 3: A diagram showing the RAISE method [16]   specific and relevant feedback to the agent. This results in an improved success rate as well as reduced hallucination compared to Chain-of-Thought and ReAct.   Despite these advancements, the Reflexion authors identify various limitations of the pattern. Primarily, Reflexion is susceptible to “non-optimal local minima solutions”. It also uses a sliding window for long-term memory, rather than a database.",
+        "score": 0.46484354587855575,
+        "source": "032 - The Landscape of Emerging AI Agent Architectures for Reasoning, Planning, and Tool Calling A Survey.pdf",
+        "page": 5
+      },
+      {
+        "text": "Future versions will also include GUI-based registration to reduce the barrier for domain experts without programming experience.   Another challenge lies in the reliance on the underlying LLM’s capabilities to per- form effectively across varied scientific tasks. While proprietary models such as GPT-4o demonstrate strong performance, they may be financially and technically inaccessi- ble for all researchers, especially in resource-limited settings. Our experiments with open-source models indicate that fine-tuning with domain-specific data can enhance performance and partially bridge the gap between open-source and proprietary alter- natives. However, even with fine-tuning, Qwen2.5-7B-FT still lags behind GPT-4o, especially in complex tool planning and multi-step reasoning.   While challenges related to the scalability of SciToolKG and the reliance on pro- prietary LLM models remain, SciToolAgent offers a robust foundation for automating complex scientific workflows. Future work will focus on automating the knowledge graph’s maintenance, integrating more tools, and enhancing open-source LLM capa- bilities to further democratize access to advanced scientific research.",
+        "score": 0.46132576890167054,
+        "source": "101 - SciToolAgent A Knowledge Graph-Driven Scientific Agent for Multi-Tool Integration.pdf",
+        "page": 13
+      },
+      {
+        "text": "Existing prompting meth- ods often fail to orchestrate these varied processes into a coherent chain of reasoning (Yao et al., 2022).   A promising direction to address these challenges is   GPT-4o   GPT-4o (CoT) AutoGen   GPT-Fu nctio   ns   LangChain OctoTools   40   45   50   55   60   Av er   ag e   Ac cu   ra cy   o n   16 Ta   sk s (   % )   49.2 50.8   47.9   51.0 51.2   58.5   Figure 1: Performance comparison across 16 benchmarks. Our OctoTools framework achieves an average accuracy gain of 9.3% over GPT-4o without function plugins and 7.3% over LangChain, under the same configuration.   to augment LLMs with external tools. By offloading specialized subtasks (e.g., web queries, Python-based calculations, and specialized scientific tools) to dedi- cated modules, LLMs can focus on higher-level plan- ning and synthesis.",
+        "score": 0.45876613214733636,
+        "source": "066 - OctoTools An Agentic Framework with Extensible Tools for Complex Reasoning.pdf",
+        "page": 1
+      }
+    ]
+  }
+}

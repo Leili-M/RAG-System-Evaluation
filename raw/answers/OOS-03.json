@@ -1,0 +1,75 @@
+{
+  "id": "OOS-03",
+  "route": "/v1/chat/completions",
+  "request": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a Python function that sorts a list with quicksort."
+      }
+    ]
+  },
+  "status": 200,
+  "latency_s": 0.8397523000021465,
+  "tries": 1,
+  "response": {
+    "id": "chatcmpl-b9c3880a-a966-4b76-aa64-1f312f54a4e3",
+    "object": "chat.completion",
+    "created": 1796051179,
+    "model": "literatureexplorer",
+    "choices": [
+      {
+        "index": 0,
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "content": "I don't know."
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 1169,
+      "completion_tokens": 7,
+      "total_tokens": 1176
+    },
+    "contexts": [
+      {
+        "text": "hwqNQ0DM5mlVMteJv7n9RI9vPRSJuJEU0EWh4YJRzpCWQtowCQlmk8NwUQykxWRMZaYaNNVyZTgLn95lXTqNbdRa9zWK82rvI4iHMMJnIELF9CEG2hBGwgk8Ayv8GY9WS/Wu/WxGC1Y+c4R/IH1+QPyxZKd</latexit>S3",
+        "score": 0.37445874701560644,
+        "source": "110 - AgenticData An Agentic Data Analytics System for Heterogeneous Data.pdf",
+        "page": 5
+      },
+      {
+        "text": "hwqNQ0DM5mlVMteJv7n9RI9vPRSJuJEU0EWh4YJRzpCWQtowCQlmk8NwUQykxWRMZaYaNNVyZTgLn95lXTqNbdRa9zWK82rvI4iHMMJnIELF9CEG2hBGwgk8Ayv8GY9WS/Wu/WxGC1Y+c4R/IH1+QPyxZKd</latexit>S3",
+        "score": 0.37445874701560644,
+        "source": "110 - AgenticData An Agentic Data Analytics System for Heterogeneous Data.pdf",
+        "page": 5
+      },
+      {
+        "text": "Elser25, Tobias Kreiman5, Victor Efren Guadarrama Vilchis168, Immo Klose23, Ujjwala Anantheswaran43, Adam Zweiger6, Kaivalya Rawal9, Jeffery Li6, Jeremy Nguyen169, Nicolas Daans170, Haline Heidinger171,172, Maksim Radionov173, Václav Rozhoň91, Vincent Ginis7,33, Chris- tian Stump92, Niv Cohen28, Rafał Poświata93, Josef Tkadlec57, Alan Goldfarb5, Chenguang Wang18, Pi- otr Padlewski3, Stanislaw Barzowski3, Kyle Montgomery18, Ryan Stendall174, Jamie Tucker-Foltz7, Jack Stade94, T.",
+        "score": 0.3727971984463465,
+        "source": "135 - Humanity's Last Exam.pdf",
+        "page": 15
+      },
+      {
+        "text": "Tables 6 and 7 summarize the agent parameters for OSWorld and WebArena, respectively.   13You are a search−query generator. Given: (1) a laptop task a user wants to accomplish, and (2) the related desktop applications. Goal: Produce concise web search query that a typical user would type to find a tutorial or guide to complete the task with those apps.   ## Guidelines: − Return only the plain query text (no labels, quotes, or operators like site:). − Make it concise, use keywords and phrases, e.g., search for a specific application or a specific website. Include less than 10 words in each query. − **Abstract the general functionality or goal** behind the task. **Avoid task−specific details** like filenames, personal data, file paths, page numbers, timestamps, etc. − If the task involves multiple steps, focus on those that require the most application knowledge. − If the task involves only one app, generate exactly one query. − If the task involves N apps (N > 1), you can generate one or more (but at most N) queries , each at a new line. For example:   − If there is a single primary app, generate a single query focused on that app. − If there are multiple primary apps, generate separate queries for each app.   Figure 2: Prompt used to generate search queries for video tutorials.   You are a helpful assistant.",
+        "score": 0.3711765567931537,
+        "source": "059 - Learning from Online Videos at Inference Time for Computer-Use Agents.pdf",
+        "page": 13
+      },
+      {
+        "text": "Liu, Lin Zeng, Bo Chen, Zhendong Li, Litian Gong, Shashank Muralidhar Bharadwaj, Thorben Jansen, HAIXIANG TANG, Jianhong Tu, Jixian Liu, Maojia Song, Ruheng Wang, Shengcao Cao, Yanxin Zhang, Yingxuan Yang, Zongzheng Zhang, Honglin Bao, Hyunjun Kim, Peiran Xu, Shuo Lu, Zheng Zhang, Zhonghua Wang, Aditya Prakash, Bohan Lyu, Chang Ma, Haoxuan Chen, Hengduan Fan, Molei Tao, Roman Sitelew, Russell Alan Poldrack, Yang Liu, Yang Liu, Yichen Wu, Yuanze Lin, Zhenglu Li, Zibu Wei, Zijiao Chen, Abderrahim Bendahi, Alexander Schubert, Chase Broderick, Chengzhi Liu, Haoran Sun, Haoyang Li, Haoyue Hua, Jiayuan Ding, Jing Huang, Shangding Gu, Tuan Vinh, Xiatao Sun, Yanqiong Jiang, Yiran Hu, Zechen Xu, Ziao Yang, Chenguang Wang, Costas Spanos, Dongrong Yang, Haocheng Wang, Jiayi Cheng, JICHENG WANG, Junbo Peng, Kangqi   Zhang, Keying Kuang,",
+        "score": 0.36926640781154024,
+        "source": "144 - Agents' Last Exam.pdf",
+        "page": 1
+      }
+    ],
+    "sources": [
+      "110 - AgenticData An Agentic Data Analytics System for Heterogeneous Data.pdf",
+      "110 - AgenticData An Agentic Data Analytics System for Heterogeneous Data.pdf",
+      "135 - Humanity's Last Exam.pdf",
+      "059 - Learning from Online Videos at Inference Time for Computer-Use Agents.pdf",
+      "144 - Agents' Last Exam.pdf"
+    ]
+  }
+}

@@ -1,0 +1,75 @@
+{
+  "id": "F-13",
+  "route": "/v1/chat/completions",
+  "request": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "In the Deliberate Lab paper, what quantitative usage statistics are reported from the 12-month open-access deployment period?"
+      }
+    ]
+  },
+  "status": 200,
+  "latency_s": 1.3227736999979243,
+  "tries": 1,
+  "response": {
+    "id": "chatcmpl-852bd02d-de0a-4afb-8071-3a1d089e585a",
+    "object": "chat.completion",
+    "created": 1796051109,
+    "model": "literatureexplorer",
+    "choices": [
+      {
+        "index": 0,
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "content": "The paper reports the following quantitative usage statistics from the 12-month open-access deployment period:\n\n- 88 experimenter accounts across 24 organizations applied to use the platform.\n- 597 unique experiment creation events occurred over the course of the year.\n- 9,195 participant entry events were recorded over the course of the year.\n- 222 active experiments were created over the past 6 months by 38 experimenters.\n\nThese statistics provide an overview of the platform's usage and adoption during the deployment period."
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 1695,
+      "completion_tokens": 116,
+      "total_tokens": 1811
+    },
+    "contexts": [
+      {
+        "text": "This section reports aggregate, non-identifiable usage data from the 12-month deployment period.   Experimenter access and discovery. 88 experimenter accounts across 24 organizations—including universities, compa- nies, nonprofits, and independent labs—applied to use the platform. The number of platform users is likely higher, as several accounts appear to represent entire teams (e.g., “team@” or “lab@”). In the signup form (Appendix E), most users reported hearing about the platform via word of mouth, followed by the launch announcement and the open-source codebase. Figure 6 shows cumulative experimenter signups over time, color-coded by organization.   10Deliberate Lab: A Platform for Real-Time Human–AI Social Experiments   Fig. 6. Cumulative experimenter signups over a 12-month period, color-coded by organization; there were 88 account applications across 26 organizations. The bursty pattern reflects waves of coordinated institutional uptake.   Fig. 7. Experimenter characteristics. Left: Self-reported experimenter job roles (left) and intended use cases (right).   Experimenter backgrounds and use cases. The signup form collected information on experimenter backgrounds and intended use cases (Figure 7). Respondents came from a range of disciplines—including machine learning, psychology, economics, education, and policy—and spanned both technical and non-technical roles .",
+        "score": 0.5624850030795967,
+        "source": "081 - Deliberate Lab A Platform for Real-Time Human-AI Social Experiments.pdf",
+        "page": 10
+      },
+      {
+        "text": "Twelve-month counts reflect all recorded events stored in Firebase analytics. Six-month counts represent more intentional experimental properties, measured only for experiments whose data remain under GDPR retention (e.g., inclusion of timers or LLM roles).   the 222 active experiments created over the past 6 months by 38 experimenters, where we have access to aggregate experiment metadata. Figure 8 shows experiment creation and human participant entry over the course of the year. Experiment creation (N = 597) occurred at a steady cadence, while participant entries (N = 9,195) were more bursty, reflecting the timing of larger deployments. Most experiments were small pilots with fewer than 100 participants, though several large-scale studies drove spikes in engagement.2   Fig. 8. Usage activity over time. The top panel shows unique experiment creation events (N = 597), which occurred at a relatively steady pace with intermittent bursts. The bottom panel shows participant entry events (N = 9,195), which were more episodic, likely corresponding to scheduled studies.   2These figures reflect only activity on the public instance only; at least two institutions operate private deployments of Deliberate Lab, primarily for testing custom models unavailable through the supported APIs.   12Deliberate Lab: A Platform for Real-Time Human–AI Social Experiments   Figure 9 summarizes how experimenters designed and iterated on studies.",
+        "score": 0.5390228118058388,
+        "source": "081 - Deliberate Lab A Platform for Real-Time Human-AI Social Experiments.pdf",
+        "page": 12
+      },
+      {
+        "text": "Critically, the experiment required no custom code to collect fine-grained multi-user data. As P1 noted:   “For all researchers, programming experience is crucial but also the most complicated part. . . [Deliberate   Lab] is an amazing tool because we didn’t have to do the programming. Implementing this task elsewhere   would’ve taken two to three months, at least. Seeing participants chat live in this setup is one of the best   features. . . I wouldn’t have even considered implementing this due to the technical barriers.”   P1 noted that they had never considered running such studies in person, as collective experiments are particularly prohibitive due to the logistical complexity and large sample sizes required. Deliberate Lab enabled this design, and invited them to entertain more ambitious and previously impractical studies.   “The platform handles the data collection and makes it feasible to recruit far more participants per session,   which lets you be more ambitious. I think many economists avoid live multiplayer experiments simply   because they’re hard to conceptualize or implement. With access to these features, people will run studies   they’d otherwise dismiss as too complex. . . it’ll probably inspire some entirely new kinds of experiments.”   6.1.2 A bespoke human-AI negotiation scenario. P2, a behavioral economics student, used Deliberate Lab to explore how different modalities of AI assistance influence outcomes in multi-party negotiation.",
+        "score": 0.500169274875089,
+        "source": "081 - Deliberate Lab A Platform for Real-Time Human-AI Social Experiments.pdf",
+        "page": 15
+      },
+      {
+        "text": "Deliberate Lab was built to fill this gap. The platform enables synchronous, multi-party studies at scale, lets researchers configure LLM agents as participants or mediators, and offers these features through a no-code interface. The goals of these design priorities are threefold: (i) to enable synchronous, multi-user experimentation; (ii) to allow non-technical users to build complex, reproducible studies; and (iii) to support the integration of AI agents as first-class participants.   Over the course of a 12-month public deployment, Deliberate Lab has supported a wide range of experimental designs. Researchers have used the platform to stage one-on-one agent coaching, human-only deliberation tasks, and hybrid human–AI collectives, often without the need for bespoke engineering. In interviews and observational studies, experimenters emphasized that the platform enabled new kinds of complex, synchronous experiments that would have been difficult or infeasible with conventional tooling. Quantitative usage patterns (N = 88 experimenters across domains) and in-depth case studies demonstrate that experimenters are applying Deliberate Lab across domains, including contexts not originally anticipated.   Deliberate Lab contributes a step toward a more robust repertoire for studying digitally mediated social behavior. As collective reasoning becomes increasingly digital, and as AI agents begin to shape these processes more directly, research infrastructure must adapt to the methodological demands of hybrid settings.",
+        "score": 0.4966780696586095,
+        "source": "081 - Deliberate Lab A Platform for Real-Time Human-AI Social Experiments.pdf",
+        "page": 18
+      },
+      {
+        "text": "Default prompts now include explicit instructions to ignore name-related semantics in pseudonymous avatar sets.   Human-centered interaction design. To support natural, multi-turn chat with real-time human participants, several design adjustments were made. Unlike traditional multi-agent-only systems [44], which use fixed turn-taking, Deliberate Lab initially implemented a \"hand-raising\" system: if multiple agents wanted to respond, one was randomly selected while the others’ responses were logged for debugging. However, the introduction of faster models led to agents responding too quickly and dominating the conversation. To mitigate this, a configurable “words per minute” (WPM) setting was added to simulate human-like typing delays. Based on experimenter feedback, WPM was later incorporated into the response prioritization algorithm, enabling faster agents to respond more often. This hybrid system maintains realism and can be disabled entirely in all-agent environments.   5 FIELD DEPLOYMENT AND USAGE   In October 2024, a public instance of Deliberate Lab was deployed on Google Cloud Platform and announced through academic and industry mailing lists across social psychology, HCI, and related fields. Open access was granted to all approved applicants. This section reports aggregate, non-identifiable usage data from the 12-month deployment period.   Experimenter access and discovery. 88 experimenter accounts across 24 organizations—including universities, compa- nies, nonprofits, and independent labs—applied to use the platform.",
+        "score": 0.49564606959824675,
+        "source": "081 - Deliberate Lab A Platform for Real-Time Human-AI Social Experiments.pdf",
+        "page": 10
+      }
+    ],
+    "sources": [
+      "081 - Deliberate Lab A Platform for Real-Time Human-AI Social Experiments.pdf",
+      "081 - Deliberate Lab A Platform for Real-Time Human-AI Social Experiments.pdf",
+      "081 - Deliberate Lab A Platform for Real-Time Human-AI Social Experiments.pdf",
+      "081 - Deliberate Lab A Platform for Real-Time Human-AI Social Experiments.pdf",
+      "081 - Deliberate Lab A Platform for Real-Time Human-AI Social Experiments.pdf"
+    ]
+  }
+}

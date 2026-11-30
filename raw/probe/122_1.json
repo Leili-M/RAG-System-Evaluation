@@ -1,0 +1,44 @@
+{
+  "route": "/v1/context",
+  "request": {
+    "query": "To handle this issue, we propose the General Computer Control (GCC) setting to restrict foundation agents to interact with software through the most uniﬁed and standardized inter- face, i.e., using screenshots as input and keyboard and mouse actions as output."
+  },
+  "status": 200,
+  "latency_s": 0.5353125000256114,
+  "tries": 1,
+  "response": {
+    "query": "To handle this issue, we propose the General Computer Control (GCC) setting to restrict foundation agents to interact with software through the most uniﬁed and standardized inter- face, i.e., using screenshots as input and keyboard and mouse actions as output.",
+    "contexts": [
+      {
+        "text": "environments, routinely interleaving shell commands, GUI applications, file manipulation, and web research within a single task. As argued in Section 3.2, this operational surface requires Generalist CUA-agents (GCUA) with full capability across all five functional layers (Brain, Eyes, Body, Hands, Feet). We therefore evaluate all agent systems in GCUA configuration.   4.1 Main Results   To bring every agent into GCUA configuration, each system is extended with GUI-as-Tool mode: a unified CUA MCP bridge exposes 14 desktop-action tools (Table 5) as standard entries in the agent’s tool system, so that a single foundation model reasons over both shell output and visual feedback within one action loop. Table 1 reports mean scores, pass rates, costs, and wall-clock times for agent systems and foundation models. Specifically, mean score is the mean fine-grained task score, full pass   8rate is the share of tasks receiving full credit. Each run is capped at five hours; the overall timeout rate is 3.8%, ranging from ∼1% for lightweight harnesses to 5.7% for OpenClaw (see Appendix D.2).",
+        "score": 0.48629605955987715,
+        "source": "144 - Agents' Last Exam.pdf",
+        "page": 8
+      },
+      {
+        "text": "As argued in Section 3.2, this operational surface requires Generalist CUA-agents (GCUA) with full capability across all five functional layers (Brain, Eyes, Body, Hands, Feet). We therefore evaluate all agent systems in GCUA configuration.   4.1 Main Results   To bring every agent into GCUA configuration, each system is extended with GUI-as-Tool mode: a unified CUA MCP bridge exposes 14 desktop-action tools (Table 5) as standard entries in the agent’s tool system, so that a single foundation model reasons over both shell output and visual feedback within one action loop. Table 1 reports mean scores, pass rates, costs, and wall-clock times for agent systems and foundation models. Specifically, mean score is the mean fine-grained task score, full pass   8rate is the share of tasks receiving full credit. Each run is capped at five hours; the overall timeout rate is 3.8%, ranging from ∼1% for lightweight harnesses to 5.7% for OpenClaw (see Appendix D.2).",
+        "score": 0.48239631229343444,
+        "source": "144 - Agents' Last Exam.pdf",
+        "page": 8
+      },
+      {
+        "text": "Without task-specific fine-tuning, Surfer 2 attains state-of-the-art results on four major benchmarks spanning different Computer Use environments (web browser, desktop, mobile): WebVoyager [11] and We- bArena [12], OSWorld [13], and AndroidWorld [14]. On OSWorld and AndroidWorld, Surfer 2 surpasses the human baseline, underscoring that expert agent design is as crucial as model capability.   2 Related Work   The development of Computer Use agents capable of controlling computers, web browsers, and mobile devices represents a key frontier in AI. In many real-world scenarios, agents encounter tools and software for which no API or Model Context Protocol (MCP) is available, leaving GUIs as the only viable control surface. Consequently, recent research has focused on enabling general-purpose agents to perceive, reason about, and act within GUIs, transforming visual interaction into a universal interface for autonomous computer use.   2.1 Agents for GUI Control   The development of agents capable of controlling computers through their graphical interfaces has been a long-standing goal in AI. Early work focused on script-based or rule-based systems for automating specific, repetitive tasks [15]. Subsequent research introduced reinforcement learning (RL) and computer vision techniques for GUI automation [16, 17].",
+        "score": 0.48191814798743954,
+        "source": "130 - Surfer 2 The Next Generation of Cross-Platform Computer Use Agents.pdf",
+        "page": 3
+      },
+      {
+        "text": "These agents, such as UFO [10] and CogAgent [11], interact not only through APIs but also by observing and manipulating GUIs in a human-like manner. By integrating visual understanding with reasoning, they provide more gen- eral automated control and a richer, more intuitive mode of interaction. The pursuit of ultimate generality and human-like autonomy takes this progression a final step further, leading to the API-free GUI-based agents, as exemplified by CRADLE [12] and Bottom-Up Agent [13]. This methodology envisions agents that operate exclusively through a universal, human- style interface—using only screen pixels as input and key- board/mouse actions as output. Such agents have demonstrated the remarkable ability to autonomously acquire skills from scratch in complex games and diverse software applications without any privileged access.",
+        "score": 0.4734610400227886,
+        "source": "053 - Experience-Driven Exploration for Efficient API-Free AI Agents.pdf",
+        "page": 1
+      },
+      {
+        "text": "Regardless of the approach, current models are limited to context derived solely from their own prior interactions with the user or from a limited taxonomy of pre-defined applications or sources. All other computer interaction is inaccessible to models.   We argue that engaging in grounding only when a user inter- acts with a model is a constraining interaction paradigm. Piecing together custom grounding interactions for specific domains—andUIST ’25, September 28–October 01, 2025, Busan, Republic of Korea Shaikh et al.   fixing these interactions to dialogue—limits the ubiquity of poten- tial common ground users can build with AI systems. In this work, we propose general user models that proactively build common ground with users through observation.   The second major issue that GUMs draw on is that prompting LLMs effectively is difficult [86]. Users often provide models with underspecified prompts [2, 70, 85], requiring repeated iteration to specify constraints for a specific context. A range of interactive systems have enabled users to better specify constraints to LLMs: systems like ChainForge [6] and EvalGen [71] offer users a means to interactively validate and iterate on prompts for specific tasks. Beyond developing prompts, systems like Graphologue [42] and Sensescape [74] allow users to explore the range of possible outputs given a prompt. Across these interactions, the burden of providing explicit input to build shared context lies with the user.",
+        "score": 0.4732444723461177,
+        "source": "052 - Creating General User Models from Computer Use.pdf",
+        "page": 3
+      }
+    ]
+  }
+}

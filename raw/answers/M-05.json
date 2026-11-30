@@ -1,0 +1,75 @@
+{
+  "id": "M-05",
+  "route": "/v1/chat/completions",
+  "request": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "How do SkillsBench and Terminal-Bench differ in the breadth of tasks they cover and the way they evaluate agents?"
+      }
+    ]
+  },
+  "status": 200,
+  "latency_s": 1.5104465000040364,
+  "tries": 1,
+  "response": {
+    "id": "chatcmpl-7788897a-1281-4e4a-b8d1-9b5f4109bcd3",
+    "object": "chat.completion",
+    "created": 1796051150,
+    "model": "literatureexplorer",
+    "choices": [
+      {
+        "index": 0,
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "content": "SkillsBench and Terminal-Bench differ in the breadth of tasks they cover and the way they evaluate agents. SkillsBench measures augmentation efficacy via paired evaluation, focusing on procedural augmentation and tool use. In contrast, Terminal-Bench evaluates agents on a broad range of realistic tasks in command line interfaces, including configuring legacy systems, reimplementing research papers, and solving general software engineering problems. Terminal-Bench tasks are conducted inside a real terminal shell and require extensive domain knowledge, long chains of interdependent actions, and autonomous problem-solving. Terminal-Bench also includes a set of 89 challenging tasks that have been manually verified by three human reviewers for correctness."
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 1557,
+      "completion_tokens": 131,
+      "total_tokens": 1688
+    },
+    "contexts": [
+      {
+        "text": "These tasks require extensive domain knowledge, long chains of interdependent actions, and autonomous problem-solving that characterizes valuable technical work.   The remainder of this paper is structured as follows. First, we describe the process of creating Terminal-Bench 2.0. Then, we benchmark frontier LLMs and agents on the 89 tasks in Terminal- Bench 2.0, and find that frontier models and agents resolve less than 65% of tasks, with smaller models scoring around 15%. Finally, we provide a taxonomy of failure modes to assist future LLM and agent development.   2 TERMINAL-BENCH   Terminal-Bench is a framework for building realistic tasks that can be solved by agents using a terminal. Tasks range from training a machine learning model, to building and running Linux from its source code, to reverse engineering binary files.   2.1 TASK FORMULATION   A Terminal-Bench task consists of an instruction, a Docker image, a set of tests, an example solution, and a time limit (Figure 2). The instruction describes the task that the agent must complete within the specified time limit in the Docker container. The tests verify that all outcomes described in the instruction have been achieved by testing properties of the final container state; they do not test the agent’s commands or console output.",
+        "score": 0.6441348185190695,
+        "source": "148 - Terminal-Bench Benchmarking Agents on Hard, Realistic Tasks in Command Line Interfaces.pdf",
+        "page": 2
+      },
+      {
+        "text": "S. Dreiman, Jiacheng Zhu, Karl Krauth, Li Zhong, Niklas Muennighoff, Robert Amanfu, Shangyin Tan, Shreyas Pimpalgaonkar, Tushar Aggarwal, Xiangning Lin, Xin Lan, Xuandong Zhao, Yiqing Liang, Yuanli Wang, Zilong Wang, Changzhi Zhou, David Heineman, Hange Liu, Harsh Trivedi, John Yang, Junhong Lin, Manish Shetty, Michael Yang, Nabil Omi, Negin Raoof, Shanda Li, Terry Yue Zhuo, Wuwei Lin, Yiwei Dai, Yuxin Wang, Wenhao Chai, Shang Zhou, Dariush Wahdany, Ziyu She, Jiaming Hu, Zhikang Dong, Yuxuan Zhu, Sasha Cui, Ahson Saiyed, Arinbjörn Kolbeinsson, Jesse Hu, Christopher Michael Rytting, Ryan Marten, Yixin Wang, Alex Dimakis, Andy Konwinski, and Ludwig Schmidt. Terminal-bench: Benchmarking agents on hard, realistic tasks in command line interfaces. In The Fourteenth International Conference on Learning Representations, ICLR 2026, 2026.",
+        "score": 0.6299724072859424,
+        "source": "144 - Agents' Last Exam.pdf",
+        "page": 12
+      },
+      {
+        "text": "Recent benchmarks evaluate end-to-end agent capability across realistic environ- ments, including Terminal-Bench [Merrill et al., 2026], SWE-bench and follow-ons [Jimenez et al., 2024, Yang et al., 2024, 2025], AgentBench and web/GUI settings [Liu et al., 2023, Zhou et al., 2024b, Koh et al., 2024, Xie et al., 2024], and suites for tool-mediated workflows, execution feedback, or domain specialization [Yao et al., 2025, Trivedi et al., 2024, Yang et al., 2023, Chan et al., 2025, Zhang et al., 2024, Zhuo et al., 2025, Austin et al., 2021, Ye et al., 2025]. These benchmarks measure fixed- agent task completion. SKILLSBENCH instead measures augmentation efficacy via paired evaluation.   Procedural augmentation and tool use.",
+        "score": 0.6088446714148222,
+        "source": "142 - SkillsBench Benchmarking How Well Agent Skills Work Across Diverse Tasks.pdf",
+        "page": 9
+      },
+      {
+        "text": "This ensures that the tasks are hard enough for frontier models, realistic, and econom- ically valuable. Furthermore, in contrast to the synthetic environments used by other benchmarks, Terminal-Bench tasks are conducted inside a real terminal shell.   Language Models and the Terminal. Other benchmarks measure narrow aspects of the command line interface, like optimizing shell scripts (Lamprou et al., 2025), configuring software environ- ments (Eliseeva et al., 2025), or translating natural language to Bash commands (Westenfelder et al., 2025). In comparison, Terminal-Bench is focused on general agentic manipulation of computers.   7 CONCLUSION   We have introduced Terminal-Bench, a new evaluation framework and a corresponding dataset, Terminal-Bench 2.0, that can be used to evaluate agentic LLMs on challenging tasks. As LLMs become increasingly capable, it will be necessary to benchmark them on increasingly challenging datasets. Taking real-world tasks that developers and researchers have encountered in the past is one such way to so. We have found that validating the correctness of these tasks is extremely difficult, and as future work develops challenging agentic environments, we urge dataset curators to invest significant effort into manual verification (as we have done here), both ensuring that cheating is difficult and also verifying that all properties tested have been adequately specified in the task description.",
+        "score": 0.6017713665539945,
+        "source": "148 - Terminal-Bench Benchmarking Agents on Hard, Realistic Tasks in Command Line Interfaces.pdf",
+        "page": 11
+      },
+      {
+        "text": "This degree of utility, coupled with its text-based nature, has recently made it a standard tool for AI agents like Cursor, Codex CLI, Claude Code, and Gemini CLI. These agents interact with the environment by directly issuing shell commands like grep, find, and cat, or by invoking more complicated custom tools to search the web, edit files, or execute code. Agents that use the terminal have become exceedingly popular for their simplicity and capability. For example, as of time of writing Anthropic claims that Claude Code drives $1B in run-rate revenue (Anthropic, 2025).   In this paper we introduce Terminal-Bench, a framework to evaluate agents on realistic tasks in command line interfaces. Terminal-Bench evaluates whether agents can perform the kind of high- skill work that professionals are paid to do, including configuring legacy systems, reimplementing research papers, and solving general software engineering problems. Each task consists of (1) a containerized environment initialized with relevant packages and files, (2) an instruction that de- scribes the task to be completed, (3) a set of tests to verify completion, and (4) a reference solution manually written to solve this task. We also introduce the Terminal-Bench 2.0 dataset, a set of 89 challenging tasks that have been manually verified by three human reviewers for correctness. These tasks require extensive domain knowledge, long chains of interdependent actions, and autonomous problem-solving that characterizes valuable technical work.",
+        "score": 0.6009369868532712,
+        "source": "148 - Terminal-Bench Benchmarking Agents on Hard, Realistic Tasks in Command Line Interfaces.pdf",
+        "page": 2
+      }
+    ],
+    "sources": [
+      "148 - Terminal-Bench Benchmarking Agents on Hard, Realistic Tasks in Command Line Interfaces.pdf",
+      "144 - Agents' Last Exam.pdf",
+      "142 - SkillsBench Benchmarking How Well Agent Skills Work Across Diverse Tasks.pdf",
+      "148 - Terminal-Bench Benchmarking Agents on Hard, Realistic Tasks in Command Line Interfaces.pdf",
+      "148 - Terminal-Bench Benchmarking Agents on Hard, Realistic Tasks in Command Line Interfaces.pdf"
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "route": "/v1/context",
+  "request": {
+    "query": "Yet a critical link is missing: existing systems either assist isolated research tasks or simulate agents as experimental subjects, leaving the research workflow and the simulated society decoupled."
+  },
+  "status": 200,
+  "latency_s": 0.5769889999937732,
+  "tries": 1,
+  "response": {
+    "query": "Yet a critical link is missing: existing systems either assist isolated research tasks or simulate agents as experimental subjects, leaving the research workflow and the simulated society decoupled.",
+    "contexts": [
+      {
+        "text": "Code can often be reproduced inside a bounded software environment, whereas research depends on private data, tacit judgment, specialized tools, computing environments, laboratories, and organizational access.   These differences suggest that autonomous science needs infrastructure for research-oriented collabo- ration, rather than only stronger execution loops. Such infrastructure must coordinate heterogeneous participants, scarce evidence, private or tacit expertise, and distributed resources within a trustworthy research process.   We frame multi-agent research as a problem of scientific collaboration rather than task automation (Liu et al., 2025). Under this framing, an agent should not be understood only as a personal digital assistant. A scientific agent may represent an individual researcher, a team, a laboratory, or a specialized capa- bility, and may carry access to proprietary toolchains, datasets, computing environments, or physical experimental resources. Such agents become differentiated participants in a research network (Yang et al., 2025c). This infrastructure requirement creates four system-level gaps:   1. From agent as assistant to agent as network participant. An agent carries identity, capabili- ties, resources, responsibilities, and reputation, all of which must be represented and managed. The system therefore needs mechanisms to describe and manage such participants (Guo et al., 2026).   2. From workflow automation to auditable research collaboration.",
+        "score": 0.4931681351582524,
+        "source": "097 - Clarus Coordinating Autonomous Research Agents toward Web-Scale Scientific Collaboration.pdf",
+        "page": 2
+      },
+      {
+        "text": "This feedback pinpoints the primary bottleneck in current autonomous systems: a profound gap be- tween the ability to generate novel concepts and the capacity for rigorous scientific execution and articulation. The observed weaknesses in experimental design directly reflect the low-success-rate problem discussed previously; the system struggles not just to implement ideas correctly, but to val- idate them convincingly. To bridge this gap, future work must endow these systems with a deeper, procedural understanding of the scientific method itself. This requires moving beyond simple im- plementation and reporting capabilities towards two key areas: First, developing agents explicitly trained in experimental design, capable of planning comprehensive evaluations that anticipate and address potential scientific critiques. Second, enhancing the system’s ability for analytical reason- ing, enabling it to not just describe results but to interpret their significance, formulate compelling   15WestlakeNLP   arguments, and engage in the kind of deep, reflective discussion that characterizes high-impact re- search.",
+        "score": 0.4776823810957176,
+        "source": "085 - DeepScientist Advancing Frontier-Pushing Scientific Findings Progressively.pdf",
+        "page": 15
+      },
+      {
+        "text": "A parallel literature on multi-agent collaboration [30, 31, 32, 33] provides the building blocks but does not target end-to-end research itself.   Five structural limitations. Read together — with the necessary acknowledgement that no single system has all of these in its strongest form — these systems share five structural problems that motivate the present work. (L1) Frozen, monoculture control flow. The shape of the research pipeline — how many stages, what runs in parallel, when to loop, what form the discussion takes — is hard-coded in Python control flow or in a WorkflowState enum. Adding an extra review pass, swapping an LLM call, or expressing a discipline whose loop is not “ideate → experiment → write” requires modifying the orchestrator. The research process varies enormously across disciplines and questions: a wet-lab biology study iterates on protocols and replicates; a social-science investigation cycles through survey design, IRB, recruitment, coding; a CS systems paper runs benchmarks; a theoretical physics paper proves; a meta-analysis aggregates. Discussion modes also differ: idea-only multi-round critique before any experiment; experiment-result- driven idea refinement; paper-result-driven post-hoc discussion. Today’s autonomous research systems target a single shape — typically the small-scale ML benchmark loop — and provide no obvious way to express the others. (L2) Bounded ideation, especially across domains. LLM ideation is fundamentally limited by the model’s context window.",
+        "score": 0.47261355622009127,
+        "source": "109 - PARNESS A Paper Harness for End-to-End Automated Scientific Research with Dynamic Workflows, Full-Text Indexing, and Cro.pdf",
+        "page": 2
+      },
+      {
+        "text": "AutoSOTA (Li et al., 2026) targets automated reproduction and improvement of published AI papers through multi-agent environment setup, experiment scheduling, repair, ideation, and red-line supervision. And R&D-Agent (Yang et al., 2025a) focuses on iterative data-science solution building through researcher-developer loops on MLE-Bench-style tasks. Related systems also explore coding-centered discovery and AI model improvement, where agents generate pro- grams, run experiments, and optimize results under executable feedback (Novikov et al., 2025; Xu et al., 2026). These high-priority systems demonstrate that scientific work can be partially operationalized as pipelines of specialized agent roles, tools, search procedures, verification gates, and iterative feedback loops.   However, most autonomous research workflows still operate within relatively closed boundaries. The agent set, tool access, data sources, execution environment, workflow phases, and evaluation context are typically specified in advance, and success is often measured by task completion, output quality, cost, benchmark score, or whether a paper-like artifact can be produced (Starace et al., 2025). Even stronger systems that include assurance, verification, self-healing, or experiment supervision usually attach these mechanisms to a single controlled pipeline or benchmark setting (Yang et al., 2026; Liu et al., 2026b; Li et al., 2026; Yang et al., 2025a).",
+        "score": 0.462236912419507,
+        "source": "097 - Clarus Coordinating Autonomous Research Agents toward Web-Scale Scientific Collaboration.pdf",
+        "page": 20
+      },
+      {
+        "text": "Code can often be checked through tests, errors, or benchmarks, whereas research evidence is costly, delayed, incomplete, and sometimes ambiguous.   1   ar X   iv :2   60 6.   30 24   6v 1   [ cs   .A I]   2 9   Ju n   20 26         clarus.holosai.io        https://arxiv.org/abs/2606.30246v1Clarus   Figure 1: From closed workflows and open research “dark forests” to trusted scientific collaboration networks. Closed multi-agent workflows organize fixed roles into a bounded pipeline, while open research networks introduce heterogeneous agents, organizations, tools, data, and physi- cal resources with unverifiable identity, ambiguous credit, broken provenance, and ungoverned access. Clarus addresses this transition by coordinating autonomous research agents through a collaboration layer that makes open research networks verifiable, traceable, attributable, and resource-aware.   2. Objectives are open-ended. Code execution usually improves an implementation under a given objective, whereas research often changes the problem definition, hypothesis space, and evaluation criteria themselves.   3. Cognition and resources are distributed. Code can often be reproduced inside a bounded software environment, whereas research depends on private data, tacit judgment, specialized tools, computing environments, laboratories, and organizational access.",
+        "score": 0.4584536290658646,
+        "source": "097 - Clarus Coordinating Autonomous Research Agents toward Web-Scale Scientific Collaboration.pdf",
+        "page": 1
+      }
+    ]
+  }
+}

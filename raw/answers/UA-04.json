@@ -1,0 +1,75 @@
+{
+  "id": "UA-04",
+  "route": "/v1/chat/completions",
+  "request": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "What memory hierarchy does MemGPT use to manage context beyond the LLM's window?"
+      }
+    ]
+  },
+  "status": 200,
+  "latency_s": 0.945089699991513,
+  "tries": 1,
+  "response": {
+    "id": "chatcmpl-3f8e788d-e215-4be0-b3c0-c2be33bf8184",
+    "object": "chat.completion",
+    "created": 1796051172,
+    "model": "literatureexplorer",
+    "choices": [
+      {
+        "index": 0,
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "content": "MemGPT uses a hierarchical memory with main context and external context to manage context beyond the LLM's window."
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 1710,
+      "completion_tokens": 24,
+      "total_tokens": 1734
+    },
+    "contexts": [
+      {
+        "text": "MemGPT [106] uses a hierarchical memory with main context and external context. A Queue Manager enforces token limits via memory pressure warnings, eviction, and recursive summarization, while a Function Executor turns model outputs into function calls to read and write across tiers. Another management is item-level selection and pruning, using rules or heuristics for fast de-duplication   and removal while relying on LLMs for semantic keep-or-drop decisions. Agent KB [143] and ACE [220] exemplify item-level selection and pruning for hybrid memory management. Agent KB reduces redundancy by thresholding embedding similarity and using an LLM ranker to keep the better experience, then evicts low-utility entries based on a learned utility score. ACE maintains a bulletized context through incremental delta updates and applies embedding-based grow-and-refine to merge, prune, and de-duplicate bullets, keeping the context compact. Besides, some management also considers lifecycle policies that use lightweight metrics to schedule costly   maintenance beyond tier transfer, such as consolidation, deduplication, and archiving. MemOS [74] manages MemCubes with explicit lifecycle and version tracking, using policy- and metric-driven modules such as MemScheduler and MemVault for deduplication, conflict handling, and archiving. Crucially, it supports type-aware transformation across Plaintext Memory, Activation Memory, and Parameter Memory, including promotion and demotion between types.",
+        "score": 0.5825266274989652,
+        "source": "011 - Toward Efficient Agents Memory, Tool learning, and Planning.pdf",
+        "page": 16
+      },
+      {
+        "text": "https://doi.org/10.20944/preprints202604.0428.v1        http://creativecommons.org/licenses/by/4.0/61 of 104   Figure 18. Context management strategy spectrum: five approaches positioned by information retention vs. computational cost per turn, with representative systems and C-component realization levels mapped to each region.   6.1.2. Context Management Strategies Comparison   Table 11. Context Management Strategy Comparison. Five strategies compared by mechanism, retention behavior, computational cost, and representative systems.   Strategy Mechanism Pros Cons Systems   Truncation Keep most recent K tokens   Simple, fast Loses old information   Baseline   Summarization Compress older context   Preserves gist   Information loss   LangChain   Retrieval- augmented   Store all, retrieve relevant   Preserves everything   Retrieval quality depends on query   MemGPT, Zep   Knowledge graph Structured entity/relationship storage   Semantic relationships   Construction cost   Zep TK   Memory-as-action Agent actively manages memory   Task- optimal curation   Learning overhead   MemAct   Skill injection Structured procedural packages   Targeted, efficient   Curation required   SkillsBench harnesses   6.1.3. Key Systems and Empirical Results   MemGPT (Packer et al., NeurIPS 2023) introduces OS-inspired virtual context management with explicit paging between the context window (“RAM”) and external storage (“disk”).",
+        "score": 0.5655557169877914,
+        "source": "043 - Agent Harness for Large Language Model Agents.pdf",
+        "page": 61
+      },
+      {
+        "text": "https://doi.org/10.20944/preprints202604.0428.v1        http://creativecommons.org/licenses/by/4.0/61 of 104   Figure 18. Context management strategy spectrum: five approaches positioned by information retention vs. computational cost per turn, with representative systems and C-component realization levels mapped to each region.   6.1.2. Context Management Strategies Comparison   Table 11. Context Management Strategy Comparison. Five strategies compared by mechanism, retention behavior, computational cost, and representative systems.   Strategy Mechanism Pros Cons Systems   Truncation Keep most recent K tokens   Simple, fast Loses old information   Baseline   Summarization Compress older context   Preserves gist   Information loss   LangChain   Retrieval- augmented   Store all, retrieve relevant   Preserves everything   Retrieval quality depends on query   MemGPT, Zep   Knowledge graph Structured entity/relationship storage   Semantic relationships   Construction cost   Zep TK   Memory-as-action Agent actively manages memory   Task- optimal curation   Learning overhead   MemAct   Skill injection Structured procedural packages   Targeted, efficient   Curation required   SkillsBench harnesses   6.1.3. Key Systems and Empirical Results   MemGPT (Packer et al., NeurIPS 2023) introduces OS-inspired virtual context management with explicit paging between the context window (“RAM”) and external storage (“disk”).",
+        "score": 0.5655557169877914,
+        "source": "058 - Agent Harness for Large Language Model Agents.pdf",
+        "page": 61
+      },
+      {
+        "text": "Key Systems and Empirical Results   MemGPT (Packer et al., NeurIPS 2023) introduces OS-inspired virtual context management with explicit paging between the context window (“RAM”) and external storage (“disk”). This architecture prefigures modern harness memory designs and remains the strongest available C- component implementation. MemAct (arXiv:2510.12635, 2025) treats working memory management as a learnable policy—the agent actively edits context via memory actions (write, delete, update)— demonstrating that context curation can be optimized rather than merely heuristic. CORAL provides explicit Memory Management and Context Optimization tools for web agents. Zep’s Temporal   Preprints.org (www.preprints.org) | NOT PEER-REVIEWED | Posted: 7 April 2026 doi:10.20944/preprints202604.0428.v1   © 2026 by the author(s). Distributed under a Creative Commons CC BY license.         https://doi.org/10.20944/preprints202604.0428.v1        http://creativecommons.org/licenses/by/4.0/62 of 104   Knowledge Graph reports 18.5% accuracy improvement on long-horizon tasks with 90% latency reduction.",
+        "score": 0.5357664444761728,
+        "source": "043 - Agent Harness for Large Language Model Agents.pdf",
+        "page": 62
+      },
+      {
+        "text": "Key Systems and Empirical Results   MemGPT (Packer et al., NeurIPS 2023) introduces OS-inspired virtual context management with explicit paging between the context window (“RAM”) and external storage (“disk”). This architecture prefigures modern harness memory designs and remains the strongest available C- component implementation. MemAct (arXiv:2510.12635, 2025) treats working memory management as a learnable policy—the agent actively edits context via memory actions (write, delete, update)— demonstrating that context curation can be optimized rather than merely heuristic. CORAL provides explicit Memory Management and Context Optimization tools for web agents. Zep’s Temporal   Preprints.org (www.preprints.org) | NOT PEER-REVIEWED | Posted: 7 April 2026 doi:10.20944/preprints202604.0428.v1   © 2026 by the author(s). Distributed under a Creative Commons CC BY license.         https://doi.org/10.20944/preprints202604.0428.v1        http://creativecommons.org/licenses/by/4.0/62 of 104   Knowledge Graph reports 18.5% accuracy improvement on long-horizon tasks with 90% latency reduction.",
+        "score": 0.5357664444761728,
+        "source": "058 - Agent Harness for Large Language Model Agents.pdf",
+        "page": 62
+      }
+    ],
+    "sources": [
+      "011 - Toward Efficient Agents Memory, Tool learning, and Planning.pdf",
+      "043 - Agent Harness for Large Language Model Agents.pdf",
+      "058 - Agent Harness for Large Language Model Agents.pdf",
+      "043 - Agent Harness for Large Language Model Agents.pdf",
+      "058 - Agent Harness for Large Language Model Agents.pdf"
+    ]
+  }
+}

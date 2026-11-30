@@ -1,0 +1,75 @@
+{
+  "id": "FP-01",
+  "route": "/v1/chat/completions",
+  "request": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "Why did the authors of 'Attention Is All You Need' use recurrent layers in the Transformer encoder?"
+      }
+    ]
+  },
+  "status": 200,
+  "latency_s": 0.9692567999882158,
+  "tries": 1,
+  "response": {
+    "id": "chatcmpl-8ac8561a-a9a3-4941-8103-baf8b49cf345",
+    "object": "chat.completion",
+    "created": 1796051182,
+    "model": "literatureexplorer",
+    "choices": [
+      {
+        "index": 0,
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "content": "The authors of 'Attention Is All You Need' did not use recurrent layers in the Transformer encoder. Instead, they relied entirely on attention mechanisms to draw global dependencies between input and output. The Transformer model eschews recurrence and convolutions entirely, which allows for significantly more parallelization and can reach a new state of the art in translation quality."
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 1670,
+      "completion_tokens": 69,
+      "total_tokens": 1739
+    },
+    "contexts": [
+      {
+        "text": "Attention Is All You Need   Ashish Vaswani∗ Google Brain   avaswani@google.com   Noam Shazeer∗ Google Brain   noam@google.com   Niki Parmar∗ Google Research   nikip@google.com   Jakob Uszkoreit∗ Google Research usz@google.com   Llion Jones∗ Google Research   llion@google.com   Aidan N. Gomez∗ † University of Toronto   aidan@cs.toronto.edu   Łukasz Kaiser∗ Google Brain   lukaszkaiser@google.com   Illia Polosukhin∗ ‡ illia.polosukhin@gmail.com   Abstract   The dominant sequence transduction models are based on complex recurrent or convolutional neural networks that include an encoder and a decoder. The best performing models also connect the encoder and decoder through an attention mechanism. We propose a new simple network architecture, the Transformer, based solely on attention mechanisms, dispensing with recurrence and convolutions entirely. Experiments on two machine translation tasks show these models to be superior in quality while being more parallelizable and requiring significantly less time to train. Our model achieves 28.4 BLEU on the WMT 2014 English- to-German translation task, improving over the existing best results, including ensembles, by over 2 BLEU.",
+        "score": 0.5807440732207876,
+        "source": "001 - Attention Is All You Need.pdf",
+        "page": 1
+      },
+      {
+        "text": "You may use this\\n domain in literature without prior coordination or asking for permission.\\nMore information...\"   }         https://example.comURL Text Extractor Tool: Example 2   Input (query): https://arxiv.org/abs/1706.03762   Output (text): [1706.03762] Attention Is All You Need ... [Submitted on 12 Jun 2017 ( v1 ), last revised 2 Aug 2023 (this version, v7)] Title: Attention Is All You Need Authors: Ashish Vaswani , Noam Shazeer , Niki Parmar , Jakob Uszkoreit , Llion Jones , Aidan N. Gomez , Lukasz Kaiser , Illia Polosukhin ... Abstract: The dominant sequence transduction models are based on complex recurrent or convolutional neural networks in an encoder-decoder configuration. The best performing models also connect the encoder and decoder through an attention mechanism. We propose a new simple network architecture, the Transformer, based solely on attention mechanisms, dispensing with recurrence and convolutions entirely. Experiments on two machine translation tasks show these models to be superior in quality while being more parallelizable and requiring significantly less time to train. Our model achieves 28.4 BLEU on the WMT 2014 English-to- German translation task, improving over the existing best results, including ensembles by over 2 BLEU.",
+        "score": 0.5383658635576345,
+        "source": "066 - OctoTools An Agentic Framework with Extensible Tools for Complex Reasoning.pdf",
+        "page": 51
+      },
+      {
+        "text": "The fundamental constraint of sequential computation, however, remains.   Attention mechanisms have become an integral part of compelling sequence modeling and transduc- tion models in various tasks, allowing modeling of dependencies without regard to their distance in the input or output sequences [2, 16]. In all but a few cases [22], however, such attention mechanisms are used in conjunction with a recurrent network.   In this work we propose the Transformer, a model architecture eschewing recurrence and instead relying entirely on an attention mechanism to draw global dependencies between input and output. The Transformer allows for significantly more parallelization and can reach a new state of the art in translation quality after being trained for as little as twelve hours on eight P100 GPUs.   2 Background   The goal of reducing sequential computation also forms the foundation of the Extended Neural GPU [20], ByteNet [15] and ConvS2S [8], all of which use convolutional neural networks as basic building block, computing hidden representations in parallel for all input and output positions. In these models, the number of operations required to relate signals from two arbitrary input or output positions grows in the distance between positions, linearly for ConvS2S and logarithmically for ByteNet. This makes it more difficult to learn dependencies between distant positions [11].",
+        "score": 0.5209975585133405,
+        "source": "001 - Attention Is All You Need.pdf",
+        "page": 2
+      },
+      {
+        "text": "Our model achieves 28.4 BLEU on the WMT 2014 English-to- German translation task, improving over the existing best results, including ensembles by over 2 BLEU. On the WMT 2014 English-to-French translation task, our model establishes a new single-model state-of-the-art BLEU score of 41.8 after training for 3.5 days on eight GPUs, a small fraction of the training costs of the best models from the literature. We show that the Transformer generalizes well to other tasks by applying it successfully to English constituency parsing both with large and limited training data. ...   Output (structured result): {   \"url\": \"https://arxiv.org/abs/1706.03762\", \"extracted_text\": \"[1706.03762] Attention Is All You Need\\n\\n...\\n\\n[Submitted on 12 Jun 2017 (\\   nv1\\n), last revised 2 Aug 2023 (this version, v7)]\\n\\nTitle:\\nAttention Is All You Need\\n\\ nAuthors:\\nAshish Vaswani\\n,\\nNoam Shazeer\\n,\\nNiki Parmar\\n,\\nJakob Uszkoreit\\n,\\nLlion Jones \\n,\\nAidan N. Gomez\\n,\\nLukasz Kaiser\\n,\\nIllia Polosukhin\\n\\n...",
+        "score": 0.4927834602182271,
+        "source": "066 - OctoTools An Agentic Framework with Extensible Tools for Complex Reasoning.pdf",
+        "page": 52
+      },
+      {
+        "text": "With a single attention head, averaging inhibits this.   4To illustrate why the dot products get large, assume that the components of q and k are independent random variables with mean 0 and variance 1. Then their dot product, q · k =   ∑dk i=1 qiki, has mean 0 and variance dk.   4MultiHead(Q,K, V ) = Concat(head1, ...,headh)W O   where headi = Attention(QWQ i ,KW   K i , V WV   i )   Where the projections are parameter matricesWQ i ∈ Rdmodel×dk ,WK   i ∈ Rdmodel×dk ,WV i ∈ Rdmodel×dv   and WO ∈ Rhdv×dmodel .   In this work we employ h = 8 parallel attention layers, or heads. For each of these we use dk = dv = dmodel/h = 64. Due to the reduced dimension of each head, the total computational cost is similar to that of single-head attention with full dimensionality.   3.2.3 Applications of Attention in our Model   The Transformer uses multi-head attention in three different ways:   • In \"encoder-decoder attention\" layers, the queries come from the previous decoder layer, and the memory keys and values come from the output of the encoder. This allows every position in the decoder to attend over all positions in the input sequence.",
+        "score": 0.4698806383550306,
+        "source": "001 - Attention Is All You Need.pdf",
+        "page": 4
+      }
+    ],
+    "sources": [
+      "001 - Attention Is All You Need.pdf",
+      "066 - OctoTools An Agentic Framework with Extensible Tools for Complex Reasoning.pdf",
+      "001 - Attention Is All You Need.pdf",
+      "066 - OctoTools An Agentic Framework with Extensible Tools for Complex Reasoning.pdf",
+      "001 - Attention Is All You Need.pdf"
+    ]
+  }
+}

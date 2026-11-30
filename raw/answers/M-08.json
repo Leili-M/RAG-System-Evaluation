@@ -1,0 +1,75 @@
+{
+  "id": "M-08",
+  "route": "/v1/chat/completions",
+  "request": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "How do 'Agentic AI: A Comprehensive Survey of Architectures, Applications, and Future Directions' and 'The Landscape of Emerging AI Agent Architectures for Reasoning, Planning, and Tool Calling: A Survey' each describe the role of planning in agentic systems, and what do they say about combining symbolic (classical) and neural (generative) approaches to support planning?"
+      }
+    ]
+  },
+  "status": 200,
+  "latency_s": 0.9161592000164092,
+  "tries": 1,
+  "response": {
+    "id": "chatcmpl-513b4256-b051-4972-8ffc-d2d9f050743b",
+    "object": "chat.completion",
+    "created": 1796051155,
+    "model": "literatureexplorer",
+    "choices": [
+      {
+        "index": 0,
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "content": "I don't know."
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 1590,
+      "completion_tokens": 7,
+      "total_tokens": 1597
+    },
+    "contexts": [
+      {
+        "text": "Objectives: This systematic review aims to provide a comprehensive analysis of agentic AI systems through the following specific research objectives:   1. To identify, classify, and synthesize literature based on the dual architectural paradigms (Symbolic vs. Neural) of Agentic AI.   2. To examine the evolution of capabilities, applications, and performance metrics within and across each paradigm.   3. To analyze governance frameworks and ethical challenges, contextualizing them within their respective architectural paradigms.   4. To highlight paradigm-specific research gaps and propose informed future directions based on the synthesized evidence.   3.2 Data Sources and Search Strategy A multi-database search strategy was employed to identify literature across both historical sym- bolic and modern neural agentic AI research. Sources included: IEEE Xplore, ACM Digital Library, arXiv, SpringerLink, ScienceDirect, and Google Scholar.   The search strategy employed a structured set of keyword clusters designed to comprehen- sively capture the core concepts associated with both architectural paradigms. To represent the Symbolic/Classical lineage, targeted terms included foundational concepts such as \"Cog- nitive architectures,\" \"BDI agent,\" \"SOAR,\" \"POMDP,\" \"symbolic planning,\" and \"multi-agent systems\" (in its traditional sense).",
+        "score": 0.6469401248176949,
+        "source": "015 - Agentic AI A Comprehensive Survey of Architectures, Applications, and Future Directions.pdf",
+        "page": 14
+      },
+      {
+        "text": "This work provides the essential conceptual toolkit to guide future research, development, and policy toward robust and trustworthy hybrid in- telligent systems.   Keywords— Agentic AI, artificial intelligence, systematic review, neural architectures, sym- bolic AI, multi-agent systems, AI governance, neuro-symbolic AI   *Corresponding author   1   ar X   iv :2   51 0.   25 44   5v 1   [ cs   .A I]   2 9   O ct   2 02   5         https://arxiv.org/abs/2510.25445v11 Introduction The field of Artificial Intelligence (AI) is undergoing a paradigm shift from the development of passive, task-specific tools toward the engineering of autonomous systems that exhibit genuine agency. Modern agentic AI systems [1, 2] are defined by capabilities such as proactive planning, contextual memory, sophisticated tool use, and the ability to adapt their behavior based on en- vironmental feedback. These systems operate not as mere solvers but as collaborative partners, capable of dynamically perceiving complex environments, reasoning about abstract goals, and orchestrating sequences of actions—either independently or as part of a sophisticated multi-agent ecosystem [3, 4].   To establish a precise conceptual foundation, we distinguish between the field’s core con- cepts.",
+        "score": 0.5960469490086393,
+        "source": "015 - Agentic AI A Comprehensive Survey of Architectures, Applications, and Future Directions.pdf",
+        "page": 1
+      },
+      {
+        "text": "Agentic AI: A Comprehensive Survey of Architectures, Applications, and Future   Directions   Mohamad Abou Ali1, 3, 4 and Fadi Dornaika*1, 2   1University of the Basque Country, 2IKERBASQUE, 3Lebanese International University (LIU), 4The International University of Beirut,   mohamad.abouali01@liu.edu.lb, fadi.dornaika@ehu.eus   Abstract Agentic AI represents a transformative shift in artificial intelligence, but its   rapid advancement has led to a fragmented understanding, often conflating mod- ern neural systems with outdated symbolic models—a practice known as con- ceptual retrofitting. This survey cuts through this confusion by introducing a novel dual-paradigm framework that categorizes agentic systems into two dis- tinct lineages: the Symbolic/Classical (relying on algorithmic planning and per- sistent state) and the Neural/Generative (leveraging stochastic generation and prompt-driven orchestration).",
+        "score": 0.5914832306068836,
+        "source": "015 - Agentic AI A Comprehensive Survey of Architectures, Applications, and Future Directions.pdf",
+        "page": 1
+      },
+      {
+        "text": "Figure 6: The architecture of the neural paradigm: Multi-Agent Orchestration in mod- ern AI systems. This schematic illustrates the operational paradigm of neural systems. A central orchestrator (e.g., an LLM) manages a dynamic workflow of specialized agents through structured messaging and context management. Functionality emerges from prompt routing and API tool use, explicitly replacing the symbolic perceive-plan- act-reflect loop.   3 Methodology A rigorous and transparent methodology is essential for constructing a comprehensive review that captures the dual paradigms of Agentic AI. This section outlines the systematic process used to identify, evaluate, and synthesize literature, with a specific focus on categorizing works according to the symbolic and neural lineages defined in our conceptual framework (Figure 2). It follows established review protocols to ensure reproducibility while accounting for the field’s rapid evolution.   3.1 Review Design This study adopts the PRISMA 2020 framework (Preferred Reporting Items for Systematic Reviews and Meta-Analyses) [82, 83], guiding all stages from search strategy to synthesis. The   13methodology is designed to capture and distinguish between the symbolic/classical and neu- ral/generative lineages of agentic AI research across computer science, cognitive psychology, robotics, and ethics.   Objectives: This systematic review aims to provide a comprehensive analysis of agentic AI systems through the following specific research objectives:   1.",
+        "score": 0.5779914427224124,
+        "source": "015 - Agentic AI A Comprehensive Survey of Architectures, Applications, and Future Directions.pdf",
+        "page": 13
+      },
+      {
+        "text": "For instance, a neural agent using AutoGen could read an email via the Outlook API, extract key tasks, write code to solve them using a Python tool, and then post the results to a Slack channel—all within a single orchestrated workflow. Conversely, a symbolic agent in a manufacturing context might reliably call a single, well-defined API to adjust a machine’s parameters based on its rigid internal state model.   In conclusion, agentic AI is not a monolithic force but a set of distinct architectural paradigms. Its embedding into the fabric of critical systems is a story of domain-driven design, where theo- retical capabilities are shaped and constrained by practical, ethical, and operational realities. The choice between symbolic, neural, or hybrid design is the primary engineering decision, making the governance and safety challenges discussed in the next section immediate and paradigm- specific imperatives.   6 Comprehensive Taxonomy of Agentic AI Literature: A Paradigm-Aware Analysis   The accelerating pace of innovation in agentic AI necessitates a systematic organization that reflects its fundamental architectural schism. This section provides a paradigm-aware synthesis of the field, serving as the culminating evidence for our dual-lineage framework:   • A visual taxonomy (Figure 8) categorizing the field’s core dimensions through the lens of symbolic and neural mechanisms.",
+        "score": 0.5660132975145127,
+        "source": "015 - Agentic AI A Comprehensive Survey of Architectures, Applications, and Future Directions.pdf",
+        "page": 24
+      }
+    ],
+    "sources": [
+      "015 - Agentic AI A Comprehensive Survey of Architectures, Applications, and Future Directions.pdf",
+      "015 - Agentic AI A Comprehensive Survey of Architectures, Applications, and Future Directions.pdf",
+      "015 - Agentic AI A Comprehensive Survey of Architectures, Applications, and Future Directions.pdf",
+      "015 - Agentic AI A Comprehensive Survey of Architectures, Applications, and Future Directions.pdf",
+      "015 - Agentic AI A Comprehensive Survey of Architectures, Applications, and Future Directions.pdf"
+    ]
+  }
+}

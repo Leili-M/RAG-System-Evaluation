@@ -1,0 +1,75 @@
+{
+  "id": "N-05",
+  "route": "/v1/chat/completions",
+  "request": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "In the paper 'Can Large Language Models Serve as Data Analysts? A Multi-Agent Assisted Approach for Qualitative Data Analysis', how many distinct coding steps does the proposed system autonomously perform during its narrative analysis pipeline?"
+      }
+    ]
+  },
+  "status": 200,
+  "latency_s": 1.0351202000165358,
+  "tries": 1,
+  "response": {
+    "id": "chatcmpl-0428b200-56f5-4afa-9801-50807b5adf87",
+    "object": "chat.completion",
+    "created": 1796051130,
+    "model": "literatureexplorer",
+    "choices": [
+      {
+        "index": 0,
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "content": "The proposed system autonomously performs three distinct coding steps during its narrative analysis pipeline: Open Coding, Axial Coding, and the generation of a narrative analysis report. These steps are detailed in the workflow described in Table 5 of the paper."
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 1726,
+      "completion_tokens": 47,
+      "total_tokens": 1773
+    },
+    "contexts": [
+      {
+        "text": "Can Large Language Models Serve as Data Analysts? A Multi-Agent Assisted Approach for Qualitative   Data Analysis   Zeeshan Rasheeda, Muhammad Waseema, Aakash Ahmad1, Kai-Kristian Kemella, Wang Xiaofeng1, Anh Nguyen Ducb, Pekka Abrahamssona   Faculty of Computing and Communications, Lancaster University Leipzig   Faculty of Engineering, Free University of Bozen Bolzano   aTampere University, Finland bUniversity of South Eastern Norway, Norway   Abstract   Context: Manual qualitative data analysis is time-intensive and can compromise validity and replicability, affecting analysis design, implemen- tation, and reporting. Large Language Models (LLMs) enable human-bot collaboration in Software Engineering (SE), but their potential for qualita- tive data analysis in SE remains largely unexplored.   Objective: The objective of this study is to design and develop an LLM- based multi-agent system that synergizes human decision support with AI to automate various qualitative data analysis approaches.   Methods: We used LLM-based multi-agents systems to assist the quali- tative data analysis process, deploying 27 agents, each responsible for a spe- cific task, such as text summarization, initial code generation, and extracting themes and patterns.",
+        "score": 0.5906760571344014,
+        "source": "117 - Can Large Language Models Serve as Data Analysts A Multi-Agent Assisted Approach for Qualitative Data Analysis.pdf",
+        "page": 1
+      },
+      {
+        "text": "Methods: We used LLM-based multi-agents systems to assist the quali- tative data analysis process, deploying 27 agents, each responsible for a spe- cific task, such as text summarization, initial code generation, and extracting themes and patterns.   Results: The main findings are: (1) the LLM-based multi-agent system accelerates the qualitative data analysis process, (2) the system effectively automates tasks such as text summarization, initial code generation, and theme extraction, and (3) the publicly accessible code facilitates validation and further evaluation.   Conclusion: The proposed LLM-based multi-agent system automates qualitative data analysis process, creating opportunities for researchers and practitioners. Future improvements focus on enhancing multilingual perfor- mance and integrating continuous expert feedback. The source code of pro-   ar X   iv :2   40 2.   01 38   6v 2   [ cs   .S E   ] 1   2 O   ct 2   02 5         https://arxiv.org/abs/2402.01386v2posed system and system details can be found here: https://github.com/GPT- Laboratory/Qualitative-Analysis-with-an-LLM-Based-Agentts   Keywords: Large Language Models, Qualitative Data Analysis, Multi-Agent Systems, Automation, Empirical Software Engineering   1.",
+        "score": 0.5566987211988356,
+        "source": "117 - Can Large Language Models Serve as Data Analysts A Multi-Agent Assisted Approach for Qualitative Data Analysis.pdf",
+        "page": 1
+      },
+      {
+        "text": "Only automate the coding Hoxtel et al. [69]   09 Semi-automated coding for qualitative research: A user-centered inquiry and initial prototypes   automate the tedious coding process, de- sire transparent systems that extend coding to large datasets   Marathe et al. [70]   2.3. Large Language Models in Qualitative Research In recent studies, LLMs have demonstrated their capability in tasks sim-   ilar to deductive coding, offering promising alternatives to traditional su- pervised learning methods [13]. These models excel in both zero-shot (no examples) and few-shot (few examples) learning scenarios, addressing some of the limitations inherent in conventional approaches [20]. Tornberg [71] ob- served that zero-shot GPT-4 annotations outperformed both crowd-workers and experts in terms of accuracy and inter-rater reliability when identifying the political affiliation of tweets from U.S. politicians. A study closely aligned with our research by Xiao et al. [13] and Dai et al. [23] explored the poten- tial of LLMs in deductive coding. However they just automate the thematic analysis and content analysis approaches to generate initial codes. Their findings suggested that prompts based on existing codebooks were more ef- fective than those with exemplar coding decisions, though both approaches fell short of expert coder performance.",
+        "score": 0.5542838500046666,
+        "source": "117 - Can Large Language Models Serve as Data Analysts A Multi-Agent Assisted Approach for Qualitative Data Analysis.pdf",
+        "page": 7
+      },
+      {
+        "text": "To autonomously perform a grounded theory approach on our given input data, we developed five AI agents that work collaboratively to generate theory.   Table 5: The AI agent workflow to autonomously perform narrative analysis Algorithm 01: Agent Data Transcription Algorithm 02 Agent Open Coding Algorithm 03 Agent Axial Coding Input: Raw audio or video recordings from various sources. Input: Transcript data Input: Open coding report   Output: Rough transcription compiled into a single document   Output: Open coding report for further steps in narrative analysis. Output: Axial coding report   01: Collect Raw Data: 01: Collect Rough Transcription: 01: Collect Open Coding Report 02: Prepare for Transcription: 02: Initial Review of Transcription 02: Prepare for Axial Coding 03: preparation_check ← Confirm the quality of the text and audio is adequate for transcription.   03: initial_notes ← Document initial thoughts and observations.   03: preparation_check ← Confirm that the open coding report is properly formatted   04: Transcribe Data: 04: Apply Open Codes: 04: Identify Code Relationships: 05: transcribed_text ← Convert the audio into written text.   05: open_codes ← Use inductive coding to generate codes directly   05: relationships_identified ← Determine categories, properties, and dimensions of codes   06: Initial Quality Check: 06: Document Open Codes 06: Develop Axial Codes: 07",
+        "score": 0.5524431985591682,
+        "source": "117 - Can Large Language Models Serve as Data Analysts A Multi-Agent Assisted Approach for Qualitative Data Analysis.pdf",
+        "page": 17
+      },
+      {
+        "text": "The source code of pro-   ar X   iv :2   40 2.   01 38   6v 2   [ cs   .S E   ] 1   2 O   ct 2   02 5         https://arxiv.org/abs/2402.01386v2posed system and system details can be found here: https://github.com/GPT- Laboratory/Qualitative-Analysis-with-an-LLM-Based-Agentts   Keywords: Large Language Models, Qualitative Data Analysis, Multi-Agent Systems, Automation, Empirical Software Engineering   1. Introduction   Large Language Models (LLMs) have transformed academia and vari- ous other fields by offering advanced capabilities in Natural Language Pro- cessing (NLP), automated content generation, and data analysis [1, 2, 3]. For instance, LLMs like Generative Pre-training Transformer (GPT) and Llama have shown capabilities in understanding, interpreting, and generat- ing human-like text, making them crucial systems across various domains (e.g., sentiment analysis and document summarization) [4]. This technol- ogy has opened new directions in various domains of Software Engineering (SE) [5, 6]. The adoption of LLMs in SE is primarily driven by an innova- tive approach that transforms many SE tasks into activities involving data analysis and text classification.",
+        "score": 0.5455065335409853,
+        "source": "117 - Can Large Language Models Serve as Data Analysts A Multi-Agent Assisted Approach for Qualitative Data Analysis.pdf",
+        "page": 1
+      }
+    ],
+    "sources": [
+      "117 - Can Large Language Models Serve as Data Analysts A Multi-Agent Assisted Approach for Qualitative Data Analysis.pdf",
+      "117 - Can Large Language Models Serve as Data Analysts A Multi-Agent Assisted Approach for Qualitative Data Analysis.pdf",
+      "117 - Can Large Language Models Serve as Data Analysts A Multi-Agent Assisted Approach for Qualitative Data Analysis.pdf",
+      "117 - Can Large Language Models Serve as Data Analysts A Multi-Agent Assisted Approach for Qualitative Data Analysis.pdf",
+      "117 - Can Large Language Models Serve as Data Analysts A Multi-Agent Assisted Approach for Qualitative Data Analysis.pdf"
+    ]
+  }
+}

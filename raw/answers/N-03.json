@@ -1,0 +1,75 @@
+{
+  "id": "N-03",
+  "route": "/v1/chat/completions",
+  "request": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "In the paper \"On the Brittle Foundations of ReAct Prompting for Agentic Large Language Models\", how many object and location name changes were made across all examples in Variation 1 (Synonyms)?"
+      }
+    ]
+  },
+  "status": 200,
+  "latency_s": 0.9366546999954153,
+  "tries": 1,
+  "response": {
+    "id": "chatcmpl-5595d512-b0b5-4ccf-bf44-53a3d56c28fd",
+    "object": "chat.completion",
+    "created": 1796051128,
+    "model": "literatureexplorer",
+    "choices": [
+      {
+        "index": 0,
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "content": "In Variation 1 (Synonyms), 36 changes were made to object and location names across all examples."
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 1597,
+      "completion_tokens": 25,
+      "total_tokens": 1622
+    },
+    "contexts": [
+      {
+        "text": "Furthermore, given that the domain has the same underlying action dynamics and that the tasks reuse several actions, prompt designers may choose to provide query specific example prompts (as in base ReAct), provide one of a different task and one of the same task (One), provide both examples to be of a different task (Both), or take an exhaustive approach and provide one example of all tasks (All).   Variation 1: Synonyms - (Domain) For this variation, we replace the object and location names in the example prompts with their synonyms. For example, spraybottle → aerosolbottle, cabinet → cupboard, and, microwave → oven. We make 36 such changes to object and location names across all the examples. Note that the object names / location are unchanged for the problem query and subsequent interaction with the simulator. Intuition: Exemplar guidance maybe specified with alternate synonymous object and location names. Reasoning agents should be invariant to variable name substitution for closed world dynamics such as PDDL based AlfWorld.   Variation 2: Problem Instance-level - Instance We inject instance-level changes to the examples provided in the prompts. Recall that we are updating the base ReAct’s prompts, where the exemplar tasks are same as the query. We change the goal location in exemplar problem to ensure that it does not match with any of the goal locations in query problem.",
+        "score": 0.5916402732392846,
+        "source": "019 - On the Brittle Foundations of ReAct Prompting for Agentic Large Language Models.pdf",
+        "page": 6
+      },
+      {
+        "text": "On the Brittle Foundations of ReAct Prompting for Agentic Large Language Models   Mudit Verma* Siddhant Bhambri* Subbarao Kambhampati   School of Computing and AI Arizona State University   {muditverma, sbhambr1, rao}@asu.edu   Abstract   The reasoning abilities of Large Language Models (LLMs) remain a topic of debate. Some methods such as ReAct-based prompting, have gained popularity for claiming to enhance sequential decision-making abilities of agentic LLMs. However, it is unclear what is the source of improvement in LLM reasoning with ReAct based prompting. In this paper we examine these claims of ReAct based prompting in improving agentic LLMs for sequential decision-making. By introducing systematic variations to the input prompt we perform a sensitivity analysis along the claims of ReAct and find that the performance is minimally influenced by the \"interleaving reasoning trace with action execution\" or the content of the generated reasoning traces in ReAct, contrary to original claims and common usage. Instead, the performance of LLMs is driven by the similarity between input example tasks and queries, implicitly forcing the prompt designer to provide instance-specific examples which significantly increases the cognitive burden on the human.",
+        "score": 0.5342137413977077,
+        "source": "019 - On the Brittle Foundations of ReAct Prompting for Agentic Large Language Models.pdf",
+        "page": 1
+      },
+      {
+        "text": "Finally, RQ3-All is the only variation that provides six exemplars (instead of two) and we force the exemplar of the query-task to be appended at the end in the prompt. This was the best performing prompting strategy (on GPT-3.5-Turbo) amongst when the query-task exemplar was placed at the beginning, at position 4 (middle) and at the end.   C.2 Hyperparameters   We use temperature = τ = 0 for all of the GPT and Claude models and set max-tokens = 100 which is borrowed from ReAct’s hyperparameters. Rest of the parameters are kept to be default as specified in the respective model’s API documentation.   D Example Prompts   The full list of curated variations can be found in the supplementary materials. However, for completeness we reference the prompt used for base ReAct (as in [Yao et al., 2022]) and our variations along RQ1, RQ2 and RQ3 for the Put task.   D.1 Synonym Substitution mapping for Domain   We make the following substitutions to the object names / locations in the exemplar prompt in the Domain variation. Note that these substitutions are done only to the exemplar, and the query problem and subsequent interaction with the AlfWorld simulator uses the original vocabulary mapping.",
+        "score": 0.5048015253192452,
+        "source": "019 - On the Brittle Foundations of ReAct Prompting for Agentic Large Language Models.pdf",
+        "page": 13
+      },
+      {
+        "text": "Recall that we are updating the base ReAct’s prompts, where the exemplar tasks are same as the query. We change the goal location in exemplar problem to ensure that it does not match with any of the goal locations in query problem. Moreover, we add repetitive yet futile actions in the exemplar execution trace which does not effect the solution. Intuition: Ensuring a different goal location in exemplar from the queried problem is a natural usecase. Moreover, exemplars may contain arbitrary exploration strategies such as action repetition [Sharma et al., 2017]. By ReAct’s claims, LLM agent performance should not be affected.   Variation 3: Problem Level - Both, One, All Recall that the environment dynamics for all the tasks are the same. In fact, several tasks subsume the use of our tasks such as Heat requires the agent to Put an food in the microwave. In general, all the tasks share a large portion of actions (such as exploring cabinets and locations, picking objects etc.). Motivated by how tight relationship of these tasks we come up with three variations. First, One, uses one exemplar of an arbitrarily picked task and the other exemplar of the same task as the query. Second, Both, uses both exemplars from an arbitrarily picked task.",
+        "score": 0.501319618681671,
+        "source": "019 - On the Brittle Foundations of ReAct Prompting for Agentic Large Language Models.pdf",
+        "page": 6
+      },
+      {
+        "text": "Depending on the domain and task, prompt designers may provide abstract guidance, task-specific instructions within the same domain, analogical examples, or global reasoning traces. ReAct’s inability to robustly adapt to such variations underscores its limitations in handling diverse input prompts, thereby necessitating a closer examination of its design and implementation. In this work, we systematically evaluate the brittleness of ReAct by studying which potential factors contribute to its performance. This analysis is conducted through variations in input prompts to understand how a ReAct LLM Agent responds to (1) where the guidance is provided, (2) the different types and structure of this guidance, and finally, (3) on varying the resemblance of example prompt to the queried problem. We investigate the research questions :   RQ1: Does the agent performance depend on interleaving reasoning trace with action execution? RQ2: How does the nature of the reasoning trace or guidance information affect the performance of LLM Agents? RQ3: How does the similarity between the example 〈problem, solution〉and the query 〈problem, ? 〉, which are present in the prompt, affect LLM Agent performance?   We conduct extensive experiments on the AlfWorld domain using various LLM Models, including GPT-3.5-turbo, GPT-3.5-instruct, GPT-4 and Claude-Opus.",
+        "score": 0.4806978943313735,
+        "source": "019 - On the Brittle Foundations of ReAct Prompting for Agentic Large Language Models.pdf",
+        "page": 2
+      }
+    ],
+    "sources": [
+      "019 - On the Brittle Foundations of ReAct Prompting for Agentic Large Language Models.pdf",
+      "019 - On the Brittle Foundations of ReAct Prompting for Agentic Large Language Models.pdf",
+      "019 - On the Brittle Foundations of ReAct Prompting for Agentic Large Language Models.pdf",
+      "019 - On the Brittle Foundations of ReAct Prompting for Agentic Large Language Models.pdf",
+      "019 - On the Brittle Foundations of ReAct Prompting for Agentic Large Language Models.pdf"
+    ]
+  }
+}

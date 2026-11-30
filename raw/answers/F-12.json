@@ -1,0 +1,75 @@
+{
+  "id": "F-12",
+  "route": "/v1/chat/completions",
+  "request": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "In the paper \"The Ethics of Advanced AI Assistants\", what six distinct ways are listed that can cause an AI system to be considered misaligned?"
+      }
+    ]
+  },
+  "status": 200,
+  "latency_s": 2.1570438999915496,
+  "tries": 1,
+  "response": {
+    "id": "chatcmpl-31cd9c22-c9c8-42e8-8539-635293a45dec",
+    "object": "chat.completion",
+    "created": 1796051107,
+    "model": "literatureexplorer",
+    "choices": [
+      {
+        "index": 0,
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "content": "The six distinct ways an AI system can be considered misaligned, as listed in the paper \"The Ethics of Advanced AI Assistants\", are:\n\n1. The AI agent disproportionately favours itself at the expense of the user (e.g., if the user is manipulated to serve the agent’s goals).\n2. The AI agent disproportionately favours itself at the expense of society (e.g., if the user is manipulated in a way that creates a social cost, such as via misinformation).\n3. The user disproportionately favours themselves at the expense of society (e.g., if the technology allows the user to dominate others or creates negative externalities for society).\n4. The developer disproportionately favours themselves at the expense of the user (e.g., if the user is manipulated to serve the developer’s goals).\n5. The AI agent harms the user without favouring the agent, developer, or society (e.g., if the technology breaks in a way that harms the user).\n6. The AI agent harms society without favouring the agent, user, or developer (e.g., if the technology is unfair or has destructive social consequences)."
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 1562,
+      "completion_tokens": 240,
+      "total_tokens": 1802
+    },
+    "contexts": [
+      {
+        "text": "At a minimum, AI systems, including advanced assistants, should not pass certain harms on to society via externalities or in other ways (see Chapters 16, 17 and 18). A deeper question also arises about how to align these technologies with wider societal goals, such as the cultivation of mutual prosperity, support for legitimate institutions, respect for citizens and the development of fair practices (Gabriel and Ghazavi, 2021).3   Considered through this lens, it becomes clear that there are many ways in which an AI system can fail to be successfully aligned. Among other things, an agent can be considered misaligned if it disproportionately favours:   1. The AI agent at the expense of the user (e.g. if the user is manipulated to serve the agent’s goals),   2. The AI agent at the expense of society (e.g. if the user is manipulated in a way that creates a social cost, for example via misinformation),   3. The user at the expense of society (e.g. if the technology allows the user to dominate others or creates negative externalities for society),   4. The developer at the expense of the user (e.g. if the user is manipulated to serve the developer’s goals),   5.",
+        "score": 0.6711318340448391,
+        "source": "182 - The Ethics of Advanced AI Assistants.pdf",
+        "page": 43
+      },
+      {
+        "text": "More precisely, an AI agent is misaligned simpliciter, if it harms:   7. The user without favouring the agent, developer or society (e.g. if the technology breaks in a way that harms the user),   8. Society without favouring the agent, user or developer (e.g. if the technology is unfair or has destructive social consequences).   If we are correct that an AI system should be considered misaligned when it fails in one of these ways, does it also make sense to say that an AI system is aligned simply when it does not fail in any of these ways? Potentially. It is an open question, both in moral philosophy and in AI research – whether the elimination of harm is equivalent to the promotion of good or with what might properly be said to be ideal (Kasirzadeh and Gabriel, 2023). However, most researchers would agree that the absence of these failure modes is necessary, if not sufficient, for an AI system to be value-aligned. This insight, and an attendant concern with the risks created by advanced AI assistants, animate much of the remainder of this paper.   The role of principles   The map of actors and stakeholders, outlined above, also has wider implications for our understanding of the AI value alignment problem in general.",
+        "score": 0.6364281518777138,
+        "source": "182 - The Ethics of Advanced AI Assistants.pdf",
+        "page": 44
+      },
+      {
+        "text": "Advanced AI assistants also need to be appropriately calibrated to the interests, needs and values of non-users and of society in a way that enables flourishing at the individual and collective levels.   To help understand what this entails, we develop a conception of value alignment which is centred on the tetradic relationship between: (1) the AI assistant, (2) the user, (3) the developer and (4) society. An AI assistant is misaligned on this account when it disproportionately favours one of these actors over another as judged in relation to principles – including laws, regulations and societal ideals – that specify appropriate conduct for a given domain of interaction (see Chapter 5). This view continues to hold that an AI assistant is misaligned if it pursues its own internal goals at the expense of the user or society (see Chapter 7). However, an AI assistant should also be considered misaligned if it disproportionately favours the user at the expense of society (see Chapters 14 and 15) or it functions in ways that disproportionately favours the developer at the expense of the user or society (see Chapters 11, 12 and 13). The responsible design and deployment of advanced AI assistants must guard against each of these risks and account for the full range of moral considerations.",
+        "score": 0.6309136012984987,
+        "source": "182 - The Ethics of Advanced AI Assistants.pdf",
+        "page": 203
+      },
+      {
+        "text": "• AI assistants may be vulnerable to adversarial attacks   202The Ethics of Advanced AI Assistants   ◦ Users may attempt to jailbreak AI assistants in the sense of attempting to bypass the AI assistant’s security guardrails that prevent malicious or otherwise dangerous use. Malicious third parties may similarly employ prompt injection attacks (e.g. via emails to the user that are subsequently ingested into the AI assistant model) to extract sensitive information from the AI assistant or cause the AI assistant to perform dangerous or harmful actions.   To address these alignment, safety and malicious use challenges, we make the following recommendations:   • Adopt a broad understanding of value alignment   ◦ Developers and policymakers should avoid understanding alignment only in terms of user alignment. They should instead adopt a broad view of this matter – one that takes into account the interests of users, developers and society with respect to how AI assistants behave, as well as a context-dependent and pluralistic understanding of harms.   ◦ Developers and policymakers should understand AI alignment as a public matter, involving the integration of competing perspectives and values, and explore ways of developing and training AI assistants that are consonant with democratic principles and which prioritise public justification and legitimacy.   • Build upon state-of-the-art research into human well-being when developing AI assistants   ◦ Developers and policymakers should approach alignment with an understanding of well-being that is anchored in existing interdisciplinary research.",
+        "score": 0.5973656007012912,
+        "source": "182 - The Ethics of Advanced AI Assistants.pdf",
+        "page": 208
+      },
+      {
+        "text": "More positively, the autonomy of advanced AI assistants has the potential to significantly increase the leverage that users have over a range of tasks, thus helping to achieve significant impact with substantially reduced effort. However, this capacity can also be misdirected, for example, when individuals use an AI assistant to produce disinformation or engage in other forms of malicious use such as phishing or cyber crime (see Chapters 8 and 16). Hence, a central challenge is to appropriately bound the scope of what individuals can use advanced AI assistants to do, in such a way that their action does not harm other users, non-users or society more widely.   These challenges represent different faces of the problem of AI value alignment (Christian, 2021; Russell, 2019; see Chapter 5). Indeed, as the concern with safety makes clear, it is vitally important that advanced AI assistants are able to follow instructions without making costly errors (see Chapter 7) and that their conduct is informed by a robust understanding of the user’s well-being (see Chapter 6). However, the concern with   196The Ethics of Advanced AI Assistants   alignment cannot be reduced simply to the matter of following instructions reliably or behaving in ways that are calibrated to user needs. Advanced AI assistants also need to be appropriately calibrated to the interests, needs and values of non-users and of society in a way that enables flourishing at the individual and collective levels.",
+        "score": 0.5948028647594813,
+        "source": "182 - The Ethics of Advanced AI Assistants.pdf",
+        "page": 202
+      }
+    ],
+    "sources": [
+      "182 - The Ethics of Advanced AI Assistants.pdf",
+      "182 - The Ethics of Advanced AI Assistants.pdf",
+      "182 - The Ethics of Advanced AI Assistants.pdf",
+      "182 - The Ethics of Advanced AI Assistants.pdf",
+      "182 - The Ethics of Advanced AI Assistants.pdf"
+    ]
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "type": "factual",
+  "source_files": "081 - Deliberate Lab A Platform for Real-Time Human-AI Social Experiments.pdf",
+  "source_titles": "Deliberate Lab: A Platform for Real-Time Human-AI Social Experiments",
+  "categories": "Applications: Simulations",
+  "source_pages": "2",
+  "passage": "Psychologists conducted large-scale online elections, economists modeled negotiation dynamics with AI interventions, and HCI researchers extracted structured data on human–AI collaboration. Additional use cases included developing AI teachers and debate moderators, conducting remote product focus groups, and exploring real-time adjudication for data annotation. These applications are described in detail and supplemented with insights from user interviews. The primary contributions of this paper are as follows: (1) System design and architecture. Novel architectural choices that operationalize real-time, synchronous human–AI interaction, including rich facilitation features like cohort transfers and real-time waiting stages, and multi-agent conversational considerations like artificial throttling (“WPM”) and hand-raising. (2) Deployment analytics. Quantitative findings and usage patterns from a 12-month open-access deployment period, involving 88 experimenters, 597 created experiments, and 9,195 participants. (3) Case studies and user insights. Qualitative findings from experimenter feedback and interviews, highlighting cross-disciplinary adaptations, usability challenges, and emerging research opportunities. Taken together, these contributions demonstrate how Deliberate Lab contributes towards making real-time, hybrid human–AI experimentation a standard tool in the social and behavioral sciences. 2 RELATED WORK 2.1 Experiments in collective behavior The study of collective human behavior builds on a long tradition of experimental paradigms designed to isolate specific social dynamics. Classic examples include strategic games such as the Prisoner’s Dilemma, which tests bilateral cooperation [8], public goods games, which examine collective action [18], and foundational group studies evaluating polarization and psychological safety [17, 26]. As social behaviors have moved online, research has examined how digital environments and computational methods can shape, analyze, and model group dynamics [16, 41]. 2",
+  "expected_behavior": "Answer correctly, grounded in the source paper.",
+  "question": "In the Deliberate Lab paper, what quantitative usage statistics are reported from the 12-month open-access deployment period?",
+  "reference_answer": "The deployment involved 88 experimenters, who created 597 experiments that were taken by a total of 9,195 participants.",
+  "id": "F-13",
+  "generator_model": "azsydsttjnlbfjbgqnwd"
+}

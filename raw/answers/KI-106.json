@@ -1,0 +1,75 @@
+{
+  "id": "KI-106",
+  "route": "/v1/chat/completions",
+  "request": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "In the SCP system, what does the Computational Tool `get_ld_region` compute?"
+      }
+    ]
+  },
+  "status": 200,
+  "latency_s": 0.9819532999827061,
+  "tries": 1,
+  "response": {
+    "id": "chatcmpl-6e2982d2-d251-44a8-9ba8-a683acbd8199",
+    "object": "chat.completion",
+    "created": 1796051160,
+    "model": "literatureexplorer",
+    "choices": [
+      {
+        "index": 0,
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "content": "I don't know."
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 1579,
+      "completion_tokens": 7,
+      "total_tokens": 1586
+    },
+    "contexts": [
+      {
+        "text": "CS 900 100 Code —   DiscoveryBench ∗ Data Analysis Mixed 239 25 Code —   E2E-Bench ∗† End-to-End Disc. CS 40 10 Code — E2E-Bench-Hard ∗† End-to-End Disc. CS 40 10 Code —   mechanism over those papers (useful for detailed literature analysis, e.g., in ArxivDIGESTables- Clean). It provides the following specific tools via the MCP (Model Context Protocol) standard: snippet_search, search_papers_by_relevance, get_paper, get_paper_batch, get_- citations, search_authors_by_name, get_author_papers, search_paper_by_title   Computational Notebook: A stateful computational (Jupyter) notebook. The tool can execute Python code as well as standard IPython magic commands like %%writefile, %matplotlib inline, and !shell_command. Python variables and environment are maintained between calls so that the tool can be used to solve problems incrementally. By default, the tool returns a timeout message to the agent if a single cell takes more than 5 minutes to execute. Since the tool needs to execute code, it lives in a new sandbox image that’s created by the framework.   Our tools feature improved agent compatibility compared to other suites. They are cleanly decoupled from agents and provide easy integration via MCP.",
+        "score": 0.43851535568111455,
+        "source": "143 - AstaBench Rigorous Benchmarking of AI Agents with a Scientific Research Suite.pdf",
+        "page": 6
+      },
+      {
+        "text": "Here, Tj is the tool in the d-hop neighborhoods of Ti. The top-k tools with the highest similarity are obtained by:   Tsub = top-k{Tj | S(q, Ti ⊕ Tj),∀Tj ∈ GTi   sub}. (2)   (3) Tool combination and ranking: By employing full-graph retrieval and sub-graph exploration for each query, we obtain a total of k2 tools. To optimize the utilization of these tools, we sort them according to the combined similarity score S′ = S(q, Ti)×S(q, Ti⊕Tj), prioritizing tools that are not only relevant to the question but also complementary to each other. We then select the top-n tools (n ≤ k2) based on the combined similarity:   Tcomb = top-n{Ti | S(q, Ti)× S(q, Ti ⊕ Tj),∀Tj ∈ GTi   sub,∀Ti ∈ G}. (3)   (4) Chain-of-tools generation: Based on the selected tools and the neighbor- hood information from SciToolKG, we prompt LLMs to generate a chain-of-tools that outlines the tools required to solve the query. This chain is optimized to ensure that the tools are used in the most effective order, leveraging their dependencies and functionalities.",
+        "score": 0.43257273842425814,
+        "source": "101 - SciToolAgent A Knowledge Graph-Driven Scientific Agent for Multi-Tool Integration.pdf",
+        "page": 16
+      },
+      {
+        "text": "This SciToolKG plays a crucial role in the planning process, enabling LLMs to make well-informed decisions regarding tool selection and combination for optimal problem- solving. The implementation workflow of SciToolAgent is illustrated in Fig. 1c, which consists of three main components: a tool Planner, a tool Executor, and a solution Sum- marizer, all of which are powered by LLMs. The Planner utilizes retrieve-augmented generation with SciToolKG to generate a chain of tools that can solve the given query. The Executor implements these tools sequentially and retries if errors occur. A retrieve-based safety check module is employed to identify the potential harmful responses within tools. The Summarizer compiles and synthesizes outputs from var- ious tools to generate the final answer. In case of failure to solve the problem using the current plan, as judged by the summarizer, it will prompt the Planner to refine the chain of tools.   2.2 Performance on SciToolEval   Dataset: To quantitatively evaluate the performance of SciToolAgent, we curated SciToolEval, a comprehensive scientific tool evaluation dataset, comprising 531 diverse scientific questions across various fields, such as molecular property prediction, protein analysis, and material retrieval. The process of dataset construction is elaborated in Sec. 4.3.",
+        "score": 0.42856612260731397,
+        "source": "101 - SciToolAgent A Knowledge Graph-Driven Scientific Agent for Multi-Tool Integration.pdf",
+        "page": 4
+      },
+      {
+        "text": "To understand this parameterization, observe that any LM call seeking to implement a particular signature needs to specify parameters that include: (1) the specific LM to call (Chen et al., 2023), (2) the prompt in- structions (Yang et al., 2023) and the string prefix of each signature field and, most importantly, (3) the demonstrations used as few-shot prompts (for frozen LMs) or as training data (for finetuning). We focus primarily on automatically generating and selecting useful demonstrations. In our case studies, we find that bootstrapping good demonstrations gives us a powerful way to teach sophisti- cated pipelines of LMs new behaviors systematically.   Tools DSPy programs may use tools, which are modules that execute computation. We support re- trieval models through a dspy.Retrieve module. At the time of writing, DSPy has built-in support for ColBERTv2, Pyserini, and Pinecone retrievers, and we have explored experimental dspy.SQL for executing SQL queries and dspy.PythonInterpreter for executing Python code in a sandbox.   Programs DSPy modules can be composed in arbitrary pipelines in a define-by-run interface.",
+        "score": 0.4263922555943789,
+        "source": "065 - DSPy Compiling Declarative Language Model Calls into Self-Improving Pipelines.pdf",
+        "page": 5
+      },
+      {
+        "text": "This is achieved by calculating the semantic similarity between the question and all of the triples involved in tool functions within the SciToolKG. The similarity score helps in identifying tools that are most likely to be useful for the given query. In mathematical, let Ti represent a tool in the SciToolKG G and S(q, Ti) denote the semantic similarity score between the question q and the tool Ti. This retrieval process can be formulated as:   Tfull = top-k{Ti | S(q, Ti),∀Ti ∈ G}. (1)   (2) Sub-graph exploration: Once the initial set of tools is retrieved, we explore all sub-graphs (that is, d-hop neighborhoods) of these tools in SciToolKG. The purpose   15of this step is to identify any additional tools that might be required in conjunction with the initially retrieved tools to solve the query. Mathematically, for each retrieved tool Ti, we calculate the semantic similarity between q and the tools Ti ⊕ Tj , where ⊕ denotes semantic concatenation that combines the textual metadata of Ti and Tj . Here, Tj is the tool in the d-hop neighborhoods of Ti.",
+        "score": 0.42398525236691514,
+        "source": "101 - SciToolAgent A Knowledge Graph-Driven Scientific Agent for Multi-Tool Integration.pdf",
+        "page": 15
+      }
+    ],
+    "sources": [
+      "143 - AstaBench Rigorous Benchmarking of AI Agents with a Scientific Research Suite.pdf",
+      "101 - SciToolAgent A Knowledge Graph-Driven Scientific Agent for Multi-Tool Integration.pdf",
+      "101 - SciToolAgent A Knowledge Graph-Driven Scientific Agent for Multi-Tool Integration.pdf",
+      "065 - DSPy Compiling Declarative Language Model Calls into Self-Improving Pipelines.pdf",
+      "101 - SciToolAgent A Knowledge Graph-Driven Scientific Agent for Multi-Tool Integration.pdf"
+    ]
+  }
+}

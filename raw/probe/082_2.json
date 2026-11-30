@@ -1,0 +1,44 @@
+{
+  "route": "/v1/context",
+  "request": {
+    "query": "Specifically, the agent excelled at operationalizing ambiguous concepts, selecting appropriate analysis timeframes based on data availability and query context, identifying potential data sufficiency issues, and selecting appropriate statistical tests."
+  },
+  "status": 200,
+  "latency_s": 0.5951349000097252,
+  "tries": 1,
+  "response": {
+    "query": "Specifically, the agent excelled at operationalizing ambiguous concepts, selecting appropriate analysis timeframes based on data availability and query context, identifying potential data sufficiency issues, and selecting appropriate statistical tests.",
+    "contexts": [
+      {
+        "text": "As agents (Wooldridge & Jennings, 1995; Yao et al., 2023) be- come more capable, evaluating their performance (Chang et al., 2024) becomes more challenging. Their ability to tackle complex, long-horizon tasks (Kwa et al., 2025), potentially through multiple instances (Cemri et al., 2026), makes failures and capabilities harder to accurately estimate and un- derstand, which makes a systematic study necessary (Zhu et al., 2025; Miller, 2024).",
+        "score": 0.4730174334438897,
+        "source": "154 - Agents Are Systems, Not Models Rethinking Agentic Evaluation.pdf",
+        "page": 2
+      },
+      {
+        "text": "Feature Engineering Querieswere responsible for extracting and transforming attributes, necessitating a thorough understand- ing of the task and precise selection of columns. Machine Learning Analysis Queries relied on effective data preparation and the genera- tion of machine learning code to interpret data.Multi-task Statistics Queries involved a sequence of tasks within one question, requiring advanced validation techniques to verify the accuracy of the task plan. Complex Data Understanding Queries involved intricate filter conditions and aggregation functions across multiple attributes, necessitating highly accurate data profiling. AgenticData signifi- cantly outperformed CodeAgent on complex data analysis queries due to its intermediate logic semantic plan layer, which ensured the precision of code implementation.   We categorized queries in Spider-2.0-Lite into four groups, as shown in Figure 9(c). Aggregation Queries focused on statistics from a single table and required an understanding of the task.Multi-table Queries involved combining data and computing statistics across several tables, necessitating careful data selection and identification of relationships between datasets. Nested Queries included complex analytical tasks that require materialized views to clarify SQL logic. Recursive Data Analysis Queries involved self-referential operations to navigate a graph-like data structure, demanding sophisticated logic validation skills. Our method outperformed baselines by 25% on aggregation and recursive data analysis queries. This was due to our validation techniques for effectively rectifying intricate queries.   We categorized queries in Real-Bank into four groups, as shown in Figure 9(d).",
+        "score": 0.46413407700061426,
+        "source": "110 - AgenticData An Agentic Data Analytics System for Heterogeneous Data.pdf",
+        "page": 10
+      },
+      {
+        "text": "Alpha-SQL [27] and nvAgent [28] facilitate seamless interac- tion with databases and the curation of visualizations through natural language interfaces. More comprehensive frameworks like iDataLake [29] even start to support versatile data opera- tions across heterogeneous data lakes.   B. The Terminological Ambiguity of Data Agents   Despite significant advancements and promise, the term “Data Agent” is applied inconsistently across research and industry, resulting in considerable terminological ambiguity. This ambiguity conflates systems of profoundly different au- tonomy, reliability, and complexity under a single, imprecisely defined umbrella term. For instance, some studies focus on developing sophisticated agentic data systems to autonomously interact with data lakes, invoke external tools, orchestrate and optimize tailored pipelines for highly comprehensive and complex data-related tasks with minimal human intervention. In contrast, the “data agent” term is also applied to more rudi- mentary, narrowly scoped systems, often limited to providing atomic task assistance on a “prompt-response” basis.   Such terminological ambiguity introduces challenges for user trust, governance, and the healthy progression of this field.JOURNAL OF LATEX CLASS FILES, VOL. 14, NO. 8, AUGUST 2021 3   LLMTune arXiv’24   E2ETune VLDB’25   LLM-QO arXiv’25   DBG-PT VLDB’24   FM VLDB’22",
+        "score": 0.46392346724585426,
+        "source": "104 - A Survey of Data Agents Emerging Paradigm or Overstated Hype.pdf",
+        "page": 2
+      },
+      {
+        "text": "What agents are told determines what they still need to explore or retrieve themselves (Jimenez et al., 2024). Keeping reasoning in context is central to the performance gains of Yao et al. (2023), and agents that check their own work tend to succeed more often (Shinn et al., 2023; Madaan et al., 2023). Giving agents more time lets them solve harder problems, though with diminishing returns (Wijk et al., 2025; Chan et al., 2025). Finally, the capability of the backbone model should be evaluated separately from the harness built around it (Kapoor et al., 2025). To-   3gether, the five axes cover what the agent knows, how it deliberates, whether it checks itself, how much time it has, and how capable it is, all of which can influence both outcome and reliability. We describe the axes and their levels below. For Information and Verification, each level adds to the previous one (marked with +).   Information. This axis controls how much information the agent receives in addition to the task description: (i) none: no additional information; (ii) identity: which specialist model is associated with the task; (iii) interface: + how to load and call the model; (iv) protocol: + a full recipe for this specific task.   Reasoning.",
+        "score": 0.4623937372128156,
+        "source": "154 - Agents Are Systems, Not Models Rethinking Agentic Evaluation.pdf",
+        "page": 3
+      },
+      {
+        "text": "Integrate Contextual Information: 7. highlight_important_themes(contextual_analysis_results) 8. merge_contextual_elements_with_discourse_analysis 8. prepare_executive_summaries(contextual_analysis_results) 9. highlight_interplay_between_discourse_and_context 9. Prepare Final Report: 10. Perform Contextual Analysis: 10. organize_data_into_report(contextual_analysis_results) 11. analyze_contextual_influence_on_interpretation 11. include_visual_aids(contextual_analysis_results) 12. identify_context_dependent_meanings_and_implications 12. ensure_report_formatting(contextual_analysis_results) 13. Compile Contextual Analysis Results: 13. Store Finalized Data and Report: 14. summarize_findings_for_each_contextual_element (contextual_analysis_results) 14. save_finalized_data_and_report(contextual_analysis_results, format=\"structured_format\")   15. present_comprehensive_report_of_contextual_analysis 15. backup_data_and_report(contextual_analysis_results) 16. Store Contextual Analysis Results: 16. End Process 17. save_contextual_analysis_results(contextual_analysis_results, format=\"structured_format\") 18. Transfer Data to Agent Finaliser: 19. End Process   The Agent Contextual Analyser automates the incorporation of contex- tual elements into discourse analysis.",
+        "score": 0.45855154132776144,
+        "source": "117 - Can Large Language Models Serve as Data Analysts A Multi-Agent Assisted Approach for Qualitative Data Analysis.pdf",
+        "page": 20
+      }
+    ]
+  }
+}

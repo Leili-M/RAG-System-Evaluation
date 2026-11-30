@@ -1,0 +1,75 @@
+{
+  "id": "UA-03",
+  "route": "/v1/chat/completions",
+  "request": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "How many experts per layer does the Switch Transformer use in its largest configuration?"
+      }
+    ]
+  },
+  "status": 200,
+  "latency_s": 0.8370722999970894,
+  "tries": 1,
+  "response": {
+    "id": "chatcmpl-b010b36f-804e-436d-81ea-08d13fc78f88",
+    "object": "chat.completion",
+    "created": 1796051171,
+    "model": "literatureexplorer",
+    "choices": [
+      {
+        "index": 0,
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "content": "I don't know."
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 1794,
+      "completion_tokens": 7,
+      "total_tokens": 1801
+    },
+    "contexts": [
+      {
+        "text": "Figure 1 shows SWARMRESEARCH’s 23rd completed Search Agent applied batching on a fresh branch from main, even after significant serial exploration on approaches like relaxed acceptance conditions. Additionally, SWARMRESEARCH’s best solution optimizes the construction of token distributions for rejection sampling by using a persistent thread pool, top-k bounded distributions, and parallel distribution construction during batching. The best solution additionally adapts the number of target-model experts. The baseline uses k = 8 experts throughout, but SWARMRESEARCH finds that k = 8 is only necessary during prefill. For target-token generation, SWARMRESEARCH uses k = 4 for most tokens and increases to k = 5 when the previous verification round’s mean top-1 probability is less than 0.7. Unlike batching and distribution-construction optimizations, adaptive MoE expert count is not strictly lossless with respect to the original target model.   Existing inference engines (Zheng et al., 2024) already implement batching for speculative decoding and optimized token-distribution processing, while adaptive expert count has been explored outside speculative decoding (Balsamo, 2026). Other than systems optimizations, SWARMRESEARCH ex- plores decoding techniques that trade speed and accuracy, including relaxed draft acceptance and skipping verification for confident tokens. Prior work explores related techniques (Kim et al., 2023; Huang et al., 2025; Lu et al., 2025).",
+        "score": 0.43426151644022476,
+        "source": "089 - SwarmResearch Orchestrating Coding Agents for Open-Ended Discovery.pdf",
+        "page": 10
+      },
+      {
+        "text": "AI 251   Human 127   *Type of task   Create 34   Decide 344   *Task output   Binary 136   Categoric 184   Numeric 24   Open response 34   *^Task data   Image 172   Multiple 78   Numeric 24   Text 96   Video 8   *Year   2020 68   2021 107   2022 138   2023 65   *AI type   Deep 206   Shallow 107   Wizard of Oz 65   ^Experimental design   Dependent samples 214   Independent samples 164   AI explanation included   No 198   Yes 180   AI confidence included   No 236   Yes 142   Expert participants   No 269   Yes 109   Crowdworker participants   No 143   Yes 235   Division of labour   No 374   Yes 4   –1.0 –0.5 0 0.5 1.0 –1.0 –0.5 0 0.5 1.0   Negative Positive Negative Positive   Fig. 2 | Results from the three-level meta-regression models for the moderator variables. Here n is the number of included effect sizes for the moderator subgroup level, and the estimated effect size with the corresponding   95% CI is shown for each level.",
+        "score": 0.42356361850206686,
+        "source": "020 - When combinations of humans and AI are useful A systematic review and meta-analysis.pdf",
+        "page": 4
+      },
+      {
+        "text": "In Table 3 rows (A), we vary the number of attention heads and the attention key and value dimensions, keeping the amount of computation constant, as described in Section 3.2.2. While single-head attention is 0.9 BLEU worse than the best setting, quality also drops off with too many heads.   5We used values of 2.8, 3.7, 6.0 and 9.5 TFLOPS for K80, K40, M40 and P100, respectively.   8Table 3: Variations on the Transformer architecture. Unlisted values are identical to those of the base model. All metrics are on the English-to-German translation development set, newstest2013. Listed perplexities are per-wordpiece, according to our byte-pair encoding, and should not be compared to per-word perplexities.   N dmodel dff h dk dv Pdrop εls train PPL BLEU params steps (dev) (dev) ×106   base 6 512 2048 8 64 64 0.1 0.1 100K 4.92 25.8 65   (A)   1 512 512 5.29 24.9 4 128 128 5.00 25.5   16 32 32 4.91 25.8 32 16",
+        "score": 0.42210164918176435,
+        "source": "001 - Attention Is All You Need.pdf",
+        "page": 8
+      },
+      {
+        "text": "This relationship is fit across architecture-aggregated means; within-architecture variance remains substantial (e.g., at n = 3: Independent averages 11.4 turns vs. Decentralized 26.1 turns), reflect- ing topology-dependent communication patterns. This super-linear exponent (1.724 > 1) reflects quadratic message complexity (all-to-all potential communication) tempered by practical bandwidth limits, creating a distinct agentic scaling regime fundamentally different from neural network param- eter scaling (e.g., Kaplan et al. report ? = 0.76 for dense models). Empirically, Hybrid systems require 6.2× more turns than SAS (44.3 vs. 7.2 turns; ?(178) = 16.8, ? < 0.001), while Centralized requires 3.8× (27.7 turns), and Decentralized requires 3.6× (26.1 turns). The implication is clear: under fixed computational budgets, per-agent reasoning capacity becomes prohibitively thin beyond 3?4 agents, creating a hard resource ceiling where communication cost dominates reasoning capability.   Message Density Exhibits Logarithmic Saturation with Performance. Across communicating MAS architectures (excluding configurations with ? = 0), success rate follows an approximately logarithmic relationship with message density:   ? = 0.73 + 0.28 ln(?), ?2 = 0.68, ?",
+        "score": 0.42137383935317274,
+        "source": "063 - Towards a Science of Scaling Agent Systems.pdf",
+        "page": 21
+      },
+      {
+        "text": "Specifically, we examined system performance when increasing the number of agents per team and the size of the environment (i.e., environmental complexity), using the scenario described in Section 4.1. In this evaluation, all agents were assigned a Transporter role, and all victims were in stable condition. All experiments were carried out on a Linux server (Ubuntu 22.04) equipped with 125 GB RAM and an Intel(R) Core(TM) i7-7820X CPU. Below, we describe in detail the experimental variations used to assess scalability.   4.2.1 Team Size. We evaluated system scalability with respect to team size by increasing the number of active agents per simulation, ranging from two to five agents per team. Each additional agent introduced more inter-agent interactions and decision-making pro- cesses, further contributing to system load and complexity. Each test configuration was executed three times to account for variability introduced by agent decision-making.   4.2.2 Environment Size. We designed three environments of in- creasing difficulty by scaling the grid size to 30 × 30 (Low complex- ity), 40 × 40 (Medium complexity), and 50 × 50 (High complexity), and by randomizing the placement of 35 victims. The maps’ layouts and room configurations were the same in their respective configu- rations.",
+        "score": 0.4179608288278,
+        "source": "076 - Simulating Teams with LLM Agents Interactive 2D Environments for Studying Human-AI Dynamics.pdf",
+        "page": 12
+      }
+    ],
+    "sources": [
+      "089 - SwarmResearch Orchestrating Coding Agents for Open-Ended Discovery.pdf",
+      "020 - When combinations of humans and AI are useful A systematic review and meta-analysis.pdf",
+      "001 - Attention Is All You Need.pdf",
+      "063 - Towards a Science of Scaling Agent Systems.pdf",
+      "076 - Simulating Teams with LLM Agents Interactive 2D Environments for Studying Human-AI Dynamics.pdf"
+    ]
+  }
+}

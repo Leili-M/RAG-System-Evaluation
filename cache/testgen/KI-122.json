@@ -1,0 +1,13 @@
+{
+  "type": "known_issue",
+  "source_files": "122 - Cradle.pdf",
+  "source_titles": "Cradle: Empowering Foundation Agents towards General Computer Control",
+  "categories": "Applications: Computer Use",
+  "source_pages": "32",
+  "passage": "It appears to be a small wooden railing or barrier along the edge of the platform. The character would need to navigate around it or find a way over it to proceed forward. The shopkeeper in the image is on the left side (a) GPT-4o can recognize obstacles in the environment and the position of the shopkeeper. Based on the provided image, the control prompt shown is: • \"Hold L to ride faster’. The 'L' refers to the left analog stick on a controller, indicating that the player should hold the left analog stick in a forward position to increase the speed of their character's movement, typically while riding a horse. From the provided image screenshot from the game, I can identify the following keyboard and mouse control prompts: 1.Toggle View: V 2.Zoom: Mouse Scroll Wheel 3.Flip: R 4.Back: Esc 5.Photograph: (No specific key assigned, just a label) (b) GPT-4o struggles to recognize the icons for keys on keyboard and mouse buttons. The central white arrow in the mini-map is facing to the right. The central white arrow on the mini-map is facing down. (c) GPT-4o occasionally accurately determines the direction of arrow points (character heading) in the mini-map. Figure 20: Example situations of GPT-4o’s capabilities in understanding visual information from the game. 32",
+  "expected_behavior": "Answer correctly, grounded in the source paper.",
+  "question": "In the paper 'Cradle: Empowering Foundation Agents towards General Computer Control', what control prompt does GPT‑4o extract from the game screenshot to indicate how the player should increase riding speed, and what does the 'L' refer to?",
+  "reference_answer": "GPT‑4o extracts the prompt “Hold L to ride faster.” The “L” refers to the left analog stick on a controller, meaning the player should hold the left analog stick forward to increase the character’s riding speed.",
+  "id": "KI-122",
+  "generator_model": "azsydsttjnlbfjbgqnwd"
+}

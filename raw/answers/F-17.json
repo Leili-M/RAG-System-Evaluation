@@ -1,0 +1,75 @@
+{
+  "id": "F-17",
+  "route": "/v1/chat/completions",
+  "request": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "In the paper 'More Agents Is All You Need', what do the robustness ablation studies (which vary the temperature T and nucleus probability p) reveal about the effect of increasing ensemble size on LLM performance across tasks?"
+      }
+    ]
+  },
+  "status": 200,
+  "latency_s": 1.2154188000131398,
+  "tries": 1,
+  "response": {
+    "id": "chatcmpl-28630785-0aee-4259-8306-813a40e33646",
+    "object": "chat.completion",
+    "created": 1796051116,
+    "model": "literatureexplorer",
+    "choices": [
+      {
+        "index": 0,
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "content": "The paper 'More Agents Is All You Need' reveals that scaling up the ensemble size improves the LLM performance consistently across different tasks, despite the variation of hyperparameters such as temperature T and nucleus probability p. This is shown in Figure 4, which indicates that the performance gains are consistent regardless of the specific settings of these hyperparameters."
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 1388,
+      "completion_tokens": 69,
+      "total_tokens": 1457
+    },
+    "contexts": [
+      {
+        "text": "Additionally, the experimental results indicate that there are greater performance improvements when addressing difficult tasks and when using weaker models. To understand the reasons behind these performance improvements, we analyze the influence of problem difficulty on the effectiveness of our method. We classify difficulty into three dimensions: the inherent difficulty, the length of reasoning steps, and the prior probability of the correct answer. Through a series of experiments, we adjust these dimensions and observe their effects independently. We observe and summarize a few properties, based on which, we further develop optimization strategies that can intrigue the power of “More Agents”.   Our contributions are summarized as follows:   2Published in Transactions on Machine Learning Research (10/2024)   • We present the first systematic study on the scaling property of raw agents instantiated by LLMs. We find that the performance scales with the increase of agents, using the simple(st) way of sampling and voting.   • We explore the compatibility of our method with existing complicated methods that stimulate the potential of LLMs, revealing that our method can enhance these methods to achieve further performance improvements.",
+        "score": 0.5268651609347121,
+        "source": "002 - More Agents Is All You Need.pdf",
+        "page": 2
+      },
+      {
+        "text": "Importantly, this method is orthogonal to different existing methods, which can lead to further improvements when combined with them.   Furthermore, we observe that the performance gains are influenced by the difficulty of the task. To explore this correlation, we isolate and analyze three dimensions of task difficulty: the inherent difficulty, the length of reasoning steps, and the prior probability of a correct answer. We find that: 1) the performance gains increase then decrease by rising the inherent difficulty; 2) performance gains increase with the number of steps; and 3) performance increases with the prior probability. Based on these properties, we also develop ways to boost the effectiveness of “More Agents”.   Considering that each input remains the same when we increase the number of agents, the sampling phase can be optimized to reduce the cost. Nonetheless, such a challenge of escalating costs commonly exists in works requiring multiple LLM calls Wang et al. (2023b); Du et al. (2023). This aligns with recent findings as discussed in Kapoor et al. (2024) that current benchmarks focus narrowly on accuracy, leading to costly agents. Additionally, the lack of adequate holdout sets and standardization in evaluation practices further complicates the development of cost-effective agents. Addressing these issues can enhance the practical efficiency of AI agents in real-world scenarios.",
+        "score": 0.5124556864560533,
+        "source": "002 - More Agents Is All You Need.pdf",
+        "page": 12
+      },
+      {
+        "text": "Similarly, When the ensemble size scales up to 15 and 20, Llama2-70B and GPT-3.5-Turbo achieve comparable accuracy with their more powerful counterparts. The error bars represent the standard error.   lead to a performance gain. We realize that the LLM performance may likely be improved by a brute-force scaling up of the number of agents instantiated. However, since the scaling property of “raw” agents is not the focus of these works, the scenarios/tasks and experiments considered are limited. So far, there lacks a dedicated in-depth study on such a phenomenon. Hence, a natural question arises: Does this phenomenon generally exist?   To answer the research question above, we conduct the first comprehensive study on the scaling property of LLM agents. To dig out the potential of multiple agents, we propose to use a simple(st) sampling-and-voting method, which involves two phases. First, the query of the task, i.e., the input to an LLM, is iteratively fed into a single LLM, or a multiple LLM-Agents collaboration framework, to generate multiple outputs. Subsequently, majority voting is used to determine the final result. The procedure is inspired by that of the CoT-SC, but it does not rely on designing complex CoT paths. In fact, it can be used as a plug-in to further enhance CoT-based methods, as will be shown in our evaluations.",
+        "score": 0.5094650506676922,
+        "source": "002 - More Agents Is All You Need.pdf",
+        "page": 2
+      },
+      {
+        "text": "This finding suggests that the simulated agents were able to approximate the way hu- man participants perceived the reliability and dependability of their teammates.   5.2 Scalability Analysis   Table 3 shows how VirT-Lab scales across different map complexi- ties and team sizes. Overall, simulated teams successfully rescued nearly all victims in easy and medium maps, whereas the perfor- mance degraded in the hardest maps. Simulated teams with two agents rescued 20.67 victims on average, far from the total of 35. Simulation duration decreased as the number of agents increased in easy and mediummaps, indicating that larger teams could complete the missions more efficiently. However, adding more agents also increased the total number of action events, though the number of actions per agent decreased, suggesting a division of labor across team members. Communication events remained relatively stable across team sizes, with only modest increases in medium and hard maps. The results highlight how VirT-Lab can manage multi-agent simulations across varying levels of difficulty, while also revealing trade-offs between efficiency, workload distribution, and mission success when scaling team size and environment complexity.   5.3 Ablation Analysis   Our results indicate that the full architecture achieved a reliable overall performance. In this condition, agents successfully rescued all 35 victims with an average of 730.67 steps (SD = ±44.79).",
+        "score": 0.4945319215552833,
+        "source": "076 - Simulating Teams with LLM Agents Interactive 2D Environments for Studying Human-AI Dynamics.pdf",
+        "page": 15
+      },
+      {
+        "text": "As shown in Figure 4, scaling up ensemble size improves the LLM performance consistently across different tasks, despite the variation of these hyperparameters.   5.5 Token usage   We record the token usage for different methods, with the Table 5 presenting the token usage for a single agent. Given that our method scales up by increasing the ensemble size, the token usage increases proportionally with the number of agents or when combined with other methods. When addressing specific tasks, one can trade a higher token budget for improved performance.",
+        "score": 0.49399190849492614,
+        "source": "002 - More Agents Is All You Need.pdf",
+        "page": 8
+      }
+    ],
+    "sources": [
+      "002 - More Agents Is All You Need.pdf",
+      "002 - More Agents Is All You Need.pdf",
+      "002 - More Agents Is All You Need.pdf",
+      "076 - Simulating Teams with LLM Agents Interactive 2D Environments for Studying Human-AI Dynamics.pdf",
+      "002 - More Agents Is All You Need.pdf"
+    ]
+  }
+}

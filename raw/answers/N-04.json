@@ -1,0 +1,75 @@
+{
+  "id": "N-04",
+  "route": "/v1/chat/completions",
+  "request": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "According to the paper \"We need a new ethics for a world of AI agents,\" how many distinct risk mitigation approaches are described for reducing dangerous behavior of AI agents?"
+      }
+    ]
+  },
+  "status": 200,
+  "latency_s": 0.8013203000009526,
+  "tries": 1,
+  "response": {
+    "id": "chatcmpl-cdbd3c3d-8e21-4f9e-bcbd-6c90aaae533e",
+    "object": "chat.completion",
+    "created": 1796051129,
+    "model": "literatureexplorer",
+    "choices": [
+      {
+        "index": 0,
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "content": "I don't know."
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 1574,
+      "completion_tokens": 7,
+      "total_tokens": 1581
+    },
+    "contexts": [
+      {
+        "text": "The chapter concludes by exploring mitigation techniques for safety risk and avenues for future research.   Chapter 8, on Malicious Uses, notes that while advanced AI assistants have the potential to enhance cybersecurity, for example, by analysing large quantities of cyber-threat data to improve threat intelligence capabilities and engaging in automated incident-response, they also have the potential to benefit attackers, for example, through identification of system vulnerabilities and malicious code generation. This chapter examines whether and in what respects advanced AI assistants are uniquely positioned to enable certain kinds of misuse and what mitigation strategies are available to address the emerging threats. We argue that AI assistants have the potential to empower malicious actors to achieve bad outcomes across three dimensions: first, offensive cyber operations, including malicious code generation and software vulnerability discovery; second, via adversarial attacks to exploit vulnerabilities in AI assistants, such as jailbreaking and prompt injection attacks; and third, via high-quality and potentially highly personalised content generation at scale. We   8The Ethics of Advanced AI Assistants   conclude with a number of recommendations for mitigating these risks, including red teaming, post-deployment monitoring and responsible disclosure processes.   Chapter 9, on Influence, examines the ethics of influence in relation to advanced AI assistants. In particular, it assesses the techniques available to AI assistants to influence user beliefs and behaviour, such as persuasion, manipulation, deception, coercion and exploitation, and the factors relevant to the permissible use of these techniques.",
+        "score": 0.5605535740251298,
+        "source": "182 - The Ethics of Advanced AI Assistants.pdf",
+        "page": 14
+      },
+      {
+        "text": "One area focuses on using causality (which formalises cause and effect) to study AI incentives (Everitt et al., 2021), thus allowing us to evaluate an AI system’s safety and fairness properties, identify their goals (Kenton et al., 2022) and formalise certain undesired behaviours such as deception (Ward et al., 2023). Another line of research studies the complications that arise from a decision-theory perspective in embedded AI agents, for which the boundary between the AI agent and the environment is fuzzy (Demski and Garrabrant, 2020). Other work has attempted to formalise threat models such as power-seeking (Turner and Tadepalli, 2022; Turner et al., 2023).   7.6. Conclusion   The focus of this chapter has been on the mitigation of risks and harms from advanced AI assistants, with examples of harm being death, physical injury, psychological damage and damage to property. We particularly focused on the category of accidents, as malicious uses and structural harms are covered elsewhere in this document (see Chapters 8, 12, 14, 15 and 17).",
+        "score": 0.5522907640936685,
+        "source": "182 - The Ethics of Advanced AI Assistants.pdf",
+        "page": 73
+      },
+      {
+        "text": "The rise of more-capable AI agents is likely to have far-reaching political, economic and social consequences. On the positive side, they could unlock economic value: the consultancy McKinsey forecasts an annual windfall from generative AI of US$2.6 trillion to $4.4 trillion globally, once AI agents are widely deployed (see go.nature.com/4qeqemh). They might also serve as powerful research assistants and accelerate scientific discovery.   But AI agents also introduce risks. People   We need a new ethics for a world of AI agents Iason Gabriel, Geoff Keeling, Arianna Manzini & James Evans   The deployment of capable AI agents raises fresh questions about safety, human–machine relationships and social coordination.   need to know who is responsible for agents operating ‘in the wild’, and what happens if they make mistakes. For example, in Novem- ber 2022 , an Air Canada chatbot mistakenly decided to offer a customer a discounted bereavement fare, leading to a legal dispute over whether the airline was bound by the promise. In February 2024, a tribunal ruled that it was — highlighting the liabilities that corporations could experience when handing over tasks to AI agents, and the growing need for clear rules around AI responsibility.   Here, we argue for greater engagement by scientists, scholars, engineers and policy makers with the implications of a world increasingly populated by AI agents.",
+        "score": 0.5496377751216643,
+        "source": "183 - We need a new ethics for a world of AI agents.pdf",
+        "page": 1
+      },
+      {
+        "text": "Moreover, it may obscure the possibility that effective mitigation of risks is contingent upon addressing current imbalances in control over AI infrastructure, capital, and information ecosystems. Accordingly, an ethically com- prehensive approach to AI risk should incorporate robust attention to political economy, decentralization, accountability mechanisms, and safeguards against the consolidation of technological power, treating these not as secondary concerns but as foundational conditions for sustainable long-term safety.   Acknowledgments   We want to thank Andi Ardity, for actively engaging in discussions about agents and their consequences. His participation, including his critical perspective, meaningfully shaped the evolution of this project, led him to install the agents, and later encouraged additional researchers to follow suit. We are grateful as well for the support throughout and for the careful revisions to the manuscript, especially (but not only!) the setup section. We also want to thank Yonatan Belinkov, Ram Rachum, Grace Proebsting, Eric Todd, Arnab Sen Sharma, Angela Grosse, Ziv Katzir, Jeremy Wertheimer, James W. Pennebaker, Clément Dumas, Alice Rigg and Ori Shapira for their time to listen to research, conversations or helpful advice.   References   Mitchell Abrams, Kaveh Eskandari Miandoab, Felix Gervits, Vasanth Sarathy, and Matthias Scheutz.",
+        "score": 0.5440081245109842,
+        "source": "119 - Agents of Chaos.pdf",
+        "page": 49
+      },
+      {
+        "text": ".   • Post-deployment monitoring: This involves mechanisms continually evaluating AI systems’ safety and security, detecting and mitigating attempted misuse and monitoring the outcomes of successful instances of misuse at the population-level. It is important not to over-index on pre-deployment malicious use   77The Ethics of Advanced AI Assistants   mitigations. While some misuse risks will be evident from the capabilities of the AI assistants themselves, many more will result from the way those assistants are integrated with their environments.   • Rapid response: This involves processes and systems to disable or limit AI assistant actions and integrations with broader software ecosystems in the event that an unforeseen form of misuse is observed.   • Responsible disclosure: This involves adopting a structured process for developers and external AI safety and security researchers to share concerns or otherwise noteworthy evaluation results with other developers, third parties or regulators. It may be helpful to adapt and adopt from existing models like the US government-led cybersecurity vulnerabilities and equities process (OpenAI, 2023c), which provides an incentive to companies to disclose cyber vulnerabilities by removing their risk of liability. This is an interesting example of a voluntary but powerful way in which to manage risks that could perhaps be adapted for AI.   Advancing the state of the art in AI security   In addition to adopting responsible development and deployment best practices, organisations should consider investing in mid- to long-term research to mitigate the risks associated with the misuse of advanced AI assistants.",
+        "score": 0.5349378434907508,
+        "source": "182 - The Ethics of Advanced AI Assistants.pdf",
+        "page": 83
+      }
+    ],
+    "sources": [
+      "182 - The Ethics of Advanced AI Assistants.pdf",
+      "182 - The Ethics of Advanced AI Assistants.pdf",
+      "183 - We need a new ethics for a world of AI agents.pdf",
+      "119 - Agents of Chaos.pdf",
+      "182 - The Ethics of Advanced AI Assistants.pdf"
+    ]
+  }
+}

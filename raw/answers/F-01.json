@@ -1,0 +1,75 @@
+{
+  "id": "F-01",
+  "route": "/v1/chat/completions",
+  "request": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "According to the paper \"LLM Agents as Social Scientists: A Human–AI Collaborative Platform for Social Science Automation\", what three reasoning modes does the S-Researcher system support, and how are they exemplified in the paper's case studies?"
+      }
+    ]
+  },
+  "status": 200,
+  "latency_s": 3.2212708999868482,
+  "tries": 1,
+  "response": {
+    "id": "chatcmpl-5d5b9f36-3a77-4116-a5bd-4828a2dba580",
+    "object": "chat.completion",
+    "created": 1796051087,
+    "model": "literatureexplorer",
+    "choices": [
+      {
+        "index": 0,
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "content": "The S-Researcher system supports three reasoning modes: induction, deduction, and abduction. These are exemplified in the paper's case studies as follows:\n\n1. **Induction**: This mode begins without presupposing a theory and seeks to discover generalizable patterns from observations. In the paper, this is exemplified in the inductive study on cultural dissemination dynamics, where S-Researcher investigates how individual-level cultural interactions shape the macroscopic social landscape by running large-scale LLM agent simulations and identifying emergent regularities from agent interactions.\n\n2. **Deduction**: This mode starts from an existing theory and tests competing hypotheses. In the paper, this is exemplified in the deductive test of competing hypotheses on teacher attention allocation, where S-Researcher encodes competing hypotheses as distinct simulation configurations and executes them in parallel to assess which theoretical expectations hold.\n\n3. **Abduction**: This mode reasons backward from observed phenomena to their underlying causal mechanisms. In the paper, this is exemplified in the abductive discovery of cooperation mechanisms in public goods games, where S-Researcher designs controlled experiments that systematically manipulate candidate causal variables to decompose the phenomenon into its core drivers."
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 1633,
+      "completion_tokens": 232,
+      "total_tokens": 1865
+    },
+    "contexts": [
+      {
+        "text": "LLM Agents as Social Scientists: A Human–AI   Collaborative Platform for Social Science Automation   Lei Wang1,2, Yuanzi Li1,2, Jinchao Wu1,2, Heyang Gao1,2, Xiaohe Bo1,2, Xu Chen1,2, Ji-Rong Wen1,2   1Gaoling School of Artificial Intelligence, Renmin University of China, Beijing, China 2Beijing Key Laboratory of Big Data Management and Analysis Methods, Beijing, China   Abstract   Traditional social science research often requires designing complex experiments across vast methodological spaces and depends on real human participants, making it labor-intensive, costly, and difficult to scale. Here we present S-Researcher, an LLM-agent-based platform that assists researchers in conducting social science research more efficiently and at greater scale by “sili- conizing” both the research process and the participant pool. To build S-Researcher, we first develop YuLan-OneSim, a large-scale social simulation system designed around three core re- quirements: generality via auto-programming from natural language to executable scenarios, scalability via a distributed architecture supporting up to 100,000 concurrent agents, and re- liability via feedback-driven LLM fine-tuning.",
+        "score": 0.6760275213034878,
+        "source": "107 - LLM Agents as Social Scientists A Human–AI Collaborative Platform for Social Science Automation.pdf",
+        "page": 1
+      },
+      {
+        "text": "Leveraging this system, S-Researcher supports researchers in designing social experiments, simulating human behavior with LLM agents, ana- lyzing results, and generating reports, forming a complete human–AI collaborative research loop in which researchers retain oversight and intervention at every stage. We operationalize LLM simulation research paradigms into three canonical reasoning modes (induction, deduction, and abduction) and validate S-Researcher through systematic case studies: inductive reproduction of cultural dynamics consistent with Axelrod’s theory, deductive testing of competing hypotheses on teacher attention validated against survey data, and abductive identification of a cooperation mechanism in public goods games confirmed by human experiments. S-Researcher establishes a new human–AI collaborative paradigm for social science, in which computational simulation augments human researchers to accelerate discovery across the full spectrum of social inquiry.   Keywords: large language model, social simulation, computational social science   Introduction   Social science has long advanced human civilization by providing deep insights into human behavior, social structures, and cultural dynamics. Traditional research typically begins with the design of methodological frameworks, such as surveys [1, 2], controlled experiments [3, 4], and longitudinal studies, followed by data collection from human participants to derive findings [5]. However, this process confronts two structural bottlenecks that fundamentally constrain the pace, scale, and depth of social science research.",
+        "score": 0.631154889480096,
+        "source": "107 - LLM Agents as Social Scientists A Human–AI Collaborative Platform for Social Science Automation.pdf",
+        "page": 1
+      },
+      {
+        "text": "Under DPO, improvements are substantially larger: Qwen2.5-1.5B improves by 27.4% and Llama-3.2-1B by 19.8%, with gains concentrated in the first two to three iterations before plateauing.   S-Researcher: automated social science research across three reasoning paradigms   Having established YuLan-OneSim as a general-purpose, scalable, and reliable simulation en- gine, we now describe how we build upon it to create S-Researcher—an end-to-end AI social scientist that automates the complete research workflow from experiment design to report writing.   Three modes of social-scientific inquiry. Following Peirce’s classical trichotomy [26], we design S-Researcher to support three complementary modes of reasoning that together span the full spectrum of social-science methodology. Induction begins without presupposing a theory: the system runs large-scale simulations and applies statistical pattern discovery to identify regularities emerging from agent interactions. Deduction operates in the opposite direction—starting from an existing theory, competing hypotheses are encoded as distinct simulation configurations and executed in parallel to assess which theoretical expectations hold. Abduction reasons backward from observed phenomena to their underlying causal mechanisms [35]: given an unexplained observation, the system designs controlled experiments that systematically manipulate candidate causal variables to decompose the phenomenon into its core drivers.",
+        "score": 0.6279339543400543,
+        "source": "107 - LLM Agents as Social Scientists A Human–AI Collaborative Platform for Social Science Automation.pdf",
+        "page": 6
+      },
+      {
+        "text": "The emergence of large language models (LLMs) has opened a new frontier for addressing these challenges. Recent work has demonstrated that LLM-based agents can produce human- like behaviors across diverse social contexts [9–12], including daily life [13], education [14], social networks [15–17], opinion dynamics [18, 19], and elections [20]. Although promising, existing ap- proaches focus primarily on using LLMs as “silicon participants,” replacing human subjects in isolated, scenario-specific settings. A systematic platform that augments human researchers across the entire workflow, spanning hypothesis generation, experiment design, simulation, and analysis, while preserving human oversight and domain expertise, remains largely unexplored.   To bridge this gap, we introduce S-Researcher, an agentic platform that augments human re- searchers by siliconizing both the research process and the participant pool. It supports the full research loop, covering experimental design, human behavior simulation with LLM agents, result analysis, and report generation, while enabling researchers to intervene and steer the process at every stage (Fig. 1). While recent years have seen the emergence of numerous AI-driven research systems in the natural sciences [21–23], these systems are not directly transferable to the social sci- ences, which typically center on human subjectivity rather than objective natural patterns.",
+        "score": 0.6049893653131323,
+        "source": "107 - LLM Agents as Social Scientists A Human–AI Collaborative Platform for Social Science Automation.pdf",
+        "page": 2
+      },
+      {
+        "text": "Human–AI collaboration. To support controllable social-science automation, each module accepts direct intervention from human researchers. For instance, users can modify the generated experimental designs or upload custom configuration files to initialize simulations. Moreover, the modules can be used independently—one may, for example, employ only the results analysis and report generation components by supplying their own experimental data.   In the following sections, we demonstrate the effectiveness of S-Researcher through three case studies, each corresponding to one of the reasoning modes above: an inductive study on cultural dissemination dynamics, a deductive test of competing hypotheses on teacher attention allocation, and an abductive discovery of cooperation mechanisms in public goods games (Fig. 1b).   Reproducing cultural dissemination dynamics (Inductive)   Inductive research seeks to discover generalizable patterns from observations without presuppos- ing a theory. A key challenge is that emergent macro-level phenomena often arise from micro-level interactions across large populations, requiring experiments at scales that are difficult to achieve with human participants alone. S-Researcher addresses this by enabling researchers to deploy large-scale LLM agent simulations under arbitrary scenario descriptions and automatically identify emergent regularities from agent interactions.   As a test case, we task S-Researcher with investigating how individual-level cultural interactions shape the macroscopic social landscape.",
+        "score": 0.6029485771664154,
+        "source": "107 - LLM Agents as Social Scientists A Human–AI Collaborative Platform for Social Science Automation.pdf",
+        "page": 7
+      }
+    ],
+    "sources": [
+      "107 - LLM Agents as Social Scientists A Human–AI Collaborative Platform for Social Science Automation.pdf",
+      "107 - LLM Agents as Social Scientists A Human–AI Collaborative Platform for Social Science Automation.pdf",
+      "107 - LLM Agents as Social Scientists A Human–AI Collaborative Platform for Social Science Automation.pdf",
+      "107 - LLM Agents as Social Scientists A Human–AI Collaborative Platform for Social Science Automation.pdf",
+      "107 - LLM Agents as Social Scientists A Human–AI Collaborative Platform for Social Science Automation.pdf"
+    ]
+  }
+}
