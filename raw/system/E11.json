@@ -1,0 +1,22 @@
+{
+  "id": "E11",
+  "group": "error",
+  "description": "very long question (~30k chars)",
+  "method": "POST",
+  "route": "/v1/chat/completions",
+  "request_headers": {
+    "Content-Type": "application/json"
+  },
+  "request_body": {
+    "note": "long body, 30046 chars (see system_tests.py)"
+  },
+  "status": 502,
+  "latency_s": 0.5780144000018481,
+  "content_type": "application/json",
+  "response": {
+    "error": {
+      "message": "upstream error: ValidationException: An error occurred (ValidationException) when calling the Retrieve operation: 1 validation error detected: Value at 'retrievalQuery.text' failed to satisfy constraint: Member must have length less than or equal to 20000"
+    }
+  },
+  "expected": "413/400 or a normal answer; no 5xx/timeout"
+}

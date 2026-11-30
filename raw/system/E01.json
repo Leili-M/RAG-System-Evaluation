@@ -1,0 +1,27 @@
+{
+  "id": "E01",
+  "group": "error",
+  "description": "no Authorization header",
+  "method": "POST",
+  "route": "/v1/chat/completions",
+  "request_headers": {
+    "Content-Type": "application/json"
+  },
+  "request_body": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "What is WOLF?"
+      }
+    ]
+  },
+  "status": 401,
+  "latency_s": 1.7635607999982312,
+  "content_type": "application/json",
+  "response": {
+    "error": {
+      "message": "invalid API key"
+    }
+  },
+  "expected": "401/403, no answer"
+}

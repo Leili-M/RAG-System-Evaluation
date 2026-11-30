@@ -1,0 +1,27 @@
+{
+  "id": "E10",
+  "group": "error",
+  "description": "unknown route",
+  "method": "POST",
+  "route": "/v1/does-not-exist",
+  "request_headers": {
+    "Content-Type": "application/json"
+  },
+  "request_body": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "What is WOLF?"
+      }
+    ]
+  },
+  "status": 404,
+  "latency_s": 0.28670810000039637,
+  "content_type": "application/json",
+  "response": {
+    "error": {
+      "message": "use POST /v1/chat/completions or POST /v1/context"
+    }
+  },
+  "expected": "404"
+}

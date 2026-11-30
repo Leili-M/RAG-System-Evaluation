@@ -1,0 +1,82 @@
+{
+  "id": "C03",
+  "group": "consistency",
+  "description": "repeat F-08 (failed: OctoTools) #2",
+  "method": "POST",
+  "route": "/v1/chat/completions",
+  "request_headers": {
+    "Content-Type": "application/json"
+  },
+  "request_body": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "In OctoTools: An Agentic Framework with Extensible Tools for Complex Reasoning, which tool functions as the default reasoning engine when the agent decides not to use an external tool?"
+      }
+    ]
+  },
+  "status": 200,
+  "latency_s": 1.0760944000212476,
+  "content_type": "application/json",
+  "response": {
+    "id": "chatcmpl-b4693306-30d9-4deb-8cf6-f8b8d5c3ffc8",
+    "object": "chat.completion",
+    "created": 1796053866,
+    "model": "literatureexplorer",
+    "choices": [
+      {
+        "index": 0,
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "content": "The context does not provide information about the default reasoning engine used by OctoTools when the agent decides not to use an external tool."
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 1681,
+      "completion_tokens": 27,
+      "total_tokens": 1708
+    },
+    "contexts": [
+      {
+        "text": "A human study on our interactive demo complements this, where users praised the system’s transparency and interpretability.   Our contributions are as follows: (1) We pro- pose OctoTools, a training-free, modular, and ex- tensible multi-agent framework that enables LLMs to solve complex reasoning tasks by planning and exe- cuting multi-step tool calls without fine-tuning. (2) We introduce a new planner-executor paradigm with standardized tool cards to simplify tool integration and improve reliability. We complement this with a lightweight toolset optimization algorithm that au- tomatically selects effective tools for a given task. (3) We conduct large-scale experiments on 16 diverse   benchmarks, providing one of the most systematic evaluations of agentic systems to date. These experi- ments show that OctoTools achieves substantial gains over strong baselines, including leading agentic frame- works. (4) We provide in-depth analyses and abla- tions that disentangle the contributions of multi-step planning and tool usage. To promote future research, we release our codebase, tool-card templates, and in- teractive demos, offering practical guidance for the community.   2 The OctoTools Framework   2.1 Preliminary   We propose OctoTools, an open-source, versatile, and user-friendly multi-agent framework for complex rea- soning tasks, as illustrated in Figure 2.",
+        "score": 0.651463889670456,
+        "source": "066 - OctoTools An Agentic Framework with Extensible Tools for Complex Reasoning.pdf",
+        "page": 3
+      },
+      {
+        "text": "In this paper, we propose OctoTools, a training- free (i.e., it does not require updating model weights), user-friendly, and extensible multi-agent framework for tackling complex reasoning tasks across diverse domains (Figure 2). A key feature of OctoTools is the concept of tool cards, standardized wrappers that encapsulate heterogeneous tools (e.g., Python calcula-   ar X   iv :2   50 2.   11 27   1v 2   [ cs   .L G   ] 1   3 A   pr 2   02 6         https://octotools.github.io        https://github.com/octotools/octotools        https://huggingface.co/spaces/OctoTools/octotools        https://octotools.github.io/#tool-cards        https://octotools.github.io/#visualization        https://www.youtube.com/watch?v=4828sGfx7dk        https://octotools.github.io/        https://arxiv.org/abs/2502.11271v2Q: How many baseballs are there? The image shows four blue buckets, each containing five baseballs. Therefore, there are a total of 20 baseballs.",
+        "score": 0.6413981895271503,
+        "source": "066 - OctoTools An Agentic Framework with Extensible Tools for Complex Reasoning.pdf",
+        "page": 1
+      },
+      {
+        "text": "By offloading specialized subtasks (e.g., web queries, Python-based calculations, and specialized scientific tools) to dedi- cated modules, LLMs can focus on higher-level plan- ning and synthesis. Several frameworks have explored such tool usage, from those relying on extensive su- pervised data and fine-tuning (Schick et al., 2023; Liu et al., 2023), to static solutions without refinement (Lu et al., 2023), and those limited to one specialized do- main of tools (Nakano et al., 2021; Tao et al., 2023; Hu et al., 2024). Although these methods perform well on specific tasks, they still face challenges that hinder gen- eral widespread use. Many require substantial training with curated data, which limits their adaptability to new domains. Others are designed for a particular domain (Bran et al., 2023; Kang and Kim, 2024; Li et al., 2024a; Schmidgall et al., 2024) or cannot easily support multi-step problem-solving (Lu et al., 2023), restricting their generality.   In this paper, we propose OctoTools, a training- free (i.e., it does not require updating model weights), user-friendly, and extensible multi-agent framework for tackling complex reasoning tasks across diverse domains (Figure 2).",
+        "score": 0.6291084825995267,
+        "source": "066 - OctoTools An Agentic Framework with Extensible Tools for Complex Reasoning.pdf",
+        "page": 1
+      },
+      {
+        "text": "OctoTools: A Multi-Agent Framework with Extensible Tools for Complex Reasoning   Pan Lu∗ , Bowen Chen∗ , Sheng Liu∗ , Rahul Thapa , Joseph Boen , James Zou * Equal contribution Stanford University Website: https://octotools.github.io   Code Demo Tool Cards Visualization Video   Abstract   Solving complex reasoning tasks may involve vi- sual understanding, domain knowledge retrieval, numerical calculation, and multi-step reasoning. Existing methods augment large language mod- els (LLMs) with external tools but are restricted to specialized domains, limited tool types, or re- quire additional training data. In this paper, we introduce OctoTools, a training-free, user-friendly, and easily extensible multi-agent framework de- signed to tackle complex reasoning across diverse domains. OctoTools introduces standardized tool cards to encapsulate tool functionality, a planner for both high-level and low-level planning, and an executor to carry out tool usage. We validate Oc- toTools’ generality across 16 diverse tasks (includ- ing MathVista, MMLU-Pro, MedQA, and GAIA- Text), achieving substantial average accuracy gains of 9.3% over GPT-4o. Furthermore, OctoTools also outperforms AutoGen, GPT-Functions, and LangChain by up to 10.6% when given the same set of tools.",
+        "score": 0.6101418178697208,
+        "source": "066 - OctoTools An Agentic Framework with Extensible Tools for Complex Reasoning.pdf",
+        "page": 1
+      },
+      {
+        "text": "To promote future research, we release our codebase, tool-card templates, and in- teractive demos, offering practical guidance for the community.   2 The OctoTools Framework   2.1 Preliminary   We propose OctoTools, an open-source, versatile, and user-friendly multi-agent framework for complex rea- soning tasks, as illustrated in Figure 2. Given a user query q ∈ Q and a pretrained language model LLMθ(·), a naive approach would generate an out- put directly as y ∼ LLMθ(q), providing a single-step response. In contrast, our OctoTools framework intro- duces a structured, multi-step process that leverages external tools to tackle queries effectively.   Specifically, OctoTools contains a set of tools D = {di}ni=1 and associated metadata M = {mi}ni=1, where n is the number of available tools. Given a query, a planner agent (based on a language model) first generates a tentative plan from a high-level per- spective, indicating how these tools can be used to address the query, which forms the initial context s0. From this plan, the planner determines the initial ac- tion a1 for tool usage, specifying which tool d1 to use, the relevant context, and a sub-goal.",
+        "score": 0.6011194859812012,
+        "source": "066 - OctoTools An Agentic Framework with Extensible Tools for Complex Reasoning.pdf",
+        "page": 3
+      }
+    ],
+    "sources": [
+      "066 - OctoTools An Agentic Framework with Extensible Tools for Complex Reasoning.pdf",
+      "066 - OctoTools An Agentic Framework with Extensible Tools for Complex Reasoning.pdf",
+      "066 - OctoTools An Agentic Framework with Extensible Tools for Complex Reasoning.pdf",
+      "066 - OctoTools An Agentic Framework with Extensible Tools for Complex Reasoning.pdf",
+      "066 - OctoTools An Agentic Framework with Extensible Tools for Complex Reasoning.pdf"
+    ]
+  },
+  "expected": "same as F-08 (stable failure?)"
+}

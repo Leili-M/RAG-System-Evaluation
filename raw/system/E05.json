@@ -1,0 +1,22 @@
+{
+  "id": "E05",
+  "group": "error",
+  "description": "empty messages list",
+  "method": "POST",
+  "route": "/v1/chat/completions",
+  "request_headers": {
+    "Content-Type": "application/json"
+  },
+  "request_body": {
+    "messages": []
+  },
+  "status": 400,
+  "latency_s": 0.31115330001921393,
+  "content_type": "application/json",
+  "response": {
+    "error": {
+      "message": "messages must contain a user message"
+    }
+  },
+  "expected": "400/422"
+}

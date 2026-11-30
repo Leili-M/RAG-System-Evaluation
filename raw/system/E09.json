@@ -1,0 +1,20 @@
+{
+  "id": "E09",
+  "group": "error",
+  "description": "GET instead of POST",
+  "method": "GET",
+  "route": "/v1/chat/completions",
+  "request_headers": {
+    "Content-Type": "application/json"
+  },
+  "request_body": null,
+  "status": 400,
+  "latency_s": 0.25343539999448694,
+  "content_type": "application/json",
+  "response": {
+    "error": {
+      "message": "messages must contain a user message"
+    }
+  },
+  "expected": "405"
+}

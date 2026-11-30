@@ -1,0 +1,22 @@
+{
+  "id": "E07",
+  "group": "error",
+  "description": "context route: wrong field name",
+  "method": "POST",
+  "route": "/v1/context",
+  "request_headers": {
+    "Content-Type": "application/json"
+  },
+  "request_body": {
+    "q": "What is WOLF?"
+  },
+  "status": 400,
+  "latency_s": 0.2630209999915678,
+  "content_type": "application/json",
+  "response": {
+    "error": {
+      "message": "body must contain a query"
+    }
+  },
+  "expected": "400/422"
+}

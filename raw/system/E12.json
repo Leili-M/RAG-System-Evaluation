@@ -1,0 +1,27 @@
+{
+  "id": "E12",
+  "group": "error",
+  "description": "role 'assistant' only, no user turn",
+  "method": "POST",
+  "route": "/v1/chat/completions",
+  "request_headers": {
+    "Content-Type": "application/json"
+  },
+  "request_body": {
+    "messages": [
+      {
+        "role": "assistant",
+        "content": "Hello"
+      }
+    ]
+  },
+  "status": 400,
+  "latency_s": 0.26686989999143407,
+  "content_type": "application/json",
+  "response": {
+    "error": {
+      "message": "messages must contain a user message"
+    }
+  },
+  "expected": "400/422"
+}

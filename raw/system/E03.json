@@ -1,0 +1,20 @@
+{
+  "id": "E03",
+  "group": "error",
+  "description": "empty JSON body {}",
+  "method": "POST",
+  "route": "/v1/chat/completions",
+  "request_headers": {
+    "Content-Type": "application/json"
+  },
+  "request_body": {},
+  "status": 400,
+  "latency_s": 0.2846253000025172,
+  "content_type": "application/json",
+  "response": {
+    "error": {
+      "message": "messages must contain a user message"
+    }
+  },
+  "expected": "400/422 with clear message"
+}

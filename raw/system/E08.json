@@ -1,0 +1,22 @@
+{
+  "id": "E08",
+  "group": "error",
+  "description": "context route: empty query",
+  "method": "POST",
+  "route": "/v1/context",
+  "request_headers": {
+    "Content-Type": "application/json"
+  },
+  "request_body": {
+    "query": ""
+  },
+  "status": 400,
+  "latency_s": 0.2750642000173684,
+  "content_type": "application/json",
+  "response": {
+    "error": {
+      "message": "body must contain a query"
+    }
+  },
+  "expected": "400/422"
+}

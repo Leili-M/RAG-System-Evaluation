@@ -1,0 +1,16 @@
+{
+  "id": "E04",
+  "group": "error",
+  "description": "malformed JSON",
+  "method": "POST",
+  "route": "/v1/chat/completions",
+  "request_headers": {
+    "Content-Type": "application/json"
+  },
+  "request_body": "{\"messages\": [",
+  "status": 502,
+  "latency_s": 0.8648248000245076,
+  "content_type": "application/json",
+  "response": "Internal Server Error",
+  "expected": "400 with clear message"
+}

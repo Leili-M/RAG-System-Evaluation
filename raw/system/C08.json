@@ -1,0 +1,82 @@
+{
+  "id": "C08",
+  "group": "consistency",
+  "description": "paraphrase of N-06 (HERMES MATH500)",
+  "method": "POST",
+  "route": "/v1/chat/completions",
+  "request_headers": {
+    "Content-Type": "application/json"
+  },
+  "request_body": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "HERMES Table 1: Hermes@5+Skywork accuracy on MATH500 for Qwen3-8B"
+      }
+    ]
+  },
+  "status": 200,
+  "latency_s": 0.8479182999872137,
+  "content_type": "application/json",
+  "response": {
+    "id": "chatcmpl-46db11ac-3285-4fef-8f1c-68758b28c535",
+    "object": "chat.completion",
+    "created": 1796053877,
+    "model": "literatureexplorer",
+    "choices": [
+      {
+        "index": 0,
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "content": "I don't know."
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 1516,
+      "completion_tokens": 7,
+      "total_tokens": 1523
+    },
+    "contexts": [
+      {
+        "text": "98.6 76.7 85.2 35.1 Hermes@5+Skywork 94.6 43.3 77.4 10.0 97.0 86.7 79.2 31.3 98.2 80.0 84.0 36.5   Math2 (Roggeveen et al., 2025). For brevity, we refer to them as MATH, AIME, CM, and HM2, respectively, throughout the experiments. Each problem has a 15-minute time limit and an 8,192-token budget (prompt + generation). All Hermes accuracy reports are @1, i.e., the reasoning models were given only one attempt per problem. For score- based methods, we evaluate each problem with N generated candidates (CoTs) and report Best-of-N (BoN). BoN accu- racy is computed based on the reasoning trace selected by the reward model from the N candidates. Unless stated otherwise, N is set to 5 reasoning traces, consistent with the configuration adopted in Safe (Liu et al., 2025).   5.2. Performance of Hermes against base LLMs and reward-based generation   Table 1 reports the accuracy of eight baseline inference methods and our proposed Hermes across three reasoning models and four benchmark datasets, with each method evaluated on every combination of model and dataset.",
+        "score": 0.5893825179599161,
+        "source": "057 - HERMES Towards Efficient and Verifiable Mathematical Reasoning in LLMs.pdf",
+        "page": 6
+      },
+      {
+        "text": "Distribution of correct answers by topic on MATH500 for the o3-mini base reasoning model.   Algebra Counting & Probability Geometry Intermediate   Algebra Number Theory   Pre- algebra   Pre- calculus   ZS-CoT 124 38 35 89 62 77 54 Hermes 124 37 37 93 61 79 55 Skywork 123 37 36 94 62 77 55 ArmoRM 124 37 35 93 61 76 55 Shepherd 124 38 35 91 62 78 54 RLHFlow 123 37 36 91 61 78 53   23HERMES: Towards Efficient and Verifiable Mathematical Reasoning in LLMs   Table 11. Distribution of correct answers by topic on MATH500 for the Qwen3-8B base reasoning model.",
+        "score": 0.5304026139340856,
+        "source": "057 - HERMES Towards Efficient and Verifiable Mathematical Reasoning in LLMs.pdf",
+        "page": 23
+      },
+      {
+        "text": "Each problem has a 15-minute time limit and an 8,192-token budget (prompt + generation). All Hermes accuracy reports are @1, i.e., the reasoning models were given only one attempt per problem. For score- based methods, we evaluate each problem with N generated candidates (CoTs) and report Best-of-N (BoN). BoN accu- racy is computed based on the reasoning trace selected by the reward model from the N candidates. Unless stated otherwise, N is set to 5 reasoning traces, consistent with the configuration adopted in Safe (Liu et al., 2025).   5.2. Performance of Hermes against base LLMs and reward-based generation   Table 1 reports the accuracy of eight baseline inference methods and our proposed Hermes across three reasoning models and four benchmark datasets, with each method evaluated on every combination of model and dataset. We selected representative reasoning models from three distinct parameter scales: a sub-10B model (Qwen3-8B), a medium- sized model (o3-mini), and a large model (DeepSeek-V3.2), each from a distinct provider. Compared with non–Lean- based methods, Hermes consistently outperforms all base- lines across models and benchmarks, except on the AIME benchmark with Qwen3-8B, where Skywork and ArmoRM achieve comparable performance.",
+        "score": 0.5276469842125286,
+        "source": "057 - HERMES Towards Efficient and Verifiable Mathematical Reasoning in LLMs.pdf",
+        "page": 6
+      },
+      {
+        "text": "0.5 66.7± 3.0 98.2± 0.4 74.7± 5.4   E. Additional results on benchmark results Complementing Table 1, we report the mean and standard deviation for all inference methods on the MATH500 and AIME’25 datasets, based on five independent runs. We observe that the performance of Hermes is stable, with variance comparable to that of CoT and RM-augmented baselines.   21HERMES: Towards Efficient and Verifiable Mathematical Reasoning in LLMs   F. Hermes Algorithm   Algorithm 1 Hermes Pseudocode   Input: Step st, Memory Database D, Hyperparameters Kf ,Kp, k Output: Tuple (st, status,D)   C ← RETRIEVETOPK(D, st, k) ▷ Retrieve top-k relevant correct steps from database S ← st ∪ C ▷ Augment context with retrieval status← VERIFICATION FAILURE   for i = 1 to Kf do ft ← πf(S) ▷ Translate to Lean if REPL(ft) is True then s̃t ← BackTranslation(ft) if st ≈ s̃t then   break ▷ Exit Formalization Module only when both REPL and Backtranslation are passed end if   end if end for if ft = ∅ then   Return (st, status,D) ▷ Verification failure is returned if no translation passed REPL and",
+        "score": 0.5164323697008533,
+        "source": "057 - HERMES Towards Efficient and Verifiable Mathematical Reasoning in LLMs.pdf",
+        "page": 21
+      },
+      {
+        "text": "Distribution of correct answers by topic on HARDMath2 for the Qwen3-8B base reasoning model.   asympytotic series   boundary layers integrals nonlinear   ode nonlinear   pde other wkb   ZS-CoT 0 0 6 3 0 0 0 Hermes 0 2 8 2 0 0 2 Skywork 0 0 7 3 0 0 2 ArmoRM 0 0 6 3 0 0 2 Shepherd 0 0 7 3 0 0 2 RLHFlow 0 0 7 3 0 0 2   25",
+        "score": 0.5078107011895608,
+        "source": "057 - HERMES Towards Efficient and Verifiable Mathematical Reasoning in LLMs.pdf",
+        "page": 25
+      }
+    ],
+    "sources": [
+      "057 - HERMES Towards Efficient and Verifiable Mathematical Reasoning in LLMs.pdf",
+      "057 - HERMES Towards Efficient and Verifiable Mathematical Reasoning in LLMs.pdf",
+      "057 - HERMES Towards Efficient and Verifiable Mathematical Reasoning in LLMs.pdf",
+      "057 - HERMES Towards Efficient and Verifiable Mathematical Reasoning in LLMs.pdf",
+      "057 - HERMES Towards Efficient and Verifiable Mathematical Reasoning in LLMs.pdf"
+    ]
+  },
+  "expected": "finds 94.6?"
+}
