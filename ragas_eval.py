@@ -39,6 +39,29 @@ from dotenv import load_dotenv
 warnings.filterwarnings("ignore", category=DeprecationWarning)
 load_dotenv()
 
+
+
+def _patch_langchain_community():
+    """Compatibility shim. Ragas 0.4.3 imports VertexAI classes from langchain_community,
+    which newer langchain-community releases no longer ship. Ragas only uses them for
+    isinstance() checks, so harmless placeholder classes are enough. We never use Vertex AI."""
+    import sys
+    import types
+    try:
+        from langchain_community.chat_models.vertexai import ChatVertexAI  # noqa: F401
+    except ImportError:
+        mod = types.ModuleType("langchain_community.chat_models.vertexai")
+        mod.ChatVertexAI = type("ChatVertexAI", (), {})
+        sys.modules["langchain_community.chat_models.vertexai"] = mod
+    try:
+        from langchain_community.llms import VertexAI  # noqa: F401
+    except ImportError:
+        import langchain_community.llms as llms_mod
+        llms_mod.VertexAI = type("VertexAI", (), {})
+
+
+_patch_langchain_community()
+
 from langchain_openai import ChatOpenAI, OpenAIEmbeddings  # noqa: E402
 from ragas import EvaluationDataset, RunConfig, evaluate  # noqa: E402
 from ragas.embeddings import LangchainEmbeddingsWrapper  # noqa: E402
@@ -110,7 +133,9 @@ def main():
     model, llm, emb = build_judge(args.judge)
     all_metrics = {
         "faithfulness": Faithfulness(),
-        "answer_relevancy": ResponseRelevancy(),
+        # strictness=1: the Lehmus API returns only 1 completion per call (n>1 is ignored),
+        # so we make that explicit instead of silently falling back from the default 3
+        "answer_relevancy": ResponseRelevancy(strictness=1),
         "context_precision": LLMContextPrecisionWithReference(),
         "context_recall": LLMContextRecall(),
         "factual_correctness": FactualCorrectness(),

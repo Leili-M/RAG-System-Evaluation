@@ -1,0 +1,3 @@
+type,n,faithfulness,faithfulness_nan,answer_relevancy,answer_relevancy_nan,llm_context_precision_with_reference,llm_context_precision_with_reference_nan,context_recall,context_recall_nan,factual_correctness(mode=f1),factual_correctness(mode=f1)_nan
+factual,3,1.0,0,0.969,0,0.819,0,1.0,0,0.567,0
+ALL,3,1.0,0,0.969,0,0.819,0,1.0,0,0.567,0
