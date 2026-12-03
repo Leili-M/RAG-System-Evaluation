@@ -1,0 +1,5 @@
+route,n,median_s,p90_s,max_s
+/v1/context (coverage test),183,0.61,0.69,3.4
+/v1/chat/completions (test set),58,1.06,2.0,3.22
+"chat, answered answers",33,1.22,2.14,3.22
+"chat, abstained answers",22,0.88,1.04,1.2

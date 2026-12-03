@@ -1,0 +1,3 @@
+metric,n,mean_large,mean_small,mean_abs_diff,same_side_of_0.5,pearson_r
+faithfulness,47,0.64,0.71,0.09,89%,0.86
+factual_correctness(mode=f1),46,0.32,0.37,0.08,83%,0.91

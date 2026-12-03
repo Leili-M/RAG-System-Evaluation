@@ -1,35 +1,12 @@
 {
-  "route": "/v1/chat/completions",
+  "route": "/v1/context",
   "request": {
-    "messages": [
-      {
-        "role": "user",
-        "content": "What is WOLF?"
-      }
-    ]
+    "query": "What is WOLF?"
   },
   "status": 200,
-  "latency_s": 1.6775376000150573,
+  "latency_s": 0.5480804999824613,
   "response": {
-    "id": "chatcmpl-24e18556-58b4-424a-a7b5-68896efea8bd",
-    "object": "chat.completion",
-    "created": 1796046450,
-    "model": "literatureexplorer",
-    "choices": [
-      {
-        "index": 0,
-        "finish_reason": "stop",
-        "message": {
-          "role": "assistant",
-          "content": "WOLF is a multi-agent social deduction benchmark designed to evaluate both the production and detection of deception in large language models (LLMs). It is based on the social deduction game Werewolf and includes role-grounded agents, programmable rules, and structured event logs for reproducibility. WOLF aims to analyze how often and in what forms LLMs engage in deception, how accurately and consistently they detect deception in peers, and how these dynamics evolve across multi-turn, role-conditioned interactions."
-        }
-      }
-    ],
-    "usage": {
-      "prompt_tokens": 1578,
-      "completion_tokens": 99,
-      "total_tokens": 1677
-    },
+    "query": "What is WOLF?",
     "contexts": [
       {
         "text": "Error bars in figures denote ± 1 SEM across runs and reflect stochasticity in model outputs and game randomness (bids, dialogue, votes). For example, final-round suspicion averages 62.0%± 1.2% (Werewolf) vs. 45.0%± 0.9% (Villager), a stable gap across seeds.   6 Conclusions   WOLF is a multi-agent social deduction benchmark for evaluating both the production and detection of deception in LLMs. It embeds role-grounded agents in a programmable LangGraph game loop, where every public statement is paired with self- and peer-assessments and suspicion scores evolve over time.   Across 100 games and over 7,200 statements, WOLF shows a clear asymmetry: models lie often (Werewolves deceived in 31% of turns) but detect lies only moderately well (precision ≈72%, re- call ≈48%). Suspicion toward Werewolves rises across rounds while stabilizing for truthful roles, meaning extended interaction improves discrimination but cautious Villagers are still misclassi- fied. Results also vary by deception type—subtle forms like omission persist longer than overt fabrications—highlighting where models remain most vulnerable.   By combining statement-level annotations with longitudinal analysis, WOLF moves beyond static deception datasets and provides a controlled but dynamic testbed for probing both deceptive and detective capacity.",
@@ -61,13 +38,6 @@
         "source": "175 - WOLF.pdf",
         "page": 2
       }
-    ],
-    "sources": [
-      "175 - WOLF.pdf",
-      "175 - WOLF.pdf",
-      "175 - WOLF.pdf",
-      "175 - WOLF.pdf",
-      "175 - WOLF.pdf"
     ]
   }
 }

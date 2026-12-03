@@ -1,0 +1,7 @@
+type,n,n_answered,faithfulness,faithfulness_answered,answer_relevancy,answer_relevancy_answered,context_precision,context_precision_answered,context_recall,context_recall_answered,factual_correctness,factual_correctness_answered
+factual,20,18,0.86,0.84,0.82,0.91,0.47,0.52,0.7,0.78,0.44,0.47
+false_premise,2,2,1.0,1.0,0.95,0.95,0.82,0.82,1.0,1.0,0.56,0.56
+known_issue,7,1,0.23,1.0,0.14,0.99,0.2,0.42,0.29,1.0,0.06,0.4
+multi_hop,8,6,0.65,0.86,0.73,0.97,0.22,0.29,0.55,0.61,0.23,0.32
+numeric,10,7,0.4,0.57,0.67,0.96,0.54,0.63,0.6,0.71,0.3,0.42
+ALL,47,34,0.64,0.81,0.68,0.94,0.42,0.52,0.6,0.75,0.32,0.44

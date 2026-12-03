@@ -1,0 +1,7 @@
+type,n,faithfulness,faithfulness_nan,factual_correctness(mode=f1),factual_correctness(mode=f1)_nan
+factual,20,0.904,0,0.46,0
+false_premise,2,1.0,0,0.69,0
+known_issue,7,0.429,0,0.143,0
+multi_hop,8,0.659,0,0.342,0
+numeric,10,0.483,0,0.316,0
+ALL,47,0.706,0,0.372,0

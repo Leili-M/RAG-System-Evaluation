@@ -37,7 +37,7 @@ from pypdf import PdfReader
 
 load_dotenv()
 client = OpenAI(base_url=os.environ["LEHMUS_URL"], api_key=os.environ["LEHMUS_KEY"])
-GEN_MODEL = os.environ.get("JUDGE_LARGE", "azsydsttjnlbfjbgqnwd")
+GEN_MODEL = os.environ["JUDGE_LARGE"]
 
 CACHE = Path("cache/testgen")
 NOT_INDEXED = [72, 82, 106, 114, 122]          # from missing_docs_probe.py
@@ -125,7 +125,7 @@ def opening_text(path, length=2400):
     return text[start:start + length]
 
 
-EMBED_MODEL = os.environ.get("EMBED_MODEL", "sxnzyzvwqxurdogkfxoe")
+EMBED_MODEL = os.environ["EMBED_MODEL"]
 
 
 def embed_openings(docs, pdfs):

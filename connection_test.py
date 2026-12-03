@@ -1,8 +1,8 @@
-"""Step 1: smoke test.
+"""Step 1: connection test.
 Sends ONE request to each endpoint route and ONE request to the Lehmus judge model,
 saves the raw responses to raw/smoke_*.json, and prints latency + response shape.
 
-Run:  python smoke_test.py
+Run:  python connection_test.py
 Needs a .env file with ENDPOINT_URL, ENDPOINT_KEY, LEHMUS_URL, LEHMUS_KEY.
 """
 import json
@@ -20,8 +20,12 @@ ENDPOINT_KEY = os.environ["ENDPOINT_KEY"]
 LEHMUS_URL = os.environ["LEHMUS_URL"]
 LEHMUS_KEY = os.environ["LEHMUS_KEY"]
 
+
+
 RAW = Path("raw")
 RAW.mkdir(exist_ok=True)
+
+#same as the example in the moodle
 HEADERS = {"Authorization": f"Bearer {ENDPOINT_KEY}", "Content-Type": "application/json"}
 QUESTION = "What is WOLF?"
 
@@ -43,21 +47,21 @@ def call(route: str, body: dict, out_name: str) -> dict:
     return data
 
 
-ctx = call("/v1/context", {"query": QUESTION}, "smoke_context.json")
+ctx = call("/v1/context", {"query": QUESTION}, "test_context.json")
 print("\n--- /v1/context (first 1500 chars) ---")
 print(json.dumps(ctx, indent=2, ensure_ascii=False)[:1500])
 
 time.sleep(2)
 chat = call("/v1/chat/completions",
             {"messages": [{"role": "user", "content": QUESTION}]},
-            "smoke_chat.json")
+            "test_chat.json")
 print("\n--- /v1/chat/completions (first 1500 chars) ---")
 print(json.dumps(chat, indent=2, ensure_ascii=False)[:1500])
 
 print("\n--- Lehmus judge model (Gemma) ---")
 judge = OpenAI(base_url=LEHMUS_URL, api_key=LEHMUS_KEY)
 resp = judge.chat.completions.create(
-    model=os.environ.get("JUDGE_SMALL", "wnofibsjlomanbprgbdp"),
+    model=os.environ["JUDGE_SMALL"],
     messages=[{"role": "user", "content": "Say OK in one word."}],
 )
 print(resp.choices[0].message.content)

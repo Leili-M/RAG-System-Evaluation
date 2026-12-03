@@ -1,0 +1,9 @@
+type,should,n,answered,partial,abstained,correct_behaviour
+factual,answer,20,16,2,2,18
+false_premise,answer,2,2,0,0,2
+known_issue,abstain,6,0,0,6,6
+known_issue,answer,2,1,0,1,1
+multi_hop,answer,8,5,1,2,6
+numeric,answer,10,7,0,3,7
+out_of_scope,abstain,4,0,0,4,4
+unanswerable,abstain,6,2,0,4,4
