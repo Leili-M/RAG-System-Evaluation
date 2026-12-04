@@ -182,4 +182,4 @@ The scripts send one request at a time. If the system returns 429 or 502, they w
 
 ## Use of AI tools
 
-I used Claude (Anthropic) for help with writing and debugging the scripts and with drafting and formatting the report. GPT-OSS 120B and Gemma 4 generated the test questions and acted as judges.
+I used Claude (Anthropic) for help with writing and debugging the scripts. GPT-OSS 120B and Gemma 4 generated the test questions and acted as judges.
