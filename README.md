@@ -1,5 +1,6 @@
 # Evaluating LiteratureExplorer, a RAG system
 
+This project is for an assignment in the AI Engineering course at the University of Oulu.
 
 **Demo:** https://rag-system-evaluation-demo.streamlit.app/
 **Report:** [report/](report/)
